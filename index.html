@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive Plastic Injection Molding & Defect Cycle Simulator</title>
+    <title>Interactive Plastic Injection Molding Machine Simulator</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Noto Sans Thai & Inter -->
+    <!-- Google Fonts: Inter & Noto Sans Thai -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -25,19 +25,26 @@
             transition: filter 0.2s ease, opacity 0.2s ease;
         }
         .svg-part:hover {
-            filter: brightness(1.18) drop-shadow(0 0 6px rgba(56, 189, 248, 0.7));
+            filter: brightness(1.18) drop-shadow(0 0 6px rgba(56, 189, 248, 0.75));
         }
         .svg-part-active {
             filter: drop-shadow(0 0 10px rgba(56, 189, 248, 1)) !important;
         }
         @keyframes pulse-heater {
-            0%, 100% { opacity: 0.75; }
+            0%, 100% { opacity: 0.72; }
             50% { opacity: 1; }
         }
         .heater-glow {
             animation: pulse-heater 1.8s infinite ease-in-out;
         }
-        /* Custom dark scrollbars */
+        @keyframes ejector-glow {
+            0%, 100% { filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.6)); }
+            50% { filter: drop-shadow(0 0 14px rgba(250, 204, 21, 1)); }
+        }
+        .ejector-active {
+            animation: ejector-glow 0.6s infinite ease-in-out;
+        }
+        /* Custom Industrial Dark Scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #0f172a; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
@@ -47,7 +54,7 @@
 <body class="min-h-screen flex flex-col bg-slate-950 text-slate-200 selection:bg-sky-500/30">
 
     <!-- ========================================================= -->
-    <!-- TOP INDUSTRIAL NAVIGATION BAR                             -->
+    <!-- TOP INDUSTRIAL NAVIGATION HEADER                          -->
     <!-- ========================================================= -->
     <header class="bg-slate-900/95 backdrop-blur border-b border-slate-800 sticky top-0 z-40 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -56,33 +63,34 @@
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center text-white shadow-lg shadow-sky-500/20 shrink-0">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                         </svg>
                     </div>
                     <div>
                         <h1 class="text-base sm:text-lg font-bold text-white tracking-tight leading-tight">
-                            Injection Molding & Defect Process Simulator
+                            Interactive Plastic Injection Molding Machine Simulator
                         </h1>
                         <p class="text-xs text-slate-400">
-                            โมเดลจำลองเครื่องฉีดพลาสติกและวงจรการเกิดงานเสียแบบเรียลไทม์ (Resin to FG)
+                            โมเดลจำลองเครื่องฉีดพลาสติก (Core Retention &amp; Ejector Physics) และห้องทดลองวิเคราะห์งานเสีย
                         </p>
                     </div>
                 </div>
 
                 <!-- 4 Navigation Tabs -->
                 <nav class="flex bg-slate-950 p-1 rounded-xl border border-slate-800 overflow-x-auto max-w-full gap-1">
-                    <button onclick="switchTab('machine')" id="tab-btn-machine" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-400 hover:text-white">
+                    <button onclick="switchTab('machine')" id="tab-btn-machine" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-sky-600 text-white shadow-md">
                         1. จำลองเครื่องฉีด (Machine)
                     </button>
-                    <button onclick="switchTab('defect')" id="tab-btn-defect" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-sky-600 text-white shadow-md flex items-center gap-1.5">
-                        <span>2. จำลองงานเสียเต็มวงจร (Defect Cycle)</span>
-                        <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-rose-500 text-white">PRO</span>
+                    <button onclick="switchTab('defect')" id="tab-btn-defect" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-400 hover:text-white flex items-center gap-1.5">
+                        <span>2. จำลองงานเสีย (Defects)</span>
+                        <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-rose-500 text-white">8 LABS</span>
                     </button>
                     <button onclick="switchTab('comparison')" id="tab-btn-comparison" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-400 hover:text-white">
-                        3. เปรียบเทียบระบบ (Specs)
+                        3. เปรียบเทียบสเปก (Specs)
                     </button>
                     <button onclick="switchTab('roadmap')" id="tab-btn-roadmap" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-400 hover:text-white">
-                        4. แนวทางศึกษาต่อ (Roadmap)
+                        4. คู่มือศึกษาต่อ &amp; คำนวณแรงหนีบ
                     </button>
                 </nav>
             </div>
@@ -90,18 +98,19 @@
     </header>
 
     <!-- ========================================================= -->
-    <!-- MAIN CONTENT                                              -->
+    <!-- MAIN WORKSPACE                                            -->
     <!-- ========================================================= -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
 
         <!-- ========================================================= -->
-        <!-- TAB 1: MACHINE SIMULATOR                                  -->
+        <!-- TAB 1: MACHINE SIMULATOR (CORE RETENTION + EJECTOR)       -->
         <!-- ========================================================= -->
-        <section id="tab-machine" class="hidden space-y-5">
-            <!-- Machine Config Bar -->
+        <section id="tab-machine" class="space-y-5">
+
+            <!-- Machine Configuration Bar -->
             <div class="bg-slate-900 rounded-2xl border border-slate-800 p-4 shadow-lg">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-                    <!-- Clamping Type -->
+                    <!-- Clamping Type Selector -->
                     <div class="lg:col-span-5">
                         <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
                             รูปแบบชุดจับยึดแม่พิมพ์ (Clamping Unit Type)
@@ -112,7 +121,7 @@
                                 <span class="text-[10px] opacity-80">ระบบข้อพับ</span>
                             </button>
                             <button onclick="setClampingType('hydraulic')" id="clamp-btn-hydraulic" class="px-2.5 py-2 rounded-xl border border-slate-700 bg-slate-800/60 text-slate-300 hover:bg-slate-800 text-xs font-semibold transition flex flex-col items-center">
-                                <span>Hydraulic</span>
+                                <span>Direct Hydraulic</span>
                                 <span class="text-[10px] opacity-75">ไฮดรอลิกตรง</span>
                             </button>
                             <button onclick="setClampingType('two-platen')" id="clamp-btn-two-platen" class="px-2.5 py-2 rounded-xl border border-slate-700 bg-slate-800/60 text-slate-300 hover:bg-slate-800 text-xs font-semibold transition flex flex-col items-center">
@@ -122,7 +131,7 @@
                         </div>
                     </div>
 
-                    <!-- Screw Size -->
+                    <!-- Screw Size Selector -->
                     <div class="lg:col-span-4">
                         <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
                             ขนาดสกรูหัวฉีด (Screw Size A / B / C)
@@ -143,32 +152,32 @@
                         </div>
                     </div>
 
-                    <!-- Screw Specs -->
+                    <!-- Screw Spec Summary -->
                     <div class="lg:col-span-3 bg-slate-950 rounded-xl p-3 border border-slate-800 space-y-1 text-xs">
-                        <div class="flex justify-between"><span class="text-slate-400">Max Inj. Pressure:</span><span id="m-spec-press" class="font-bold text-orange-400 font-mono-num">185 MPa</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Max Inj. Pressure:</span><span id="m-spec-press" class="font-bold text-orange-400 font-mono-num">1,850 bar</span></div>
                         <div class="flex justify-between"><span class="text-slate-400">Shot Volume:</span><span id="m-spec-vol" class="font-bold text-sky-400 font-mono-num">163 cm³</span></div>
                         <div class="flex justify-between"><span class="text-slate-400">L/D Ratio:</span><span id="m-spec-ld" class="font-bold text-emerald-400 font-mono-num">20 : 1</span></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Machine SVG Simulator Card -->
+            <!-- Machine Cross-Section SVG Card -->
             <div class="bg-slate-900 rounded-2xl border border-slate-800 shadow-lg overflow-hidden">
-                <!-- Controls Header -->
-                <div class="px-4 py-3 bg-slate-950/60 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <!-- Controls Bar -->
+                <div class="px-4 py-3 bg-slate-950/70 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
                     <div class="flex items-center gap-2.5">
                         <span id="m-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span id="m-stage-title" class="text-sm font-bold text-white">ขั้นที่ 1: เติมเม็ดพลาสติก (Feeding)</span>
+                        <span id="m-stage-title" class="text-sm font-bold text-white">ขั้นที่ 1: เติมเม็ดพลาสติก (Feeding &amp; Metering)</span>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="mPrevStep()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition" title="ก่อนหน้า">
+                        <button onclick="mPrevStep()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition" title="ขั้นตอนก่อนหน้า">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                         </button>
-                        <button onclick="mTogglePlay()" id="m-btn-play" class="px-3.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition flex items-center gap-1.5">
+                        <button onclick="mTogglePlay()" id="m-btn-play" class="px-3.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow">
                             <span id="m-play-text">⏸ หยุดชั่วคราว</span>
                         </button>
-                        <button onclick="mNextStep()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition" title="ถัดไป">
+                        <button onclick="mNextStep()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition" title="ขั้นตอนถัดไป">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                         </button>
                         <button onclick="mReplay()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition">
@@ -185,9 +194,9 @@
                     </div>
                 </div>
 
-                <!-- Machine SVG Canvas -->
+                <!-- SVG Cross-Section Canvas -->
                 <div class="p-3 bg-slate-950 overflow-x-auto">
-                    <svg id="machine-svg" viewBox="0 0 1100 440" class="w-full h-auto min-w-[780px] select-none rounded-xl bg-slate-900 border border-slate-800">
+                    <svg id="machine-svg" viewBox="0 0 1140 460" class="w-full h-auto min-w-[840px] select-none rounded-xl bg-slate-900 border border-slate-800">
                         <defs>
                             <pattern id="dark-grid" width="24" height="24" patternUnits="userSpaceOnUse">
                                 <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1e293b" stroke-width="1"/>
@@ -211,216 +220,320 @@
                                 <stop offset="100%" stop-color="#38bdf8"/>
                             </linearGradient>
                         </defs>
-                        <rect width="1100" height="440" fill="url(#dark-grid)"/>
+                        <rect width="1140" height="460" fill="url(#dark-grid)"/>
 
-                        <!-- Zone Headers -->
-                        <text x="195" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#94a3b8">CLAMPING UNIT (ชุดจับยึดแม่พิมพ์)</text>
-                        <text x="415" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#38bdf8">MOLD (แม่พิมพ์)</text>
-                        <text x="770" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#fb923c">INJECTION UNIT (ชุดฉีดพลาสติก)</text>
+                        <!-- Top Zone Headers -->
+                        <text x="155" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#94a3b8">CLAMPING UNIT (ชุดจับยึดแม่พิมพ์)</text>
+                        <text x="415" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#38bdf8">MOLD: CORE (B-SIDE) ⇄ CAVITY (A-SIDE)</text>
+                        <text x="810" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#fb923c">INJECTION UNIT (ชุดฉีดพลาสติก)</text>
 
-                        <!-- Machine Base -->
-                        <rect x="35" y="330" width="1000" height="28" rx="4" fill="#1e293b" stroke="#334155"/>
-                        <rect x="355" y="330" width="120" height="28" fill="#020617" stroke="#334155"/>
+                        <!-- Machine Base with Drop Chute under Daylight -->
+                        <rect x="28" y="348" width="332" height="26" rx="4" fill="#1e293b" stroke="#334155"/>
+                        <rect x="485" y="348" width="625" height="26" rx="4" fill="#1e293b" stroke="#334155"/>
+                        <rect x="360" y="348" width="125" height="26" fill="#020617" stroke="#334155" stroke-dasharray="4,3"/>
+                        <text x="422" y="365" text-anchor="middle" font-size="9" font-weight="600" fill="#64748b">DROP CHUTE</text>
 
-                        <!-- Tie Bars -->
+                        <!-- Tie Bars (Upper & Lower) -->
                         <g id="mpart-tiebars" class="svg-part" onclick="inspectPart('tiebars')">
-                            <rect id="m-tb-top" x="65" y="130" width="420" height="11" rx="2" fill="url(#m-light)"/>
-                            <rect id="m-tb-bot" x="65" y="285" width="420" height="11" rx="2" fill="url(#m-light)"/>
+                            <rect id="m-tb-top" x="62" y="122" width="440" height="11" rx="2" fill="url(#m-light)"/>
+                            <rect id="m-tb-bot" x="62" y="300" width="440" height="11" rx="2" fill="url(#m-light)"/>
                         </g>
 
-                        <!-- CLAMPING MECHANISMS (3 Types) -->
+                        <!-- =============================================== -->
+                        <!-- CLAMPING MECHANISMS (3 TYPES)                   -->
+                        <!-- =============================================== -->
                         <g id="mpart-clamping" class="svg-part" onclick="inspectPart('clamping')">
-                            <!-- 1. Toggle -->
+                            <!-- 1. Toggle Clamping -->
                             <g id="m-clamp-toggle">
-                                <rect x="60" y="112" width="30" height="218" rx="4" fill="url(#m-metal)" stroke="#0f172a"/>
-                                <rect x="20" y="195" width="40" height="36" rx="3" fill="#0284c7"/>
-                                <line id="m-tog-rod" x1="60" y1="213" x2="155" y2="213" stroke="#94a3b8" stroke-width="9" stroke-linecap="round"/>
-                                <rect id="m-tog-cross" x="148" y="196" width="16" height="34" rx="3" fill="#38bdf8"/>
-                                <line id="m-tog-u1" x1="90" y1="158" x2="175" y2="178" stroke="#64748b" stroke-width="10" stroke-linecap="round"/>
-                                <line id="m-tog-u2" x1="175" y1="178" x2="260" y2="158" stroke="#64748b" stroke-width="10" stroke-linecap="round"/>
-                                <line id="m-tog-ul" x1="156" y1="205" x2="175" y2="178" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
-                                <line id="m-tog-d1" x1="90" y1="268" x2="175" y2="248" stroke="#64748b" stroke-width="10" stroke-linecap="round"/>
-                                <line id="m-tog-d2" x1="175" y1="248" x2="260" y2="268" stroke="#64748b" stroke-width="10" stroke-linecap="round"/>
-                                <line id="m-tog-dl" x1="156" y1="221" x2="175" y2="248" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
-                                <circle id="m-pin-um" cx="175" cy="178" r="5" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
-                                <circle id="m-pin-dm" cx="175" cy="248" r="5" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+                                <rect x="52" y="106" width="28" height="242" rx="4" fill="url(#m-metal)" stroke="#0f172a"/>
+                                <rect x="14" y="198" width="38" height="36" rx="3" fill="#0284c7"/>
+                                <line id="m-tog-rod" x1="52" y1="216" x2="132" y2="216" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+                                <rect id="m-tog-cross" x="126" y="198" width="14" height="36" rx="3" fill="#38bdf8"/>
+                                <!-- Upper Toggle Links -->
+                                <line id="m-tog-u1" x1="80" y1="150" x2="162" y2="174" stroke="#64748b" stroke-width="9" stroke-linecap="round"/>
+                                <line id="m-tog-u2" x1="162" y1="174" x2="244" y2="150" stroke="#64748b" stroke-width="9" stroke-linecap="round"/>
+                                <line id="m-tog-ul" x1="134" y1="206" x2="162" y2="174" stroke="#94a3b8" stroke-width="5.5" stroke-linecap="round"/>
+                                <!-- Lower Toggle Links -->
+                                <line id="m-tog-d1" x1="80" y1="282" x2="162" y2="258" stroke="#64748b" stroke-width="9" stroke-linecap="round"/>
+                                <line id="m-tog-d2" x1="162" y1="258" x2="244" y2="282" stroke="#64748b" stroke-width="9" stroke-linecap="round"/>
+                                <line id="m-tog-dl" x1="134" y1="226" x2="162" y2="258" stroke="#94a3b8" stroke-width="5.5" stroke-linecap="round"/>
+                                <!-- Pins -->
+                                <circle id="m-pin-um" cx="162" cy="174" r="4.5" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+                                <circle id="m-pin-dm" cx="162" cy="258" r="4.5" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+                                <text x="128" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#38bdf8">TOGGLE CLAMP</text>
                             </g>
-                            <!-- 2. Direct Hydraulic -->
+
+                            <!-- 2. Direct Hydraulic Clamping (Twin outer rams leaving center open for Ejector Cylinder) -->
                             <g id="m-clamp-hydraulic" class="hidden">
-                                <rect x="45" y="150" width="165" height="126" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
-                                <rect x="55" y="162" width="145" height="102" rx="4" fill="#0f172a"/>
-                                <rect id="m-hyd-oil" x="55" y="162" width="60" height="102" rx="3" fill="url(#m-hyd)"/>
-                                <rect id="m-hyd-piston" x="115" y="162" width="20" height="102" rx="2" fill="url(#m-light)"/>
-                                <rect id="m-hyd-ram" x="135" y="195" width="125" height="36" fill="url(#m-light)"/>
-                                <text x="128" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="#38bdf8">DIRECT HYDRAULIC</text>
+                                <rect x="34" y="138" width="142" height="156" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+                                <!-- Upper Hyd Chamber -->
+                                <rect x="44" y="148" width="122" height="40" rx="3" fill="#0f172a"/>
+                                <rect id="m-hyd-oil-u" x="44" y="148" width="52" height="40" rx="2" fill="url(#m-hyd)"/>
+                                <rect id="m-hyd-pis-u" x="96" y="148" width="16" height="40" rx="2" fill="url(#m-light)"/>
+                                <rect id="m-hyd-ram-u" x="112" y="160" width="132" height="16" fill="url(#m-light)"/>
+                                <!-- Lower Hyd Chamber -->
+                                <rect x="44" y="244" width="122" height="40" rx="3" fill="#0f172a"/>
+                                <rect id="m-hyd-oil-d" x="44" y="244" width="52" height="40" rx="2" fill="url(#m-hyd)"/>
+                                <rect id="m-hyd-pis-d" x="96" y="244" width="16" height="40" rx="2" fill="url(#m-light)"/>
+                                <rect id="m-hyd-ram-d" x="112" y="256" width="132" height="16" fill="url(#m-light)"/>
+                                <text x="105" y="128" text-anchor="middle" font-size="10" font-weight="700" fill="#38bdf8">DIRECT HYDRAULIC</text>
                             </g>
-                            <!-- 3. Two-Platen -->
+
+                            <!-- 3. Two-Platen Compact Clamping -->
                             <g id="m-clamp-two-platen" class="hidden">
-                                <rect x="140" y="320" width="280" height="8" rx="2" fill="#64748b"/>
-                                <rect x="140" y="201" width="80" height="24" rx="4" fill="#475569"/>
-                                <line id="m-tp-rod" x1="220" y1="213" x2="260" y2="213" stroke="#cbd5e1" stroke-width="8"/>
+                                <rect x="135" y="338" width="320" height="7" rx="2" fill="#64748b"/>
+                                <!-- Side Travel Cylinder -->
+                                <rect x="118" y="148" width="76" height="18" rx="3" fill="#475569"/>
+                                <line id="m-tp-rod-u" x1="194" y1="157" x2="244" y2="157" stroke="#cbd5e1" stroke-width="6"/>
+                                <rect x="118" y="266" width="76" height="18" rx="3" fill="#475569"/>
+                                <line id="m-tp-rod-d" x1="194" y1="275" x2="244" y2="275" stroke="#cbd5e1" stroke-width="6"/>
+                                <!-- Half-Nuts moving with platen -->
                                 <g id="m-tp-nuts">
-                                    <rect id="m-tp-nt" x="242" y="120" width="24" height="30" rx="3" fill="#f59e0b"/>
-                                    <rect id="m-tp-nb" x="242" y="276" width="24" height="30" rx="3" fill="#f59e0b"/>
+                                    <rect id="m-tp-nt" x="224" y="114" width="22" height="27" rx="3" fill="#f59e0b"/>
+                                    <rect id="m-tp-nb" x="224" y="292" width="22" height="27" rx="3" fill="#f59e0b"/>
                                 </g>
-                                <rect x="458" y="120" width="30" height="30" rx="4" fill="#0284c7"/>
-                                <rect x="458" y="276" width="30" height="30" rx="4" fill="#0284c7"/>
-                                <text x="178" y="190" text-anchor="middle" font-size="10" font-weight="700" fill="#38bdf8">TWO-PLATEN COMPACT</text>
+                                <!-- High-Pressure Clamping Cylinders on Stationary Platen -->
+                                <rect x="492" y="114" width="28" height="27" rx="4" fill="#0284c7"/>
+                                <rect x="492" y="292" width="28" height="27" rx="4" fill="#0284c7"/>
+                                <text x="155" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#38bdf8">TWO-PLATEN COMPACT</text>
                             </g>
                         </g>
 
-                        <!-- MOVING ASSEMBLY -->
-                        <g id="m-moving-group">
-                            <rect x="260" y="110" width="32" height="220" rx="4" fill="url(#m-metal)" stroke="#0f172a"/>
-                            <!-- Ejector -->
-                            <g id="mpart-ejector" class="svg-part" onclick="inspectPart('ejector')">
-                                <rect x="294" y="180" width="8" height="66" rx="1" fill="#eab308"/>
-                                <line x1="302" y1="192" x2="342" y2="192" stroke="#eab308" stroke-width="3.5" stroke-linecap="round"/>
-                                <line x1="302" y1="234" x2="342" y2="234" stroke="#eab308" stroke-width="3.5" stroke-linecap="round"/>
+                        <!-- =============================================== -->
+                        <!-- MOVING ASSEMBLY (B-SIDE: PLATEN + EJECTOR + CORE) -->
+                        <!-- =============================================== -->
+                        <g id="m-moving-group" transform="translate(0, 0)">
+                            <!-- Ejector Hydraulic Cylinder (Mounted behind Moving Platen!) -->
+                            <g id="mpart-ejector-cyl" class="svg-part" onclick="inspectPart('ejector_cyl')">
+                                <rect id="m-ej-cyl-body" x="192" y="198" width="52" height="36" rx="5" fill="#1e293b" stroke="#eab308" stroke-width="2"/>
+                                <rect id="m-ej-cyl-oil" x="196" y="203" width="14" height="26" rx="2" fill="#facc15" opacity="0.5"/>
+                                <text x="218" y="191" text-anchor="middle" font-size="8.5" font-weight="700" fill="#facc15">EJECTOR CYL.</text>
                             </g>
-                            <!-- Mold Core -->
-                            <g id="mpart-mold-core" class="svg-part" onclick="inspectPart('mold')">
-                                <path d="M 292 146 L 354 146 L 354 172 L 336 172 L 336 254 L 354 254 L 354 280 L 292 280 Z" fill="#64748b" stroke="#94a3b8"/>
-                                <rect x="336" y="182" width="22" height="62" rx="3" fill="#94a3b8"/>
-                                <circle id="m-cool-1" cx="314" cy="164" r="5" fill="#0ea5e9" opacity="0.4"/>
-                                <circle id="m-cool-2" cx="314" cy="262" r="5" fill="#0ea5e9" opacity="0.4"/>
+
+                            <!-- Moving Platen (B-Side) -->
+                            <rect x="244" y="106" width="34" height="242" rx="4" fill="url(#m-metal)" stroke="#0f172a"/>
+                            <!-- Center Clearance Hole for Ejector Rod -->
+                            <rect x="244" y="210" width="34" height="12" fill="#0f172a"/>
+
+                            <!-- Ejector Box / Spacer Frame (Hollow cavity for Ejector Plate stroke) -->
+                            <rect x="278" y="142" width="36" height="20" fill="#334155" stroke="#475569"/>
+                            <rect x="278" y="270" width="36" height="20" fill="#334155" stroke="#475569"/>
+                            <rect x="278" y="162" width="36" height="108" fill="#0f172a"/>
+
+                            <!-- Core Mold Block (B-Side / Male / Moving) -->
+                            <g id="mpart-core" class="svg-part" onclick="inspectPart('core')">
+                                <rect x="314" y="142" width="52" height="148" rx="2" fill="#64748b" stroke="#94a3b8"/>
+                                <!-- Protruding Core Boss (Male protrusion that plastic shrinks onto!) -->
+                                <rect x="366" y="184" width="18" height="64" rx="3" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1"/>
+                                <!-- Cooling Channels inside Core -->
+                                <circle id="m-cool-1" cx="336" cy="158" r="5" fill="#0ea5e9" opacity="0.4"/>
+                                <circle id="m-cool-2" cx="336" cy="274" r="5" fill="#0ea5e9" opacity="0.4"/>
+                                <!-- Label CORE / B-SIDE -->
+                                <text x="340" y="133" text-anchor="middle" font-size="10" font-weight="800" fill="#38bdf8">CORE (B-SIDE)</text>
+                            </g>
+
+                            <!-- EJECTOR PLATE & 3 EJECTOR PINS (Slides RIGHT through Core!) -->
+                            <g id="m-ejector-asm" class="svg-part" onclick="inspectPart('ejector_pins')" transform="translate(0, 0)">
+                                <!-- Ejector Rod -->
+                                <rect x="210" y="212" width="74" height="8" rx="2" fill="#facc15"/>
+                                <!-- Ejector Plate -->
+                                <rect x="282" y="166" width="10" height="100" rx="2" fill="#eab308" stroke="#fef08a" stroke-width="1"/>
+                                <!-- Pin 1 (Upper Flange Ejector Pin) -->
+                                <line x1="292" y1="177" x2="366" y2="177" stroke="#facc15" stroke-width="3.5" stroke-linecap="round"/>
+                                <!-- Pin 2 (Center / Sprue Puller Ejector Pin) -->
+                                <line x1="292" y1="216" x2="384" y2="216" stroke="#facc15" stroke-width="3.5" stroke-linecap="round"/>
+                                <!-- Pin 3 (Lower Flange Ejector Pin) -->
+                                <line x1="292" y1="255" x2="366" y2="255" stroke="#facc15" stroke-width="3.5" stroke-linecap="round"/>
+                                <!-- Pin Label -->
+                                <text x="328" y="306" text-anchor="middle" font-size="9" font-weight="700" fill="#facc15">EJECTOR PINS</text>
+                            </g>
+
+                            <!-- MOLDED PLASTIC PART (Lives on Core! Moves WITH Core on Opening, Pushed off by Ejector Pins!) -->
+                            <g id="m-part-on-core" opacity="0" transform="translate(0, 0)">
+                                <!-- C-Shaped Part gripping the Core Boss (x=366..390, y=170..262) -->
+                                <path id="m-part-body" d="M 366 170 L 390 170 L 390 262 L 366 262 L 366 248 L 384 248 L 384 184 L 366 184 Z" fill="#f97316" stroke="#0f172a" stroke-width="1"/>
+                                <!-- Attached Sprue pulled cleanly from Cavity side -->
+                                <path id="m-part-sprue" d="M 390 211 L 443 213 L 443 219 L 390 221 Z" fill="#f97316"/>
+                            </g>
+
+                            <!-- Thermal Shrinkage Arrows (Visible in Step 4: Packing & Cooling) -->
+                            <g id="m-shrink-arrows" opacity="0">
+                                <text x="378" y="160" text-anchor="middle" font-size="9" font-weight="700" fill="#34d399">⬇ หดตัวรัดแกน Core</text>
+                                <path d="M 378 164 L 378 175" stroke="#34d399" stroke-width="2" marker-end="url(#arrow)"/>
+                                <path d="M 378 268 L 378 257" stroke="#34d399" stroke-width="2"/>
+                            </g>
+
+                            <!-- Core Retention Callout Badge (Visible in Step 6: Mold Opening) -->
+                            <g id="m-core-retain-badge" opacity="0">
+                                <rect x="332" y="88" width="118" height="22" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+                                <text x="391" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#34d399">✓ ชิ้นงานติดฝั่ง Core</text>
                             </g>
                         </g>
 
-                        <!-- STATIONARY ASSEMBLY -->
-                        <g id="mpart-mold-cav" class="svg-part" onclick="inspectPart('mold')">
-                            <path d="M 418 146 L 455 146 L 455 280 L 418 280 L 418 258 L 435 258 L 435 168 L 418 168 Z" fill="#64748b" stroke="#94a3b8"/>
-                            <path d="M 435 209 L 495 206 L 495 220 L 435 217 Z" fill="#1e293b"/>
-                            <circle id="m-cool-3" cx="443" cy="158" r="5" fill="#0ea5e9" opacity="0.4"/>
-                            <circle id="m-cool-4" cx="443" cy="268" r="5" fill="#0ea5e9" opacity="0.4"/>
+                        <!-- =============================================== -->
+                        <!-- STATIONARY ASSEMBLY (A-SIDE: CAVITY + PLATEN)   -->
+                        <!-- =============================================== -->
+                        <g id="mpart-cavity" class="svg-part" onclick="inspectPart('cavity')">
+                            <!-- Cavity Mold Block (Female pocket: x=442..485, pocket x=442..466 y=170..262) -->
+                            <path d="M 442 142 L 485 142 L 485 290 L 442 290 L 442 262 L 466 262 L 466 170 L 442 170 Z" fill="#64748b" stroke="#94a3b8"/>
+                            <!-- Sprue Bushing Channel -->
+                            <path d="M 466 211 L 519 213 L 519 219 L 466 221 Z" fill="#0f172a"/>
+                            <!-- Cooling Channels inside Cavity -->
+                            <circle id="m-cool-3" cx="473" cy="156" r="5" fill="#0ea5e9" opacity="0.4"/>
+                            <circle id="m-cool-4" cx="473" cy="276" r="5" fill="#0ea5e9" opacity="0.4"/>
+                            <!-- Label CAVITY / A-SIDE -->
+                            <text x="466" y="133" text-anchor="middle" font-size="10" font-weight="800" fill="#fb923c">CAVITY (A-SIDE)</text>
                         </g>
-                        <path d="M 455 110 L 488 110 L 488 200 L 455 200 Z M 455 226 L 488 226 L 488 330 L 455 330 Z" fill="url(#m-metal)" stroke="#0f172a"/>
+                        <!-- Stationary Platen -->
+                        <path d="M 485 106 L 519 106 L 519 200 L 485 200 Z M 485 232 L 519 232 L 519 348 L 485 348 Z" fill="url(#m-metal)" stroke="#0f172a"/>
 
-                        <!-- MOLDED PLASTIC PART -->
-                        <g id="m-plastic-group" opacity="0">
-                            <path id="m-pl-sprue" d="M 435 210 L 495 207 L 495 219 L 435 216 Z" fill="#f97316"/>
-                            <path id="m-pl-cav" d="M 418 170 L 434 170 L 434 256 L 418 256 L 418 244 L 423 244 L 423 182 L 418 182 Z" fill="#f97316"/>
-                        </g>
-                        <!-- FALLING FG -->
+                        <!-- =============================================== -->
+                        <!-- FALLING FG PART & CONVEYOR SYSTEM               -->
+                        <!-- =============================================== -->
                         <g id="m-fg-part" opacity="0">
-                            <path d="M -8 -20 L 8 -20 L 8 20 L -8 20 L -8 10 L -2 10 L -2 -10 L -8 -10 Z" fill="#10b981" stroke="#047857" stroke-width="1.5"/>
+                            <path d="M -12 -24 L 12 -24 L 12 24 L -12 24 L -12 12 L 4 12 L 4 -12 L -12 -12 Z" fill="#10b981" stroke="#047857" stroke-width="1.5"/>
                         </g>
 
-                        <!-- CONVEYOR & FG BOX -->
-                        <rect x="330" y="395" width="230" height="12" rx="6" fill="#334155"/>
-                        <rect x="575" y="370" width="85" height="48" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
-                        <text x="617" y="392" text-anchor="middle" font-size="11" font-weight="700" fill="#34d399">FG BOX</text>
-                        <text x="617" y="407" text-anchor="middle" font-size="9" fill="#6ee7b7">OK PASS ✓</text>
+                        <!-- FG Conveyor & Box -->
+                        <g id="mpart-conveyor" class="svg-part" onclick="inspectPart('conveyor')">
+                            <rect x="335" y="410" width="255" height="14" rx="7" fill="#334155" stroke="#475569"/>
+                            <circle cx="350" cy="417" r="4" fill="#94a3b8"/>
+                            <circle cx="462" cy="417" r="4" fill="#94a3b8"/>
+                            <circle cx="575" cy="417" r="4" fill="#94a3b8"/>
+                            <text x="462" y="438" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8">FG CONVEYOR (สายพานลำเลียงชิ้นงาน)</text>
+                            <rect x="605" y="384" width="95" height="48" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+                            <text x="652" y="405" text-anchor="middle" font-size="11" font-weight="800" fill="#34d399">FG BOX</text>
+                            <text x="652" y="421" text-anchor="middle" font-size="9.5" fill="#6ee7b7">OK PASS ✓</text>
+                        </g>
 
-                        <!-- INJECTION UNIT -->
+                        <!-- =============================================== -->
+                        <!-- INJECTION UNIT (HOPPER, BARREL, SCREW, NOZZLE)  -->
+                        <!-- =============================================== -->
                         <g id="mpart-hopper" class="svg-part" onclick="inspectPart('hopper')">
-                            <polygon points="755,50 865,50 830,136 790,136" fill="#334155" stroke="#64748b" stroke-width="2"/>
-                            <rect x="795" y="136" width="30" height="42" fill="#475569"/>
-                            <polygon points="768,70 852,70 828,134 792,134" fill="#fbbf24" opacity="0.85"/>
-                            <text x="810" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">HOPPER DRYER</text>
+                            <polygon points="790,50 900,50 865,136 825,136" fill="#334155" stroke="#64748b" stroke-width="2"/>
+                            <rect x="830" y="136" width="30" height="44" fill="#475569"/>
+                            <polygon points="803,70 887,70 863,134 827,134" fill="#fbbf24" opacity="0.88"/>
+                            <text x="845" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#fbbf24">HOPPER DRYER</text>
                         </g>
+                        <!-- Falling Resin Pellets -->
                         <g id="m-pellets" fill="#fbbf24" opacity="0">
-                            <circle id="m-pel-1" cx="806" cy="146" r="3"/>
-                            <circle id="m-pel-2" cx="814" cy="158" r="3"/>
-                            <circle id="m-pel-3" cx="809" cy="170" r="3"/>
+                            <circle id="m-pel-1" cx="841" cy="146" r="3"/>
+                            <circle id="m-pel-2" cx="849" cy="158" r="3"/>
+                            <circle id="m-pel-3" cx="844" cy="170" r="3"/>
                         </g>
 
-                        <!-- Scalable Screw & Barrel -->
+                        <!-- Scalable Screw & Barrel (Scales with Screw Size A / B / C) -->
                         <g id="m-screw-scalable" transform="translate(0, 0)">
+                            <!-- Nozzle -->
                             <g id="mpart-nozzle" class="svg-part" onclick="inspectPart('nozzle')">
-                                <polygon points="495,207 535,190 535,236 495,219" fill="url(#m-metal)"/>
-                                <polygon points="495,210 535,201 535,225 495,216" fill="#f97316"/>
+                                <polygon points="519,210 562,192 562,240 519,222" fill="url(#m-metal)"/>
+                                <polygon points="519,213 562,204 562,228 519,219" fill="#f97316"/>
+                                <text x="540" y="184" text-anchor="middle" font-size="9" font-weight="700" fill="#fb923c">NOZZLE</text>
                             </g>
+                            <!-- Barrel & Heater Bands -->
                             <g id="mpart-barrel" class="svg-part" onclick="inspectPart('barrel')">
-                                <rect x="535" y="180" width="335" height="66" rx="3" fill="url(#m-metal)"/>
-                                <rect x="535" y="191" width="330" height="44" fill="url(#m-melt)"/>
+                                <rect x="562" y="182" width="342" height="68" rx="3" fill="url(#m-metal)"/>
+                                <rect x="562" y="193" width="337" height="46" fill="url(#m-melt)"/>
                                 <g class="heater-glow" fill="#ef4444">
-                                    <rect x="550" y="172" width="42" height="7" rx="2"/><rect x="550" y="247" width="42" height="7" rx="2"/>
-                                    <rect x="610" y="172" width="42" height="7" rx="2"/><rect x="610" y="247" width="42" height="7" rx="2"/>
-                                    <rect x="670" y="172" width="42" height="7" rx="2"/><rect x="670" y="247" width="42" height="7" rx="2"/>
-                                    <rect x="730" y="172" width="42" height="7" rx="2"/><rect x="730" y="247" width="42" height="7" rx="2"/>
+                                    <rect x="580" y="174" width="42" height="7" rx="2"/><rect x="580" y="251" width="42" height="7" rx="2"/>
+                                    <rect x="642" y="174" width="42" height="7" rx="2"/><rect x="642" y="251" width="42" height="7" rx="2"/>
+                                    <rect x="704" y="174" width="42" height="7" rx="2"/><rect x="704" y="251" width="42" height="7" rx="2"/>
+                                    <rect x="766" y="174" width="42" height="7" rx="2"/><rect x="766" y="251" width="42" height="7" rx="2"/>
                                 </g>
                             </g>
+                            <!-- Reciprocating Screw -->
                             <g id="m-screw-asm">
                                 <g id="mpart-screw" class="svg-part" onclick="inspectPart('screw')">
-                                    <polygon points="565,213 588,196 588,230" fill="#e2e8f0"/>
-                                    <rect x="588" y="193" width="9" height="40" rx="2" fill="#facc15"/>
-                                    <polygon points="597,202 680,202 760,206 880,208 880,218 760,220 680,224 597,224" fill="url(#m-light)"/>
+                                    <polygon points="592,216 615,199 615,233" fill="#e2e8f0"/>
+                                    <rect x="615" y="196" width="9" height="40" rx="2" fill="#facc15"/>
+                                    <polygon points="624,205 710,205 790,209 910,211 910,221 790,223 710,227 624,227" fill="url(#m-light)"/>
                                     <g stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round">
-                                        <line x1="612" y1="193" x2="624" y2="233"/><line x1="640" y1="193" x2="652" y2="233"/>
-                                        <line x1="668" y1="193" x2="680" y2="233"/><line x1="696" y1="193" x2="708" y2="233"/>
-                                        <line x1="724" y1="193" x2="736" y2="233"/><line x1="752" y1="193" x2="764" y2="233"/>
-                                        <line x1="780" y1="193" x2="792" y2="233"/><line x1="808" y1="193" x2="820" y2="233"/>
+                                        <line x1="640" y1="196" x2="652" y2="236"/><line x1="668" y1="196" x2="680" y2="236"/>
+                                        <line x1="696" y1="196" x2="708" y2="236"/><line x1="724" y1="196" x2="736" y2="236"/>
+                                        <line x1="752" y1="196" x2="764" y2="236"/><line x1="780" y1="196" x2="792" y2="236"/>
+                                        <line x1="808" y1="196" x2="820" y2="236"/><line x1="836" y1="196" x2="848" y2="236"/>
                                     </g>
                                 </g>
                             </g>
                         </g>
 
                         <!-- Drive Motor -->
-                        <rect x="870" y="165" width="28" height="96" rx="4" fill="#334155"/>
-                        <rect x="898" y="188" width="110" height="50" rx="6" fill="#0369a1"/>
-                        <text x="953" y="217" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">DRIVE MOTOR</text>
-                        <text id="m-svg-screw-lbl" x="710" y="285" text-anchor="middle" font-size="11" font-weight="700" fill="#fb923c">Screw Size B (Ø36 mm)</text>
+                        <rect x="904" y="168" width="28" height="96" rx="4" fill="#334155"/>
+                        <rect x="932" y="191" width="112" height="50" rx="6" fill="#0369a1"/>
+                        <text x="988" y="220" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">DRIVE MOTOR</text>
+                        <text id="m-svg-screw-lbl" x="740" y="294" text-anchor="middle" font-size="11" font-weight="700" fill="#fb923c">Screw Size B (Ø36 mm)</text>
                     </svg>
                 </div>
 
-                <!-- 7-Step Timeline Bar -->
+                <!-- 7-Step Interactive Timeline Bar -->
                 <div class="px-4 py-3 bg-slate-900 border-t border-slate-800">
                     <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2" id="m-stage-pills"></div>
                 </div>
             </div>
 
-            <!-- Telemetry & Part Inspector -->
+            <!-- Live Telemetry & Interactive Part Inspector -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Live Telemetry (5 cols) -->
                 <div class="lg:col-span-5 bg-slate-900 rounded-2xl border border-slate-800 p-4 shadow-lg">
-                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Live Telemetry (ค่าพารามิเตอร์เรียลไทม์)</h2>
-                    <div class="grid grid-cols-2 gap-3">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Live Machine Telemetry (ค่าพารามิเตอร์เรียลไทม์)</h2>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5">
                         <div class="bg-slate-950 rounded-xl p-3 border border-slate-800">
-                            <div class="text-[11px] text-slate-400">Melt Temp</div>
-                            <div class="text-xl font-bold text-orange-400 font-mono-num"><span id="m-tel-temp">225</span> °C</div>
+                            <div class="text-[11px] text-slate-400">Clamping Force</div>
+                            <div class="text-lg font-bold text-indigo-400 font-mono-num"><span id="m-tel-clamp">0</span> Ton</div>
                         </div>
                         <div class="bg-slate-950 rounded-xl p-3 border border-slate-800">
                             <div class="text-[11px] text-slate-400">Injection Pressure</div>
-                            <div class="text-xl font-bold text-sky-400 font-mono-num"><span id="m-tel-press">0</span> MPa</div>
+                            <div class="text-lg font-bold text-sky-400 font-mono-num"><span id="m-tel-press">0</span> bar</div>
                         </div>
                         <div class="bg-slate-950 rounded-xl p-3 border border-slate-800">
-                            <div class="text-[11px] text-slate-400">Clamping Force</div>
-                            <div class="text-xl font-bold text-indigo-400 font-mono-num"><span id="m-tel-clamp">0</span> Ton</div>
+                            <div class="text-[11px] text-slate-400">Melt Temperature</div>
+                            <div class="text-lg font-bold text-orange-400 font-mono-num"><span id="m-tel-temp">225</span> °C</div>
                         </div>
                         <div class="bg-slate-950 rounded-xl p-3 border border-slate-800">
-                            <div class="text-[11px] text-slate-400">Screw Position</div>
-                            <div class="text-xl font-bold text-emerald-400 font-mono-num"><span id="m-tel-screw">65.0</span> mm</div>
+                            <div class="text-[11px] text-slate-400">Mold Opening (Daylight)</div>
+                            <div class="text-lg font-bold text-teal-400 font-mono-num"><span id="m-tel-open">320</span> mm</div>
+                        </div>
+                        <div class="col-span-2 bg-slate-950 rounded-xl p-3 border border-slate-800 flex items-center justify-between">
+                            <div>
+                                <div class="text-[11px] text-slate-400">Ejector System Status (ชุดเข็มกระทุ้งฝั่ง Core)</div>
+                                <div id="m-tel-ej" class="text-sm font-bold text-slate-300 font-mono-num mt-0.5">RETRACTED (เก็บเข็ม)</div>
+                            </div>
+                            <span id="m-tel-ej-badge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-400">IDLE</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="lg:col-span-7 bg-slate-900 rounded-2xl border border-slate-800 p-4 shadow-lg">
-                    <div class="flex items-center justify-between mb-2">
-                        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Part Inspector (คลิกบนภาพเครื่องหรือปุ่มเพื่ออ่านคำอธิบาย)</h2>
-                    </div>
-                    <div class="flex flex-wrap gap-1.5 mb-3" id="m-part-btns"></div>
-                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
-                        <div class="flex items-center justify-between mb-1">
-                            <h3 id="m-insp-title" class="text-sm font-bold text-sky-400">สกรู 3 โซน (Reciprocating Screw)</h3>
-                            <span id="m-insp-zone" class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">Injection Unit</span>
+                <!-- Interactive Part Inspector (7 cols) -->
+                <div class="lg:col-span-7 bg-slate-900 rounded-2xl border border-slate-800 p-4 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Interactive Part Inspector (คลิกชิ้นส่วนบนภาพ SVG หรือปุ่มด้านล่าง)</h2>
                         </div>
-                        <p id="m-insp-desc" class="text-xs text-slate-300 leading-relaxed"></p>
+                        <div class="flex flex-wrap gap-1.5 mb-3" id="m-part-btns"></div>
+                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                <h3 id="m-insp-title" class="text-sm font-bold text-sky-400">แม่พิมพ์ฝั่ง Core (B-Side / Moving Half)</h3>
+                                <span id="m-insp-zone" class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">Moving Mold (B-Side)</span>
+                            </div>
+                            <p id="m-insp-desc" class="text-xs text-slate-300 leading-relaxed"></p>
+                            <div id="m-insp-note" class="mt-2.5 pt-2.5 border-t border-slate-800 text-[11px] text-emerald-300/90 leading-relaxed"></div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- TAB 2: DEFECT CYCLE SIMULATOR (MAIN UPGRADE)              -->
+        <!-- TAB 2: DEFECT CYCLE SIMULATOR (8 DEFECTS FULL CYCLE)      -->
         <!-- ========================================================= -->
-        <section id="tab-defect" class="space-y-5">
+        <section id="tab-defect" class="hidden space-y-5">
 
             <!-- 8 Defect Selector Strip -->
             <div class="bg-slate-900 rounded-2xl border border-slate-800 p-3.5 shadow-lg">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                     <div class="flex items-center gap-2">
                         <span class="px-2 py-0.5 rounded bg-rose-500/20 border border-rose-500/40 text-rose-400 text-[11px] font-bold uppercase">Defect Cycle Lab</span>
-                        <span class="text-xs sm:text-sm font-bold text-white">เลือกอาการงานเสีย (8 Common Defects) เพื่อจำลองการเกิดปัญหาแบบเต็มวงจร 7 ขั้นตอน</span>
+                        <span class="text-xs sm:text-sm font-bold text-white">เลือกอาการงานเสีย (8 Common Defects) เพื่อจำลองการเกิดปัญหาและการปลดชิ้นงานฝั่ง Core เต็มวงจร</span>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2" id="d-selector-grid"></div>
@@ -428,17 +541,15 @@
 
             <!-- FULL ANIMATED DEFECT PROCESS SVG CARD -->
             <div class="bg-slate-900 rounded-2xl border border-slate-800 shadow-lg overflow-hidden">
-                <!-- Playback & Status Header (Identical to Tab 1) -->
                 <div class="px-4 py-3 bg-slate-950/70 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
                     <div class="flex flex-wrap items-center gap-2.5">
                         <span id="d-status-dot" class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
                         <span id="d-active-title" class="text-sm sm:text-base font-bold text-white">1. Short Shot (ฉีดไม่เต็ม)</span>
                         <span id="d-qc-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
-                            NG - เสียรุนแรง (85%)
+                            NG - พบปัญหา (85%)
                         </span>
                     </div>
 
-                    <!-- Playback Controls -->
                     <div class="flex flex-wrap items-center gap-2">
                         <button onclick="dPrevStep()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition" title="ขั้นตอนก่อนหน้า">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
@@ -466,9 +577,9 @@
                     <span id="d-warning-text">คำเตือนผลข้างเคียง</span>
                 </div>
 
-                <!-- FULL ANIMATED MACHINE-TO-MOLD-TO-FG SVG -->
+                <!-- FULL ANIMATED DEFECT CYCLE SVG -->
                 <div class="p-3 bg-slate-950 overflow-x-auto">
-                    <svg id="defect-cycle-svg" viewBox="0 0 1100 410" class="w-full h-auto min-w-[820px] select-none rounded-xl bg-slate-900 border border-slate-800">
+                    <svg id="defect-cycle-svg" viewBox="0 0 1120 410" class="w-full h-auto min-w-[820px] select-none rounded-xl bg-slate-900 border border-slate-800">
                         <defs>
                             <pattern id="d-grid" width="20" height="20" patternUnits="userSpaceOnUse">
                                 <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e293b" stroke-width="1"/>
@@ -483,152 +594,128 @@
                                 <stop offset="100%" stop-color="#334155"/>
                             </linearGradient>
                         </defs>
-                        <rect width="1100" height="410" fill="url(#d-grid)"/>
+                        <rect width="1120" height="410" fill="url(#d-grid)"/>
 
-                        <!-- Section Dividers & Titles -->
-                        <line x1="415" y1="15" x2="415" y2="395" stroke="#334155" stroke-dasharray="4,4"/>
-                        <line x1="855" y1="15" x2="855" y2="395" stroke="#334155" stroke-dasharray="4,4"/>
-                        <text x="208" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#fb923c">1. INJECTION UNIT (ชุดป้อนเม็ด & หลอมฉีด)</text>
-                        <text x="635" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#38bdf8">2. ZOOMED MOLD CAVITY & CLAMPING (โพรงแม่พิมพ์แบบซูม)</text>
-                        <text x="977" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#34d399">3. FG OUTPUT TRAY (ถาดตรวจสอบชิ้นงาน)</text>
+                        <line x1="410" y1="15" x2="410" y2="395" stroke="#334155" stroke-dasharray="4,4"/>
+                        <line x1="870" y1="15" x2="870" y2="395" stroke="#334155" stroke-dasharray="4,4"/>
+                        <text x="205" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#fb923c">1. INJECTION UNIT (ชุดป้อนเม็ด &amp; หลอมฉีด)</text>
+                        <text x="640" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#38bdf8">2. ZOOMED MOLD: CAVITY (A-SIDE) ⇄ MOVING CORE (B-SIDE)</text>
+                        <text x="995" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#34d399">3. FG INSPECTION TRAY (ถาดตรวจสอบ)</text>
 
-                        <!-- =============================================== -->
-                        <!-- LEFT: INJECTION UNIT (x: 20 - 405)              -->
-                        <!-- =============================================== -->
+                        <!-- LEFT: INJECTION UNIT -->
                         <g id="d-inj-unit">
-                            <!-- Hopper & Dryer -->
-                            <polygon points="85,55 185,55 155,140 115,140" fill="#334155" stroke="#64748b" stroke-width="2"/>
-                            <rect x="122" y="140" width="26" height="45" fill="#475569"/>
-                            <!-- Pellets in Hopper -->
-                            <polygon points="96,74 174,74 152,138 118,138" fill="#fbbf24" opacity="0.85"/>
-                            <text id="d-dryer-lbl" x="135" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">HOPPER DRYER</text>
+                            <polygon points="80,55 180,55 150,140 110,140" fill="#334155" stroke="#64748b" stroke-width="2"/>
+                            <rect x="117" y="140" width="26" height="45" fill="#475569"/>
+                            <polygon points="91,74 169,74 147,138 113,138" fill="#fbbf24" opacity="0.85"/>
+                            <text x="130" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">HOPPER DRYER</text>
 
-                            <!-- Falling Pellets (Step 1-2) -->
                             <g id="d-pellets" fill="#fbbf24" opacity="0">
-                                <circle id="d-pel-1" cx="131" cy="148" r="3"/>
-                                <circle id="d-pel-2" cx="139" cy="162" r="3"/>
-                                <circle id="d-pel-3" cx="134" cy="175" r="3"/>
+                                <circle id="d-pel-1" cx="126" cy="148" r="3"/>
+                                <circle id="d-pel-2" cx="134" cy="162" r="3"/>
+                                <circle id="d-pel-3" cx="129" cy="175" r="3"/>
                             </g>
-                            <!-- Blue Moisture Droplets (Silver Streak NG!) -->
                             <g id="d-moisture-drops" fill="#38bdf8" opacity="0">
-                                <circle id="d-drop-1" cx="127" cy="152" r="3.5"/>
-                                <circle id="d-drop-2" cx="143" cy="166" r="3.5"/>
-                                <circle id="d-drop-3" cx="135" cy="178" r="3"/>
-                                <text x="200" y="160" font-size="10" font-weight="700" fill="#38bdf8">💧 ความชื้นเข้ากระบอก!</text>
+                                <circle cx="122" cy="152" r="3.5"/><circle cx="138" cy="166" r="3.5"/><circle cx="130" cy="178" r="3"/>
+                                <text x="195" y="160" font-size="10" font-weight="700" fill="#38bdf8">💧 ความชื้นเข้ากระบอก!</text>
                             </g>
 
-                            <!-- Barrel & Heater Bands -->
-                            <rect x="65" y="185" width="295" height="62" rx="4" fill="url(#d-steel)" stroke="#0f172a"/>
-                            <rect x="70" y="196" width="290" height="40" fill="url(#d-melt-grad)"/>
+                            <rect x="60" y="185" width="295" height="62" rx="4" fill="url(#d-steel)" stroke="#0f172a"/>
+                            <rect x="65" y="196" width="290" height="40" fill="url(#d-melt-grad)"/>
                             <g class="heater-glow" fill="#ef4444">
-                                <rect x="175" y="177" width="38" height="7" rx="2"/><rect x="175" y="248" width="38" height="7" rx="2"/>
-                                <rect x="230" y="177" width="38" height="7" rx="2"/><rect x="230" y="248" width="38" height="7" rx="2"/>
-                                <rect x="285" y="177" width="38" height="7" rx="2"/><rect x="285" y="248" width="38" height="7" rx="2"/>
+                                <rect x="170" y="177" width="38" height="7" rx="2"/><rect x="170" y="248" width="38" height="7" rx="2"/>
+                                <rect x="225" y="177" width="38" height="7" rx="2"/><rect x="225" y="248" width="38" height="7" rx="2"/>
+                                <rect x="280" y="177" width="38" height="7" rx="2"/><rect x="280" y="248" width="38" height="7" rx="2"/>
                             </g>
 
-                            <!-- Reciprocating Screw (Moves Right to Inject!) -->
                             <g id="d-screw-asm" transform="translate(0,0)">
-                                <polygon points="75,208 265,208 310,211 310,221 265,224 75,224" fill="#cbd5e1"/>
+                                <polygon points="70,208 260,208 305,211 305,221 260,224 70,224" fill="#cbd5e1"/>
                                 <g stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round">
-                                    <line x1="95" y1="198" x2="107" y2="234"/><line x1="125" y1="198" x2="137" y2="234"/>
-                                    <line x1="155" y1="198" x2="167" y2="234"/><line x1="185" y1="198" x2="197" y2="234"/>
-                                    <line x1="215" y1="198" x2="227" y2="234"/><line x1="245" y1="198" x2="257" y2="234"/>
-                                    <line x1="275" y1="198" x2="287" y2="234"/>
+                                    <line x1="90" y1="198" x2="102" y2="234"/><line x1="120" y1="198" x2="132" y2="234"/>
+                                    <line x1="150" y1="198" x2="162" y2="234"/><line x1="180" y1="198" x2="192" y2="234"/>
+                                    <line x1="210" y1="198" x2="222" y2="234"/><line x1="240" y1="198" x2="252" y2="234"/>
+                                    <line x1="270" y1="198" x2="282" y2="234"/>
                                 </g>
-                                <!-- Check Ring & Tip -->
-                                <rect x="305" y="197" width="8" height="38" rx="2" fill="#facc15"/>
-                                <polygon points="313,198 334,216 313,234" fill="#e2e8f0"/>
+                                <rect x="300" y="197" width="8" height="38" rx="2" fill="#facc15"/>
+                                <polygon points="308,198 329,216 308,234" fill="#e2e8f0"/>
                             </g>
 
-                            <!-- Steam Bubbles inside Barrel (Silver Streak) -->
                             <g id="d-barrel-steam" fill="#ffffff" opacity="0">
-                                <circle cx="240" cy="208" r="3.5"/><circle cx="268" cy="222" r="4"/>
-                                <circle cx="298" cy="210" r="3.5"/><circle cx="338" cy="216" r="4"/>
+                                <circle cx="235" cy="208" r="3.5"/><circle cx="263" cy="222" r="4"/>
+                                <circle cx="293" cy="210" r="3.5"/><circle cx="333" cy="216" r="4"/>
                             </g>
 
-                            <!-- Nozzle -->
-                            <polygon points="360,192 405,209 405,223 360,240" fill="url(#d-steel)"/>
-                            <polygon points="360,203 405,212 405,220 360,229" fill="#f97316"/>
+                            <polygon points="355,192 400,209 400,223 355,240" fill="url(#d-steel)"/>
+                            <polygon points="355,203 400,212 400,220 355,229" fill="#f97316"/>
 
-                            <!-- Injection Force Indicator -->
                             <g id="d-inj-arrow" opacity="0">
-                                <line x1="25" y1="216" x2="60" y2="216" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
-                                <polygon points="65,216 53,208 53,224" fill="#f97316"/>
-                                <text x="42" y="200" text-anchor="middle" font-size="10" font-weight="700" fill="#fb923c">INJECT</text>
+                                <line x1="20" y1="216" x2="55" y2="216" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+                                <polygon points="60,216 48,208 48,224" fill="#f97316"/>
+                                <text x="38" y="200" text-anchor="middle" font-size="10" font-weight="700" fill="#fb923c">INJECT</text>
                             </g>
 
-                            <!-- Stage Info Box under Barrel -->
-                            <rect x="40" y="300" width="340" height="72" rx="10" fill="#0f172a" stroke="#1e293b"/>
-                            <text x="55" y="322" font-size="11" font-weight="700" fill="#94a3b8">สถานะปัจจุบัน (Current Step):</text>
-                            <text id="d-svg-step-txt" x="55" y="344" font-size="13" font-weight="700" fill="#38bdf8">ขั้นที่ 1: เติมเม็ดพลาสติก</text>
-                            <text id="d-svg-crit-txt" x="55" y="362" font-size="10.5" font-weight="600" fill="#fb7185"></text>
+                            <rect x="35" y="300" width="340" height="72" rx="10" fill="#0f172a" stroke="#1e293b"/>
+                            <text x="50" y="322" font-size="11" font-weight="700" fill="#94a3b8">สถานะปัจจุบัน (Current Step):</text>
+                            <text id="d-svg-step-txt" x="50" y="344" font-size="12.5" font-weight="700" fill="#38bdf8">ขั้นที่ 1: เติมเม็ดพลาสติก</text>
+                            <text id="d-svg-crit-txt" x="50" y="362" font-size="10.5" font-weight="600" fill="#fb7185"></text>
                         </g>
 
-                        <!-- =============================================== -->
-                        <!-- CENTER: ZOOMED MOLD & CLAMPING (x: 425 - 845)   -->
-                        <!-- =============================================== -->
+                        <!-- CENTER: ZOOMED MOLD (CAVITY LEFT / MOVING CORE + EJECTOR RIGHT) -->
                         <g id="d-mold-zone">
-                            <!-- Tie Bars -->
-                            <rect x="440" y="72" width="380" height="10" rx="2" fill="#64748b"/>
-                            <rect x="440" y="350" width="380" height="10" rx="2" fill="#64748b"/>
+                            <rect x="430" y="72" width="410" height="10" rx="2" fill="#64748b"/>
+                            <rect x="430" y="350" width="410" height="10" rx="2" fill="#64748b"/>
 
-                            <!-- Fixed Platen & Cavity Half (Left side of mold) -->
-                            <rect x="435" y="60" width="32" height="312" rx="4" fill="url(#d-steel)"/>
-                            <rect x="467" y="95" width="78" height="242" rx="4" fill="#475569" stroke="#64748b"/>
-                            <!-- Sprue & Gate Channel -->
-                            <rect x="435" y="211" width="110" height="10" fill="#0f172a"/>
-                            <rect id="d-gate-melt" x="435" y="212" width="110" height="8" fill="#f97316" opacity="0"/>
+                            <!-- Stationary Platen & Cavity (A-Side) -->
+                            <rect x="425" y="60" width="32" height="312" rx="4" fill="url(#d-steel)"/>
+                            <rect x="457" y="95" width="76" height="242" rx="4" fill="#475569" stroke="#64748b"/>
+                            <text x="495" y="88" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fb923c">CAVITY (A)</text>
+                            <rect x="425" y="211" width="108" height="10" fill="#0f172a"/>
+                            <rect id="d-gate-melt" x="425" y="212" width="108" height="8" fill="#f97316" opacity="0"/>
 
-                            <!-- Top Cooling Channel (Cavity Side) -->
-                            <circle id="d-cool-top" cx="505" cy="122" r="9" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2"/>
-                            <text id="d-cool-top-lbl" x="505" y="144" text-anchor="middle" font-size="9" font-weight="700" fill="#38bdf8">50°C</text>
+                            <circle id="d-cool-top" cx="495" cy="122" r="9" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2"/>
+                            <text id="d-cool-top-lbl" x="495" y="144" text-anchor="middle" font-size="9" font-weight="700" fill="#38bdf8">50°C</text>
 
-                            <!-- MOVING PLATEN & CORE HALF (Right side of mold - animates X!) -->
+                            <!-- MOVING PLATEN & CORE HALF (B-Side - Part stays attached to Core on open!) -->
                             <g id="d-mold-moving" transform="translate(0,0)">
-                                <!-- Core Mold Block -->
-                                <rect x="545" y="95" width="195" height="242" rx="4" fill="#475569" stroke="#64748b"/>
-                                <!-- Bottom Cooling Channel (Core Side) -->
-                                <circle id="d-cool-bot" cx="695" cy="310" r="9" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2"/>
-                                <text id="d-cool-bot-lbl" x="695" y="294" text-anchor="middle" font-size="9" font-weight="700" fill="#38bdf8">50°C</text>
+                                <rect x="533" y="95" width="202" height="242" rx="4" fill="#475569" stroke="#64748b"/>
+                                <text x="634" y="88" text-anchor="middle" font-size="9.5" font-weight="800" fill="#38bdf8">MOVING CORE (B-SIDE)</text>
 
-                                <!-- Air Vent Channel at Far End -->
-                                <rect id="d-air-vent" x="720" y="213" width="20" height="6" fill="#38bdf8" opacity="0.6"/>
-                                <text x="722" y="205" text-anchor="middle" font-size="8.5" font-weight="700" fill="#94a3b8">VENT</text>
+                                <circle id="d-cool-bot" cx="685" cy="310" r="9" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2"/>
+                                <text id="d-cool-bot-lbl" x="685" y="294" text-anchor="middle" font-size="9" font-weight="700" fill="#38bdf8">50°C</text>
+
+                                <rect id="d-air-vent" x="710" y="213" width="25" height="6" fill="#38bdf8" opacity="0.6"/>
+                                <text x="716" y="205" text-anchor="middle" font-size="8.5" font-weight="700" fill="#94a3b8">VENT</text>
 
                                 <!-- Moving Platen -->
-                                <rect x="740" y="60" width="32" height="312" rx="4" fill="url(#d-steel)"/>
+                                <rect x="735" y="60" width="32" height="312" rx="4" fill="url(#d-steel)"/>
 
-                                <!-- Ejector Pins -->
+                                <!-- Ejector Pins & Plate on Core Side -->
                                 <g id="d-ejector" transform="translate(0,0)">
-                                    <rect x="774" y="175" width="8" height="82" rx="1" fill="#eab308"/>
-                                    <line x1="720" y1="190" x2="774" y2="190" stroke="#eab308" stroke-width="3"/>
-                                    <line x1="720" y1="242" x2="774" y2="242" stroke="#eab308" stroke-width="3"/>
+                                    <rect x="769" y="175" width="9" height="82" rx="2" fill="#eab308"/>
+                                    <line x1="710" y1="190" x2="769" y2="190" stroke="#facc15" stroke-width="3.5" stroke-linecap="round"/>
+                                    <line x1="710" y1="242" x2="769" y2="242" stroke="#facc15" stroke-width="3.5" stroke-linecap="round"/>
+                                    <text x="795" y="220" font-size="8.5" font-weight="700" fill="#facc15">EJECT</text>
                                 </g>
 
-                                <!-- Clamping Force Arrows -->
+                                <!-- Clamping Force Arrow -->
                                 <g id="d-clamp-arrows" opacity="0">
-                                    <line x1="818" y1="216" x2="782" y2="216" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
-                                    <polygon points="776,216 788,208 788,224" fill="#38bdf8"/>
-                                    <text x="802" y="200" text-anchor="middle" font-size="9.5" font-weight="700" fill="#38bdf8">CLAMP</text>
+                                    <line x1="818" y1="150" x2="778" y2="150" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+                                    <polygon points="772,150 784,142 784,158" fill="#38bdf8"/>
+                                    <text x="798" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#38bdf8">CLAMP</text>
                                 </g>
-                            </g>
 
-                            <!-- DYNAMIC CAVITY & DEFECT PHYSICS LAYER (x: 545-720, y: 155-277) -->
-                            <g id="d-cavity-layer"></g>
+                                <!-- DYNAMIC CAVITY & DEFECT PHYSICS LAYER (Moves WITH Core when opening!) -->
+                                <g id="d-cavity-layer"></g>
+                            </g>
                         </g>
 
-                        <!-- =============================================== -->
-                        <!-- RIGHT: FG OUTPUT TRAY & QC STAMP (x: 865 - 1085)-->
-                        <!-- =============================================== -->
+                        <!-- RIGHT: FG OUTPUT TRAY & QC STAMP -->
                         <g id="d-fg-tray">
-                            <rect x="875" y="65" width="205" height="295" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
-                            <text x="977" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#94a3b8">ชิ้นงานที่ปลดออก (Ejected FG)</text>
+                            <rect x="890" y="65" width="210" height="295" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+                            <text x="995" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#94a3b8">ชิ้นงานที่ปลดออก (Ejected FG)</text>
 
-                            <!-- Dynamic FG Part Container -->
                             <g id="d-fg-part-layer"></g>
 
-                            <!-- QC Stamp -->
-                            <g id="d-qc-stamp" transform="translate(977, 322)">
+                            <g id="d-qc-stamp" transform="translate(995, 322)">
                                 <rect id="d-stamp-bg" x="-75" y="-20" width="150" height="36" rx="8" fill="#4c0519" stroke="#f43f5e" stroke-width="2"/>
                                 <text id="d-stamp-txt" x="0" y="3" text-anchor="middle" font-size="13" font-weight="800" fill="#fda4af">WAITING...</text>
                             </g>
@@ -636,32 +723,26 @@
                     </svg>
                 </div>
 
-                <!-- 7-Step Interactive Timeline Bar with Critical Stage Warning Badge -->
+                <!-- 7-Step Interactive Timeline Bar -->
                 <div class="px-4 py-3 bg-slate-900 border-t border-slate-800">
                     <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2" id="d-stage-pills"></div>
                 </div>
             </div>
 
-            <!-- LOWER WORKSPACE: PARAMETER CONTROLS + TELEMETRY + ROOT CAUSE GUIDE -->
+            <!-- LOWER WORKSPACE: CONTROLS + TELEMETRY + 4M GUIDE -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-
-                <!-- Left: Live Parameter Control Panel (5 cols) -->
                 <div class="lg:col-span-5 bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-lg flex flex-col justify-between space-y-4">
                     <div>
-                        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
-                            <div>
-                                <h3 class="text-sm font-bold text-white flex items-center gap-2">
-                                    <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-                                    แผงปรับค่าพารามิเตอร์ (Process Controls)
-                                </h3>
-                                <p class="text-[11px] text-slate-400 mt-0.5">ปรับค่าเพื่อแก้ปัญหาแล้วสังเกตแอนิเมชันเปลี่ยนทันที</p>
-                            </div>
+                        <div class="border-b border-slate-800 pb-3 mb-4">
+                            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                                แผงปรับค่าพารามิเตอร์ (Process Controls)
+                            </h3>
+                            <p class="text-[11px] text-slate-400 mt-0.5">ปรับสไลเดอร์เพื่อแก้ปัญหาและดูผลลัพธ์แบบเรียลไทม์</p>
                         </div>
 
-                        <!-- 3 Dynamic Sliders -->
                         <div id="d-controls-container" class="space-y-4"></div>
 
-                        <!-- Severity Meter -->
                         <div class="mt-4 pt-3 border-t border-slate-800">
                             <div class="flex justify-between text-xs font-bold mb-1.5">
                                 <span class="text-emerald-400">0% (OK)</span>
@@ -674,7 +755,6 @@
                         </div>
                     </div>
 
-                    <!-- Reset NG / Auto-Fix OK Buttons -->
                     <div class="grid grid-cols-2 gap-2.5 pt-2">
                         <button onclick="dResetNG()" class="py-2.5 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs font-bold transition">
                             ↺ Reset NG (จำลองงานเสีย)
@@ -685,19 +765,17 @@
                     </div>
                 </div>
 
-                <!-- Right: Live Telemetry + Root Cause & Corrective Action (7 cols) -->
                 <div class="lg:col-span-7 space-y-5">
-                    <!-- Live Telemetry -->
                     <div class="bg-slate-900 rounded-2xl border border-slate-800 p-4 shadow-lg">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Live Cycle Telemetry (ค่าเรียลไทม์ขณะจำลอง)</h3>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Live Cycle Telemetry</h3>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                             <div class="bg-slate-950 rounded-xl p-2.5 border border-slate-800">
-                                <div class="text-[10px] text-slate-400">Step Progress</div>
+                                <div class="text-[10px] text-slate-400">Cycle Progress</div>
                                 <div class="text-lg font-bold text-sky-400 font-mono-num"><span id="d-tel-prog">0</span>%</div>
                             </div>
                             <div class="bg-slate-950 rounded-xl p-2.5 border border-slate-800">
                                 <div class="text-[10px] text-slate-400">Inj. Pressure</div>
-                                <div class="text-lg font-bold text-orange-400 font-mono-num"><span id="d-tel-press">0</span> MPa</div>
+                                <div class="text-lg font-bold text-orange-400 font-mono-num"><span id="d-tel-press">0</span> bar</div>
                             </div>
                             <div class="bg-slate-950 rounded-xl p-2.5 border border-slate-800">
                                 <div class="text-[10px] text-slate-400">Clamp Force</div>
@@ -710,11 +788,10 @@
                         </div>
                     </div>
 
-                    <!-- Root Cause & Corrective Action Card -->
                     <div class="bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-lg space-y-3">
-                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
                             <h3 class="text-sm font-bold text-white">วิเคราะห์สาเหตุและแนวทางแก้ไข (4M Troubleshooting Guide)</h3>
-                            <span id="d-crit-stage-tag" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">จุดเกิดปัญหา: ขั้นที่ 4</span>
+                            <span id="d-crit-stage-tag" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">จุดเกิดปัญหา: ขั้นที่ 3</span>
                         </div>
                         <p id="d-guide-why" class="text-xs text-slate-300 leading-relaxed bg-slate-950 p-3 rounded-xl border border-slate-800"></p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -733,11 +810,12 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- TAB 3: COMPARISON MATRIX                                  -->
+        <!-- TAB 3: COMPARISON MATRIX (CLAMPING, SCREW, CAVITY VS CORE)-->
         <!-- ========================================================= -->
         <section id="tab-comparison" class="hidden space-y-6">
+            <!-- 1. Clamping Comparison -->
             <div class="bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-lg">
-                <h2 class="text-lg font-bold text-white mb-1">1. เปรียบเทียบระบบชุดจับยึดแม่พิมพ์ (Clamping Unit Comparison)</h2>
+                <h2 class="text-base sm:text-lg font-bold text-white mb-1">1. เปรียบเทียบระบบชุดจับยึดแม่พิมพ์ (Clamping Unit Comparison)</h2>
                 <p class="text-xs text-slate-400 mb-4">เปรียบเทียบข้อดี-ข้อจำกัดระหว่างระบบ Toggle, Direct Hydraulic และ Two-Platen</p>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-xs sm:text-sm">
@@ -753,14 +831,14 @@
                             <tr>
                                 <td class="p-3 font-semibold text-white">หลักการทำงาน</td>
                                 <td class="p-3">ใช้แขนกลข้อพับยืดตรงเพื่อคูณแรงหนีบและล็อกเชิงกล</td>
-                                <td class="p-3">ใช้กระบอกไฮดรอลิกขนาดใหญ่ดันแผ่น Moving Platen โดยตรง</td>
-                                <td class="p-3">ไม่มีแผ่นเพลตท้าย ใช้ Half-Nut ล็อกเสา Tie Bars + กระบอกช่วงสั้น</td>
+                                <td class="p-3">ใช้กระบอกไฮดรอลิกดันแผ่น Moving Platen โดยตรง</td>
+                                <td class="p-3">ไม่มีเพลตท้าย ใช้ Half-Nut ล็อกเสา Tie Bars + กระบอกแรงดันสูงช่วงสั้น</td>
                             </tr>
                             <tr>
                                 <td class="p-3 font-semibold text-white">ข้อดี (Pros)</td>
                                 <td class="p-3">• เปิด-ปิดเร็วมาก (Cycle Time สั้น)<br>• ประหยัดไฟขณะล็อกแม่พิมพ์</td>
                                 <td class="p-3">• แรงหนีบแม่นยำ สม่ำเสมอ<br>• ตั้งความหนาแม่พิมพ์ง่าย บำรุงรักษาน้อย</td>
-                                <td class="p-3">• ตัวเครื่องสั้น ประหยัดพื้นที่โรงงาน<br>• ระยะเปิดแม่พิมพ์กว้างมาก</td>
+                                <td class="p-3">• ตัวเครื่องสั้น ประหยัดพื้นที่โรงงาน<br>• ระยะเปิดแม่พิมพ์ (Daylight) กว้างมาก</td>
                             </tr>
                             <tr>
                                 <td class="p-3 font-semibold text-white">ข้อจำกัด (Cons)</td>
@@ -772,15 +850,55 @@
                                 <td class="p-3 font-semibold text-white">งานที่เหมาะสม</td>
                                 <td class="p-3">งานทั่วไป, บรรจุภัณฑ์, เครื่อง 50–650 Ton</td>
                                 <td class="p-3">งานความแม่นยำสูง, เลนส์, เปลี่ยนแม่พิมพ์บ่อย</td>
-                                <td class="p-3">ชิ้นส่วนยานยนต์ขนาดใหญ่, ลังพลาสติก (500–4,000+ Ton)</td>
+                                <td class="p-3">ชิ้นส่วนยานยนต์ขนาดใหญ่, เครื่องใช้ไฟฟ้า (500–4,000+ Ton)</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
 
+            <!-- 2. Cavity (A-Side) vs Core (B-Side) Comparison -->
             <div class="bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-lg">
-                <h2 class="text-lg font-bold text-white mb-1">2. เปรียบเทียบขนาดสกรูหัวฉีด (Screw Size A / B / C)</h2>
+                <h2 class="text-base sm:text-lg font-bold text-white mb-1">2. เปรียบเทียบแม่พิมพ์ฝั่ง Cavity (A-Side) vs ฝั่ง Core (B-Side)</h2>
+                <p class="text-xs text-slate-400 mb-4">หลักการออกแบบที่ทำให้ชิ้นงานหดตัวติดฝั่ง Core และปลดชิ้นงานด้วยชุด Ejector โดยไม่เสียผิวโชว์</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-950 text-slate-300 border-b border-slate-800">
+                                <th class="p-3 font-bold">หัวข้อเปรียบเทียบ</th>
+                                <th class="p-3 font-bold text-orange-400">ฝั่ง Cavity (A-Side / Stationary Half)</th>
+                                <th class="p-3 font-bold text-sky-400">ฝั่ง Core (B-Side / Moving Half)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800 text-slate-300">
+                            <tr>
+                                <td class="p-3 font-semibold text-white">ตำแหน่งบนเครื่องฉีด</td>
+                                <td class="p-3">ยึดติดกับแผ่นอยู่กับที่ (Stationary Platen) ฝั่งหัวฉีด (Nozzle)</td>
+                                <td class="p-3">ยึดติดกับแผ่นเคลื่อนที่ (Moving Platen) ฝั่งชุดหนีบ (Clamping)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-white">ลักษณะรูปทรง &amp; ผิวงาน</td>
+                                <td class="p-3">เบ้าเว้า (ตัวเมีย) — สร้าง <strong>ผิวนอก (Cosmetic Surface)</strong> ที่เน้นความสวยงาม</td>
+                                <td class="p-3">แกนนูน (ตัวผู้) — สร้าง <strong>ผิวด้านใน</strong>, สันเสริมแรง (Ribs) และเสายึดน็อต (Bosses)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-white">พฤติกรรมเมื่อเย็นตัว</td>
+                                <td class="p-3">พลาสติกหดตัว (Thermal Shrinkage) <strong>หลุดออกจากผนังเบ้า</strong></td>
+                                <td class="p-3">พลาสติกหดตัว <strong>รัดแน่นติดอยู่กับแกน Core</strong> ตามฝั่งเคลื่อนที่ออกมา</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-white">ชุดกระทุ้ง (Ejector)</td>
+                                <td class="p-3">ไม่มี (ป้องกันรอยเข็มกระทุ้งบนผิวโชว์ และติดพื้นที่หัวฉีด)</td>
+                                <td class="p-3"><strong>ติดตั้งชุด Ejector Pins / Plate ครบชุด</strong> ซ่อนรอยเข็มไว้ด้านหลังชิ้นงาน</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3. Screw A / B / C Comparison -->
+            <div class="bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-lg">
+                <h2 class="text-base sm:text-lg font-bold text-white mb-1">3. เปรียบเทียบขนาดสกรูหัวฉีด (Screw Size A / B / C)</h2>
                 <p class="text-xs text-slate-400 mb-4">ตามกฎฟิสิกส์ P = F / A : สกรูขนาดเล็กให้แรงดันฉีดสูงกว่า แต่ได้ปริมาตรฉีดน้อยกว่า</p>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
                     <div class="bg-slate-950 border border-sky-500/30 rounded-xl p-4">
@@ -788,23 +906,23 @@
                             <span class="font-bold text-sky-400 text-base">Size A (Ø28 mm)</span>
                             <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[11px] font-bold">High Pressure</span>
                         </div>
-                        <p class="text-slate-300 mb-2">• แรงดันฉีดสูงสุด: <strong>245 MPa</strong><br>• ปริมาตรฉีด: <strong>98 cm³</strong> | L/D: <strong>22:1</strong></p>
-                        <p class="text-slate-400 text-xs">เหมาะกับงานผนังบาง (Thin-wall) และพลาสติกหนืดสูง เช่น PC, PMMA</p>
+                        <p class="text-slate-300 mb-2">• แรงดันฉีดสูงสุด: <strong>2,450 bar</strong> (245 MPa)<br>• ปริมาตรฉีด: <strong>98 cm³</strong> | L/D: <strong>22 : 1</strong></p>
+                        <p class="text-slate-400 text-xs">เหมาะกับงานผนังบาง (Thin-wall) และพลาสติกหนืดสูง เช่น PC, PMMA, PA</p>
                     </div>
                     <div class="bg-slate-950 border border-orange-500/30 rounded-xl p-4">
                         <div class="flex justify-between items-center mb-2">
                             <span class="font-bold text-orange-400 text-base">Size B (Ø36 mm)</span>
                             <span class="px-2 py-0.5 rounded bg-orange-500/20 text-orange-300 text-[11px] font-bold">Standard</span>
                         </div>
-                        <p class="text-slate-300 mb-2">• แรงดันฉีดสูงสุด: <strong>185 MPa</strong><br>• ปริมาตรฉีด: <strong>163 cm³</strong> | L/D: <strong>20:1</strong></p>
-                        <p class="text-slate-400 text-xs">เหมาะกับงานทั่วไป (General Purpose) เช่น ABS, PP, PE สมดุลทั้งแรงดันและน้ำหนัก</p>
+                        <p class="text-slate-300 mb-2">• แรงดันฉีดสูงสุด: <strong>1,850 bar</strong> (185 MPa)<br>• ปริมาตรฉีด: <strong>163 cm³</strong> | L/D: <strong>20 : 1</strong></p>
+                        <p class="text-slate-400 text-xs">เหมาะกับงานทั่วไป (General Purpose) เช่น ABS, PP, PE สมดุลทั้งแรงดันและปริมาตร</p>
                     </div>
                     <div class="bg-slate-950 border border-emerald-500/30 rounded-xl p-4">
                         <div class="flex justify-between items-center mb-2">
                             <span class="font-bold text-emerald-400 text-base">Size C (Ø45 mm)</span>
                             <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">High Volume</span>
                         </div>
-                        <p class="text-slate-300 mb-2">• แรงดันฉีดสูงสุด: <strong>132 MPa</strong><br>• ปริมาตรฉีด: <strong>254 cm³</strong> | L/D: <strong>18:1</strong></p>
+                        <p class="text-slate-300 mb-2">• แรงดันฉีดสูงสุด: <strong>1,320 bar</strong> (132 MPa)<br>• ปริมาตรฉีด: <strong>254 cm³</strong> | L/D: <strong>18 : 1</strong></p>
                         <p class="text-slate-400 text-xs">เหมาะกับชิ้นงานขนาดใหญ่ ผนังหนา หรือเม็ดพลาสติกไหลตัวง่าย (High Flow)</p>
                     </div>
                 </div>
@@ -812,11 +930,73 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- TAB 4: STUDY ROADMAP                                      -->
+        <!-- TAB 4: STUDY ROADMAP + CLAMPING FORCE CALCULATOR          -->
         <!-- ========================================================= -->
         <section id="tab-roadmap" class="hidden space-y-6">
+
+            <!-- Interactive Clamping Force Calculator -->
+            <div class="bg-slate-900 rounded-2xl border border-sky-500/30 p-5 shadow-lg">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b border-slate-800 pb-3">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-400 text-xs">TOOL</span>
+                            เครื่องคำนวณแรงหนีบแม่พิมพ์เบื้องต้น (Clamping Force Calculator)
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-0.5">คำนวณขนาดตันเครื่องฉีดที่เหมาะสมจากพื้นที่ฉาย (Projected Area) และชนิดพลาสติก</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1.5">พื้นที่ฉายชิ้นงาน 1 ชิ้น (Projected Area: cm²)</label>
+                            <input type="number" id="calc-area" value="180" min="1" max="50000" oninput="calcClampingForce()"
+                                class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono-num focus:outline-none focus:border-sky-500">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1.5">จำนวนโพรงแม่พิมพ์ (Cavities)</label>
+                            <input type="number" id="calc-cav" value="2" min="1" max="64" oninput="calcClampingForce()"
+                                class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono-num focus:outline-none focus:border-sky-500">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1.5">ชนิดพลาสติก / แรงดันในโพรง (Cavity Pressure)</label>
+                            <select id="calc-plastic" onchange="onCalcPlasticChange()"
+                                class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-sky-500">
+                                <option value="320">PP / PE (ไหลง่าย) — 320 bar</option>
+                                <option value="420" selected>ABS / PS / HIPS (มาตรฐาน) — 420 bar</option>
+                                <option value="520">PA (Nylon) / POM — 520 bar</option>
+                                <option value="650">PC / PMMA (หนืดสูง) — 650 bar</option>
+                                <option value="750">งานผนังบาง (Thin-Wall) — 750 bar</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1.5">ค่าเผื่อความปลอดภัย (Safety Factor: %)</label>
+                            <input type="number" id="calc-sf" value="15" min="0" max="50" oninput="calcClampingForce()"
+                                class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono-num focus:outline-none focus:border-sky-500">
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-slate-950 rounded-2xl border border-slate-800 p-4 space-y-3">
+                        <div class="flex justify-between items-baseline">
+                            <span class="text-xs text-slate-400">แรงหนีบขั้นต่ำที่ต้องการ:</span>
+                            <span id="calc-min-ton" class="text-xl font-bold text-sky-400 font-mono-num">154.2 Ton</span>
+                        </div>
+                        <div class="flex justify-between items-baseline">
+                            <span class="text-xs text-slate-400">รวม Safety Factor (<span id="calc-sf-lbl">15</span>%):</span>
+                            <span id="calc-rec-ton" class="text-2xl font-extrabold text-emerald-400 font-mono-num">177.3 Ton</span>
+                        </div>
+                        <div class="pt-2.5 border-t border-slate-800 text-xs">
+                            <div class="text-slate-400 mb-1">ขนาดเครื่องฉีดที่แนะนำ (Recommended Machine):</div>
+                            <div id="calc-machine-rec" class="font-bold text-amber-300 text-sm">เครื่องฉีดขนาด 180 – 200 Ton ขึ้นไป</div>
+                            <div class="text-[11px] text-slate-500 mt-1 font-mono-num">สูตร: F (Ton) = (Area × Cavities × Pressure × 1.0197) / 1000</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Key Molding Variables -->
             <div class="bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-lg">
-                <h2 class="text-lg font-bold text-white mb-3">1. ตัวแปรหลัก 4 ประการในกระบวนการฉีด (4 Key Molding Variables)</h2>
+                <h2 class="text-base sm:text-lg font-bold text-white mb-3">1. ตัวแปรหลัก 4 ประการในกระบวนการฉีด (4 Key Molding Variables)</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
                     <div class="p-4 rounded-xl bg-slate-950 border border-orange-500/30">
                         <div class="text-orange-400 font-bold text-sm mb-1">1. อุณหภูมิ (Temperature)</div>
@@ -837,54 +1017,52 @@
                 </div>
             </div>
 
+            <!-- Plastics & Ejector Systems -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-lg space-y-3">
                     <h2 class="text-base font-bold text-white">2. เม็ดพลาสติกที่พบบ่อย (Common Plastics)</h2>
-                    <div class="space-y-2.5 text-xs">
+                    <div class="space-y-2 text-xs">
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-orange-400">ABS:</strong> อสัณฐาน (Amorphous) ผิวเงาสวย ทนแรงกระแทก หดตัวต่ำ (0.4–0.7%) อบเม็ด 80°C 2–4 ชม.</div>
                         <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-sky-400">PP (Polypropylene):</strong> กึ่งผลึก (Semi-crystalline) ทนสารเคมี หดตัวสูง (1.5–2.2%) ไม่ต้องอบเม็ด</div>
-                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-orange-400">ABS:</strong> อสัณฐาน (Amorphous) ผิวเงาสวย ทนแรงกระแทก หดตัวต่ำ (0.4–0.7%) ต้องอบ 80°C 2–4 ชม.</div>
-                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-emerald-400">PC (Polycarbonate):</strong> โปร่งใส แข็งแรงมาก หนืดสูง ต้องอบ 120°C 3–4 ชม. เพื่อกัน Silver Streak</div>
-                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-indigo-400">PA / Nylon:</strong> เหนียว ทนความร้อน ดูดความชื้นสูงมาก ต้องอบ 80–90°C และควบคุมอุณหภูมิแม่พิมพ์</div>
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-emerald-400">PC (Polycarbonate):</strong> โปร่งใส แข็งแรง หนืดสูง ต้องอบ 120°C 3–4 ชม. เพื่อกัน Silver Streak</div>
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-indigo-400">PA (Nylon):</strong> เหนียว ทนความร้อน ดูดความชื้นสูงมาก ต้องอบ 80–90°C และควบคุมอุณหภูมิแม่พิมพ์</div>
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-amber-400">POM (Acetal):</strong> แข็งลื่น ทนสึกหรอ เหมาะกับเฟือง/ชิ้นส่วนกลไก ระวังอุณหภูมิสูงเกินจะเกิดก๊าซฉุน</div>
                     </div>
                 </div>
+
                 <div class="bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-lg space-y-3">
-                    <h2 class="text-base font-bold text-white">3. พื้นฐานแม่พิมพ์และการปรับจูน (Mold & Optimization)</h2>
-                    <ul class="space-y-2 text-xs text-slate-300 list-disc list-inside leading-relaxed">
-                        <li><strong>Gate & Runner:</strong> ระบบทางวิ่ง Cold Runner vs Hot Runner และตำแหน่ง Gate ที่กำหนดทิศทางการไหลและ Weld Line</li>
-                        <li><strong>Air Venting:</strong> ร่องระบายอากาศลึกเพียง 0.01–0.03 mm ที่ปลายทางไหล ช่วยป้องกัน Burn Mark และ Short Shot</li>
-                        <li><strong>Cooling Balance:</strong> ความต่างอุณหภูมิฝั่ง Core และ Cavity ไม่ควรเกิน 5°C เพื่อลด Warpage</li>
-                        <li><strong>Cushion Control:</strong> รักษาระยะ Cushion หน้าสกรูที่ 3–5 mm เสมอ เพื่อให้แรงดันย้ำส่งถึงชิ้นงานได้จริง</li>
-                    </ul>
+                    <h2 class="text-base font-bold text-white">3. พื้นฐานแม่พิมพ์และระบบ Ejector (Mold &amp; Ejection Systems)</h2>
+                    <div class="space-y-2.5 text-xs">
+                        <div class="p-3 rounded-xl bg-slate-950 border border-amber-500/30">
+                            <strong class="text-amber-300">1. Ejector Pin (เข็มกระทุ้ง):</strong> นิยมใช้มากที่สุด ดันที่จุดแข็งแรงด้านในชิ้นงาน เช่น ใต้สัน Rib หรือเสา Boss ซ่อนรอยเข็มไว้ฝั่ง Core
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950 border border-sky-500/30">
+                            <strong class="text-sky-300">2. Stripper Plate (แผ่นปลดชิ้นงาน):</strong> ใช้แผ่นเหล็กดันขอบชิ้นงานรอบทิศทางพร้อมกัน เหมาะกับชิ้นงานทรงกระบอกผนังบาง (เช่น แก้วน้ำ ฝาขวด) เพื่อไม่ให้ทะลุหรือบิดงอ
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950 border border-emerald-500/30">
+                            <strong class="text-emerald-300">3. Air Ejection (วาล์วลมเป่าปลด):</strong> ใช้ลมแรงดันสูงเป่าผ่านวาล์วที่ปลาย Core เพื่อทำลายสุญญากาศ เหมาะกับงานทรงลึกมาก (เช่น ถังพลาสติก)
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                            <strong class="text-slate-200">Draft Angle &amp; Air Venting:</strong> มุมเอียงถอดแบบ 1°–2° ช่วยให้ปลดชิ้นงานง่ายไม่ครูดผิว และร่องระบายอากาศลึก 0.01–0.03 mm ป้องกัน Burn Mark
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
     <footer class="bg-slate-900 border-t border-slate-800 py-3.5 text-center text-xs text-slate-500 mt-auto">
-        Interactive Plastic Injection Molding & Defect Cycle Simulator • Industrial Engineering Learning Dashboard
+        Interactive Plastic Injection Molding Machine Simulator • Core Retention &amp; Ejector Physics Edition • Ready for GitHub Pages
     </footer>
 
     <!-- ========================================================= -->
     <!-- JAVASCRIPT SIMULATION ENGINES                             -->
     <!-- ========================================================= -->
     <script>
-        // =========================================================
-        // SHARED 7-STEP DEFINITIONS
-        // =========================================================
-        const STAGES_7 = [
-            { id: 0, short: '1. Feeding', title: 'ขั้นที่ 1: เติมเม็ดพลาสติก (Feeding)', dur: 2.0 },
-            { id: 1, short: '2. Plasticizing', title: 'ขั้นที่ 2: หลอมและตวงเม็ด (Plasticizing)', dur: 2.2 },
-            { id: 2, short: '3. Clamping', title: 'ขั้นที่ 3: ปิดและหนีบแม่พิมพ์ (Clamping)', dur: 2.2 },
-            { id: 3, short: '4. Injection', title: 'ขั้นที่ 4: ฉีดเข้าแม่พิมพ์ (Injection)', dur: 2.6 },
-            { id: 4, short: '5. Packing', title: 'ขั้นที่ 5: ย้ำแรงดัน (Packing/Holding)', dur: 2.4 },
-            { id: 5, short: '6. Cooling', title: 'ขั้นที่ 6: หล่อเย็น (Cooling)', dur: 2.6 },
-            { id: 6, short: '7. Ejection', title: 'ขั้นที่ 7: เปิดแม่พิมพ์และปลดชิ้นงาน (Ejection -> FG)', dur: 2.8 }
-        ];
-
         function lerp(a, b, t) { return a + (b - a) * Math.max(0, Math.min(1, t)); }
 
         // Tab Switching
-        let activeTab = 'defect'; // Open directly on the upgraded Defect Cycle Simulator!
+        let activeTab = 'machine';
         function switchTab(tab) {
             activeTab = tab;
             ['machine', 'defect', 'comparison', 'roadmap'].forEach(t => {
@@ -899,36 +1077,105 @@
         }
 
         // =========================================================
-        // TAB 1: MACHINE SIMULATOR ENGINE
+        // TAB 1: MACHINE SIMULATOR ENGINE (7 REALISTIC STEPS)
         // =========================================================
+        const MACHINE_STAGES = [
+            { id: 0, short: '1. Feeding', title: 'ขั้นที่ 1: เติมเม็ดพลาสติก (Feeding & Metering)', dur: 2.1 },
+            { id: 1, short: '2. Clamping', title: 'ขั้นที่ 2: ปิดแม่พิมพ์และล็อกแรงหนีบ (Mold Closing & Clamping)', dur: 2.3 },
+            { id: 2, short: '3. Injection', title: 'ขั้นที่ 3: ฉีดน้ำพลาสติก (Injection / Filling)', dur: 2.5 },
+            { id: 3, short: '4. Pack & Cool', title: 'ขั้นที่ 4: ย้ำแรงดันและหล่อเย็น (Packing & Cooling - รัดแกน Core)', dur: 2.8 },
+            { id: 4, short: '5. Plasticize', title: 'ขั้นที่ 5: ถอยสกรูเตรียมช็อตถัดไป (Plasticizing & Suck-back)', dur: 2.2 },
+            { id: 5, short: '6. Mold Open', title: 'ขั้นที่ 6: เปิดแม่พิมพ์ (Mold Opening — ชิ้นงานติดฝั่ง Core!)', dur: 2.5 },
+            { id: 6, short: '7. Ejection', title: 'ขั้นที่ 7: กระทุ้งปลดชิ้นงานสู่ FG (Ejector Pins -> FG Drop)', dur: 3.4 }
+        ];
+
         const SCREW_SPECS = {
-            A: { lbl: 'Screw Size A (Ø28 mm)', press: 245, vol: 98, ld: '22 : 1', sy: 0.78 },
-            B: { lbl: 'Screw Size B (Ø36 mm)', press: 185, vol: 163, ld: '20 : 1', sy: 1.0 },
-            C: { lbl: 'Screw Size C (Ø45 mm)', press: 132, vol: 254, ld: '18 : 1', sy: 1.22 }
+            A: { lbl: 'Screw Size A (Ø28 mm)', pressBar: 2450, vol: 98, ld: '22 : 1', sy: 0.78 },
+            B: { lbl: 'Screw Size B (Ø36 mm)', pressBar: 1850, vol: 163, ld: '20 : 1', sy: 1.0 },
+            C: { lbl: 'Screw Size C (Ø45 mm)', pressBar: 1320, vol: 254, ld: '18 : 1', sy: 1.22 }
         };
 
         const PARTS_INFO = {
-            hopper: { name: 'กรวยเติมเม็ด (Hopper & Dryer)', zone: 'Injection Unit', desc: 'บรรจุและอบไล่ความชื้นเม็ดพลาสติกก่อนเข้าสู่กระบอกฉีด ป้องกันฟองอากาศและรอยเส้นเงิน (Silver Streak)' },
-            barrel: { name: 'กระบอกฉีดและฮีตเตอร์ (Barrel & Heaters)', zone: 'Injection Unit', desc: 'กระบอกเหล็กชุบแข็งทนแรงดันสูง มี Heater Bands รัดรอบนอกควบคุมอุณหภูมิหลอมแต่ละโซน' },
-            screw: { name: 'สกรู 3 โซน (Reciprocating Screw)', zone: 'Injection Unit', desc: 'หมุนป้อนและหลอมเม็ดพลาสติกด้วยแรงเฉือน (Shear Heat 70-80%) และพุ่งไปข้างหน้าเพื่อฉีดน้ำพลาสติก' },
-            nozzle: { name: 'หัวฉีด (Nozzle)', zone: 'Injection Unit', desc: 'จุดเชื่อมต่อปลายกระบอกฉีดกับรูฉีดแม่พิมพ์ ส่งผ่านน้ำพลาสติกแรงดันสูงโดยไม่รั่วซึม' },
-            mold: { name: 'แม่พิมพ์ (Mold Core & Cavity)', zone: 'Mold System', desc: 'ขึ้นรูปชิ้นงาน ประกอบด้วยฝั่ง Cavity (ผิวนอก), Core (ผิวใน), ทางวิ่งน้ำพลาสติก และท่อน้ำหล่อเย็น' },
-            clamping: { name: 'ชุดจับยึดแม่พิมพ์ (Clamping Mechanism)', zone: 'Clamping Unit', desc: 'สร้างแรงหนีบต้านแรงดันฉีด มี 3 แบบคือ Toggle (เร็ว), Hydraulic (แม่นยำ) และ Two-Platen (ประหยัดพื้นที่)' },
-            tiebars: { name: 'เสาไทบาร์ (Tie Bars)', zone: 'Clamping Unit', desc: 'เสาเหล็กกล้า 4 ต้น รับแรงดึงมหาศาลขณะหนีบแม่พิมพ์และประคองแผ่นเพลตให้ขนานกัน' },
-            ejector: { name: 'ชุดกระทุ้งปลดชิ้นงาน (Ejector)', zone: 'Clamping Unit', desc: 'เข็มกระทุ้งดันชิ้นงานที่เย็นตัวแล้วให้หลุดออกจากฝั่ง Core ลงสู่สายพานลำเลียง' }
+            core: {
+                name: 'แม่พิมพ์ฝั่ง Core (B-Side / Moving Half)',
+                zone: 'Moving Mold (B-Side)',
+                desc: 'เป็นแม่พิมพ์ตัวผู้ (แกนนูน) ยึดติดกับแผ่นเคลื่อนที่ (Moving Platen) สร้างผิวด้านในของชิ้นงาน เช่น สันเสริมแรง (Rib) และเสายึดน็อต',
+                note: '💡 ทำไมชิ้นงานติดฝั่ง Core? เมื่อพลาสติกเย็นตัวจะเกิดการหดตัวเข้าหาแกนกลาง (Thermal Shrinkage) จึงหดหลุดจากผนัง Cavity แล้วรัดแน่นติดกับแกน Core ออกมาด้วยกันตอนเปิดแม่พิมพ์'
+            },
+            cavity: {
+                name: 'แม่พิมพ์ฝั่ง Cavity (A-Side / Stationary Half)',
+                zone: 'Stationary Mold (A-Side)',
+                desc: 'เป็นแม่พิมพ์ตัวเมีย (เบ้าเว้า) ยึดติดกับแผ่นอยู่กับที่ฝั่งหัวฉีด มีรู Sprue รับน้ำพลาสติกจาก Nozzle สร้างผิวนอก (Cosmetic Surface) ที่เน้นความสวยงาม',
+                note: '💡 ไม่มีเข็มกระทุ้งในฝั่งนี้ เพื่อไม่ให้เกิดรอยเข็มกระทุ้ง (Witness Marks) บนผิวโชว์ด้านนอกของชิ้นงาน'
+            },
+            ejector_pins: {
+                name: 'ชุดเข็มกระทุ้งและแผ่นยึด (Ejector Pins & Plate)',
+                zone: 'Core Side (B-Side)',
+                desc: 'เข็มเหล็กชุบแข็งที่สอดทะลุผ่านแม่พิมพ์ฝั่ง Core มารอที่ผิวด้านหลังชิ้นงาน เมื่อแม่พิมพ์เปิดสุด แผ่น Ejector Plate จะดันเข็มทั้งหมดพุ่งไปข้างหน้าเพื่อปลดชิ้นงานออกจากแกน Core',
+                note: '💡 การวางชุด Ejector ไว้ฝั่ง Core ช่วยซ่อนรอยวงกลมของเข็มกระทุ้งไว้ด้านในชิ้นงาน และใช้แกนกลางช่วยดันก้านฉีด (Sprue Puller) ออกพร้อมกัน'
+            },
+            ejector_cyl: {
+                name: 'กระบอกไฮดรอลิกกระทุ้ง (Ejector Cylinder)',
+                zone: 'Moving Platen (B-Side)',
+                desc: 'ติดตั้งอยู่ด้านหลังแผ่น Moving Platen ทำหน้าที่ส่งแรงดันไฮดรอลิกผ่านก้านดัน (Ejector Rod) ไปขับเคลื่อนแผ่น Ejector Plate ให้ดันเข้า-ออกตามจังหวะที่ตั้งค่าไว้',
+                note: '💡 ทำงานเฉพาะเมื่อแม่พิมพ์เปิดออกจนถึงระยะปลอดภัย (Daylight) แล้วเท่านั้น เพื่อป้องกันเข็มกระทุ้งชนกับแม่พิมพ์ฝั่ง Cavity'
+            },
+            clamping: {
+                name: 'ชุดจับยึดแม่พิมพ์ (Clamping Mechanism)',
+                zone: 'Clamping Unit',
+                desc: 'สร้างแรงหนีบมหาศาล (หน่วย Ton) ต้านแรงดันฉีดไม่ให้แม่พิมพ์อ้าจนเกิดครีบ (Flash) มี 3 แบบหลักคือ Toggle (เร็ว), Direct Hydraulic (แม่นยำ) และ Two-Platen (ประหยัดพื้นที่)',
+                note: '💡 คุณสามารถสลับดูการทำงานจริงของทั้ง 3 ระบบได้จากแถบด้านบนของหน้าจอจำลอง'
+            },
+            screw: {
+                name: 'สกรู 3 โซน (Reciprocating Screw A / B / C)',
+                zone: 'Injection Unit',
+                desc: 'ประกอบด้วยโซนป้อน (Feed), โซนอัดหลอม (Compression) และโซนตวง (Metering) หมุนสร้างแรงเฉือนหลอมพลาสติก (70-80% ของความร้อน) และพุ่งตรงเพื่อฉีดน้ำพลาสติก',
+                note: '💡 สกรูเล็ก (Size A) ให้แรงดันฉีดสูงกว่าเหมาะกับงานผนังบาง ส่วนสกรูใหญ่ (Size C) ให้ปริมาตรฉีดมากเหมาะกับชิ้นงานขนาดใหญ่'
+            },
+            barrel: {
+                name: 'กระบอกฉีดและฮีตเตอร์ (Barrel & Heater Bands)',
+                zone: 'Injection Unit',
+                desc: 'กระบอกเหล็กกล้าชุบไนไตรด์ทนแรงดันและการเสียดสีสูง มี Heater Bands รัดรอบนอกควบคุมอุณหภูมิแต่ละโซนให้พลาสติกหลอมตัวสม่ำเสมอ',
+                note: '💡 การตั้ง Profile อุณหภูมิจากโซนหลังไปหน้าหัวฉีดอย่างเหมาะสมช่วยป้องกันพลาสติกไหม้และลดความหนืดตอนฉีด'
+            },
+            hopper: {
+                name: 'กรวยอบและเติมเม็ดพลาสติก (Hopper Dryer)',
+                zone: 'Injection Unit',
+                desc: 'บรรจุและเป่าลมร้อนไล่ความชื้นออกจากเม็ดพลาสติกก่อนป้อนเข้าสู่กระบอกฉีด',
+                note: '💡 เม็ดดูดความชื้นอย่าง ABS, PC, PA หากไม่อบให้แห้งพอจะเกิดไอน้ำในกระบอกและกลายเป็นรอยเส้นเงิน (Silver Streak) บนชิ้นงาน'
+            },
+            nozzle: {
+                name: 'หัวฉีด (Nozzle)',
+                zone: 'Injection Unit',
+                desc: 'ปลายสุดของกระบอกฉีดที่ประกบแนบสนิทกับ Sprue Bushing ของแม่พิมพ์ฝั่ง Cavity เพื่อส่งผ่านน้ำพลาสติกแรงดันสูงโดยไม่รั่วซึม',
+                note: '💡 ควรตั้งอุณหภูมิ Nozzle ให้พอเหมาะ ป้องกันน้ำพลาสติกไหลเยิ้ม (Drooling) หรือเย็นตันปลายหัวฉีด'
+            },
+            conveyor: {
+                name: 'สายพานลำเลียงชิ้นงาน (FG Conveyor & Box)',
+                zone: 'Post-Molding (FG)',
+                desc: 'รับชิ้นงานสำเร็จรูป (Finished Goods) ที่ถูกเข็ม Ejector ดันตกลงมาจากช่อง Daylight เพื่อลำเลียงไปสู่กล่องบรรจุหรือสถานีตรวจสอบคุณภาพ QC',
+                note: '💡 ในโรงงานอัตโนมัติอาจใช้แขนกล (Take-out Robot) หยิบชิ้นงานจากฝั่ง Core แทนการปล่อยตกเพื่อป้องกันรอยขีดข่วน'
+            },
+            tiebars: {
+                name: 'เสาไทบาร์ (Tie Bars)',
+                zone: 'Clamping Unit',
+                desc: 'เสาเหล็กกล้า 4 ต้น ทำหน้าที่รับแรงดึง (Tensile Load) ขณะล็อกแรงหนีบแม่พิมพ์ และเป็นรางประคองแผ่น Moving Platen ให้ขนานกับ Stationary Platen',
+                note: '💡 ระยะห่างระหว่างเสา Tie Bars เป็นตัวกำหนดขนาดความกว้าง-ยาวสูงสุดของแม่พิมพ์ที่จะนำมาติดตั้งได้'
+            }
         };
 
         let mState = { clamp: 'toggle', screw: 'B', playing: true, speed: 1, stage: 0, prog: 0, fg: 0, counted: false };
 
         function initMachineUI() {
-            document.getElementById('m-stage-pills').innerHTML = STAGES_7.map((s, i) => `
+            document.getElementById('m-stage-pills').innerHTML = MACHINE_STAGES.map((s, i) => `
                 <button onclick="mJump(${i})" id="m-pill-${i}" class="text-left px-2.5 py-2 rounded-xl border text-xs bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-600 transition">
                     <div class="font-bold truncate">${s.short}</div>
                     <div class="w-full bg-slate-800 h-1 rounded-full mt-1.5 overflow-hidden"><div id="m-bar-${i}" class="bg-sky-500 h-full w-0"></div></div>
                 </button>
             `).join('');
 
-            document.getElementById('m-part-btns').innerHTML = Object.keys(PARTS_INFO).map(k => `
+            const btnKeys = ['core', 'cavity', 'ejector_pins', 'ejector_cyl', 'clamping', 'screw', 'barrel', 'hopper', 'nozzle', 'conveyor'];
+            document.getElementById('m-part-btns').innerHTML = btnKeys.map(k => `
                 <button onclick="inspectPart('${k}')" id="mpbtn-${k}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-700 bg-slate-800 text-slate-300 hover:border-sky-500 transition">
                     ${PARTS_INFO[k].name.split(' (')[0]}
                 </button>
@@ -936,22 +1183,21 @@
 
             setClampingType('toggle');
             setScrewSize('B');
-            inspectPart('screw');
+            inspectPart('core');
             mUpdatePills();
         }
 
         function setClampingType(t) {
             mState.clamp = t;
             ['toggle', 'hydraulic', 'two-platen'].forEach(k => {
-                const btn = document.getElementById(`clamp-btn-${k}`);
-                btn.className = k === t
+                document.getElementById(`clamp-btn-${k}`).className = k === t
                     ? 'px-2.5 py-2 rounded-xl border-2 border-sky-500 bg-sky-500/15 text-sky-300 text-xs font-semibold transition flex flex-col items-center'
                     : 'px-2.5 py-2 rounded-xl border border-slate-700 bg-slate-800/60 text-slate-300 hover:bg-slate-800 text-xs font-semibold transition flex flex-col items-center';
                 document.getElementById(`m-clamp-${k}`).classList.toggle('hidden', k !== t);
             });
             const tbT = document.getElementById('m-tb-top'), tbB = document.getElementById('m-tb-bot');
-            if (t === 'two-platen') { tbT.setAttribute('x', '185'); tbT.setAttribute('width', '305'); tbB.setAttribute('x', '185'); tbB.setAttribute('width', '305'); }
-            else { tbT.setAttribute('x', '65'); tbT.setAttribute('width', '420'); tbB.setAttribute('x', '65'); tbB.setAttribute('width', '420'); }
+            if (t === 'two-platen') { tbT.setAttribute('x', '180'); tbT.setAttribute('width', '330'); tbB.setAttribute('x', '180'); tbB.setAttribute('width', '330'); }
+            else { tbT.setAttribute('x', '62'); tbT.setAttribute('width', '440'); tbB.setAttribute('x', '62'); tbB.setAttribute('width', '440'); }
         }
 
         function setScrewSize(s) {
@@ -962,20 +1208,23 @@
                     ? 'px-2.5 py-2 rounded-xl border-2 border-orange-500 bg-orange-500/15 text-orange-300 text-xs font-semibold transition flex flex-col items-center'
                     : 'px-2.5 py-2 rounded-xl border border-slate-700 bg-slate-800/60 text-slate-300 hover:bg-slate-800 text-xs font-semibold transition flex flex-col items-center';
             });
-            document.getElementById('m-spec-press').textContent = `${sp.press} MPa`;
+            document.getElementById('m-spec-press').textContent = `${sp.pressBar.toLocaleString()} bar`;
             document.getElementById('m-spec-vol').textContent = `${sp.vol} cm³`;
             document.getElementById('m-spec-ld').textContent = sp.ld;
             document.getElementById('m-svg-screw-lbl').textContent = sp.lbl;
-            document.getElementById('m-screw-scalable').setAttribute('transform', `translate(0, 213) scale(1, ${sp.sy}) translate(0, -213)`);
+            document.getElementById('m-screw-scalable').setAttribute('transform', `translate(0, 216) scale(1, ${sp.sy}) translate(0, -216)`);
         }
 
         function inspectPart(k) {
             const p = PARTS_INFO[k];
+            if (!p) return;
             document.getElementById('m-insp-title').textContent = p.name;
             document.getElementById('m-insp-zone').textContent = p.zone;
             document.getElementById('m-insp-desc').textContent = p.desc;
+            document.getElementById('m-insp-note').textContent = p.note || '';
             document.querySelectorAll('.svg-part').forEach(e => e.classList.remove('svg-part-active'));
-            const el = document.getElementById(`mpart-${k}`);
+            const mapId = { ejector_pins: 'm-ejector-asm', ejector_cyl: 'mpart-ejector-cyl' };
+            const el = document.getElementById(mapId[k] || `mpart-${k}`);
             if (el) el.classList.add('svg-part-active');
         }
 
@@ -996,8 +1245,8 @@
         function mReplay() { mJump(0); if (!mState.playing) mTogglePlay(); }
 
         function mUpdatePills() {
-            document.getElementById('m-stage-title').textContent = STAGES_7[mState.stage].title;
-            STAGES_7.forEach((s, i) => {
+            document.getElementById('m-stage-title').textContent = MACHINE_STAGES[mState.stage].title;
+            MACHINE_STAGES.forEach((s, i) => {
                 const pill = document.getElementById(`m-pill-${i}`), bar = document.getElementById(`m-bar-${i}`);
                 if (i === mState.stage) {
                     pill.className = 'text-left px-2.5 py-2 rounded-xl border-2 text-xs bg-sky-500/15 border-sky-500 text-white transition';
@@ -1014,127 +1263,256 @@
 
         function renderMachineFrame() {
             const st = mState.stage, p = mState.prog, sp = SCREW_SPECS[mState.screw];
-            let platen = 0, screw = 55, ej = 0, press = 0, clamp = 0, sPos = 65, pel = false, partOp = 0, partCol = '#f97316', cool = false, fgShow = false, fgX = 390, fgY = 213, fgR = 0;
+            // platenX: 0 = fully open (left), 76 = fully closed (right, flush with Cavity at x=442)
+            let platenX = 0;
+            let screwX = 55; // 55 = retracted right (metered), 4 = injected left
+            let ejStroke = 0; // 0 = retracted, 24 = pushed right through Core
+            let partOnCoreOp = 0;
+            let partOnCoreOffsetX = 0;
+            let partCol = '#f97316';
+            let shrinkOp = 0;
+            let retainBadgeOp = 0;
+            let pelShow = false;
+            let coolActive = false;
+            let fgShow = false, fgX = 415, fgY = 216, fgR = 0;
+            let pressBar = 0, clampTon = 0;
+            let ejStatusTxt = 'RETRACTED (เก็บเข็ม)', ejActive = false;
 
-            if (st === 0) { pel = true; }
-            else if (st === 1) { pel = true; screw = lerp(10, 55, p); sPos = lerp(15, 65, p); press = 12; }
-            else if (st === 2) { platen = lerp(0, 63, Math.min(1, p * 1.25)); clamp = p > 0.75 ? Math.round(lerp(0, 180, (p - 0.75) / 0.25)) : 0; }
-            else if (st === 3) { platen = 63; clamp = 180; screw = lerp(55, 10, p); sPos = lerp(65, 12, p); press = Math.round(lerp(30, sp.press * 0.8, p)); partOp = Math.min(1, p * 1.2); }
-            else if (st === 4) { platen = 63; clamp = 180; screw = lerp(10, 5, p); sPos = lerp(12, 6, p); press = Math.round(sp.press * 0.55); partOp = 1; partCol = '#ea580c'; }
-            else if (st === 5) { platen = 63; clamp = 180; screw = 5; sPos = 6; cool = true; partOp = 1; partCol = `rgb(${Math.round(lerp(234, 16, p))},${Math.round(lerp(88, 185, p))},${Math.round(lerp(12, 129, p))})`; }
-            else if (st === 6) {
-                const op = Math.min(1, p * 2.2);
-                platen = lerp(63, 0, op);
-                if (p > 0.45) {
-                    const ep = (p - 0.45) / 0.55;
-                    ej = ep < 0.35 ? Math.sin((ep / 0.35) * Math.PI) * 22 : 0;
+            if (st === 0) {
+                // Step 1: Feeding & Metering
+                platenX = 0;
+                pelShow = true;
+                screwX = lerp(25, 55, p);
+                pressBar = 90;
+            } else if (st === 1) {
+                // Step 2: Mold Closing & Clamping
+                platenX = lerp(0, 76, Math.min(1, p * 1.25));
+                screwX = 55;
+                clampTon = p > 0.78 ? Math.round(lerp(0, 180, (p - 0.78) / 0.22)) : 0;
+            } else if (st === 2) {
+                // Step 3: Injection / Filling
+                platenX = 76;
+                clampTon = 180;
+                screwX = lerp(55, 10, p);
+                pressBar = Math.round(lerp(280, sp.pressBar * 0.82, p));
+                partOnCoreOp = Math.min(1, p * 1.25);
+                partCol = '#f97316';
+            } else if (st === 3) {
+                // Step 4: Packing & Cooling (Thermal Shrinkage grips Core!)
+                platenX = 76;
+                clampTon = 180;
+                screwX = lerp(10, 5, Math.min(1, p * 2));
+                pressBar = p < 0.45 ? Math.round(sp.pressBar * 0.55) : 0;
+                coolActive = true;
+                partOnCoreOp = 1;
+                // Smoothly cool from hot orange-red (#f97316) to solid emerald-teal (#10b981)
+                partCol = `rgb(${Math.round(lerp(249, 16, p))},${Math.round(lerp(115, 185, p))},${Math.round(lerp(22, 129, p))})`;
+                shrinkOp = p > 0.35 ? Math.min(1, (p - 0.35) / 0.3) : 0;
+            } else if (st === 4) {
+                // Step 5: Plasticizing & Suck-back (while mold stays closed & cool)
+                platenX = 76;
+                clampTon = 180;
+                pelShow = true;
+                coolActive = true;
+                screwX = lerp(5, 55, p);
+                pressBar = 110;
+                partOnCoreOp = 1;
+                partCol = '#10b981';
+            } else if (st === 5) {
+                // Step 6: Mold Opening — PART STAYS FIRMLY ON MOVING CORE (LEFT)!
+                platenX = lerp(76, 0, p);
+                clampTon = p < 0.12 ? Math.round(lerp(180, 0, p / 0.12)) : 0;
+                screwX = 55;
+                partOnCoreOp = 1; // Rides cleanly with Core! Cavity on right is empty!
+                partCol = '#10b981';
+                retainBadgeOp = p > 0.25 ? 1 : 0;
+            } else if (st === 6) {
+                // Step 7: Ejection & FG Drop!
+                platenX = 0;
+                screwX = 55;
+                partCol = '#10b981';
+                if (p < 0.32) {
+                    // Phase A: Ejector Cylinder activates -> Ejector Pins push RIGHT -> pushes part off Core!
+                    const ep = p / 0.32;
+                    ejStroke = lerp(0, 26, ep);
+                    partOnCoreOp = 1;
+                    partOnCoreOffsetX = ejStroke;
+                    ejActive = true;
+                    ejStatusTxt = 'FORWARD (เข็มกระทุ้งดันปลดชิ้นงาน)';
+                } else if (p < 0.62) {
+                    // Phase B: Part detaches into Daylight & falls to Conveyor, while Ejector retracts
+                    const ep = (p - 0.32) / 0.30;
+                    ejStroke = lerp(26, 0, Math.min(1, ep * 1.4));
+                    ejActive = ep < 0.5;
+                    ejStatusTxt = ep < 0.7 ? 'RETURNING (ดึงเข็มกลับ)' : 'RETRACTED (เก็บเข็ม)';
+                    partOnCoreOp = 0;
                     fgShow = true;
-                    if (ep < 0.45) { fgX = 385; fgY = lerp(213, 382, ep / 0.45); fgR = lerp(0, 90, ep / 0.45); }
-                    else { fgX = lerp(385, 610, (ep - 0.45) / 0.55); fgY = 382; fgR = 90; }
-                    if (ep > 0.9 && !mState.counted) { mState.fg++; mState.counted = true; document.getElementById('m-fg-count').textContent = mState.fg; }
-                } else { partOp = 1; partCol = '#10b981'; }
+                    fgX = lerp(406, 422, ep);
+                    fgY = lerp(216, 396, ep * ep);
+                    fgR = lerp(0, 90, ep);
+                } else {
+                    // Phase C: Part rides FG Conveyor into FG Box
+                    const ep = (p - 0.62) / 0.38;
+                    ejStroke = 0;
+                    partOnCoreOp = 0;
+                    fgShow = true;
+                    fgX = lerp(422, 650, ep);
+                    fgY = 396;
+                    fgR = 90;
+                    if (ep > 0.88 && !mState.counted) {
+                        mState.fg++;
+                        mState.counted = true;
+                        document.getElementById('m-fg-count').textContent = mState.fg;
+                    }
+                }
             }
 
-            document.getElementById('m-moving-group').setAttribute('transform', `translate(${platen},0)`);
-            document.getElementById('mpart-ejector').setAttribute('transform', `translate(${ej},0)`);
-            document.getElementById('m-screw-asm').setAttribute('transform', `translate(${screw},0)`);
+            // Apply SVG Transforms
+            document.getElementById('m-moving-group').setAttribute('transform', `translate(${platenX},0)`);
+            document.getElementById('m-ejector-asm').setAttribute('transform', `translate(${ejStroke},0)`);
+            document.getElementById('m-screw-asm').setAttribute('transform', `translate(${screwX},0)`);
 
+            // Ejector Cylinder Glow Effect
+            const ejCyl = document.getElementById('m-ej-cyl-body');
+            const ejOil = document.getElementById('m-ej-cyl-oil');
+            ejOil.setAttribute('width', 14 + ejStroke * 1.2);
+            ejOil.setAttribute('opacity', ejActive ? '1' : '0.45');
+            if (ejActive) ejCyl.classList.add('ejector-active');
+            else ejCyl.classList.remove('ejector-active');
+
+            // Molded Part on Core
+            const partGrp = document.getElementById('m-part-on-core');
+            partGrp.setAttribute('opacity', partOnCoreOp);
+            partGrp.setAttribute('transform', `translate(${partOnCoreOffsetX},0)`);
+            document.getElementById('m-part-body').setAttribute('fill', partCol);
+            document.getElementById('m-part-sprue').setAttribute('fill', partCol);
+            document.getElementById('m-shrink-arrows').setAttribute('opacity', shrinkOp);
+            document.getElementById('m-core-retain-badge').setAttribute('opacity', retainBadgeOp);
+
+            // Clamping Mechanism Kinematics (Synced with platenX = 0..76)
             if (mState.clamp === 'toggle') {
-                const endX = 260 + platen, midX = (90 + endX) / 2, fold = lerp(22, 2, platen / 63), cx = 148 + platen * 0.72;
+                const endX = 244 + platenX;
+                const midX = (80 + endX) / 2;
+                const fold = lerp(24, 2, platenX / 76);
+                const cx = 126 + platenX * 0.68;
                 document.getElementById('m-tog-rod').setAttribute('x2', cx);
-                document.getElementById('m-tog-cross').setAttribute('x', cx - 8);
-                document.getElementById('m-tog-u1').setAttribute('x2', midX); document.getElementById('m-tog-u1').setAttribute('y2', 158 + fold);
-                document.getElementById('m-tog-u2').setAttribute('x1', midX); document.getElementById('m-tog-u2').setAttribute('y1', 158 + fold); document.getElementById('m-tog-u2').setAttribute('x2', endX);
-                document.getElementById('m-tog-d1').setAttribute('x2', midX); document.getElementById('m-tog-d1').setAttribute('y2', 268 - fold);
-                document.getElementById('m-tog-d2').setAttribute('x1', midX); document.getElementById('m-tog-d2').setAttribute('y1', 268 - fold); document.getElementById('m-tog-d2').setAttribute('x2', endX);
-                document.getElementById('m-tog-ul').setAttribute('x1', cx); document.getElementById('m-tog-ul').setAttribute('x2', midX); document.getElementById('m-tog-ul').setAttribute('y2', 158 + fold);
-                document.getElementById('m-tog-dl').setAttribute('x1', cx); document.getElementById('m-tog-dl').setAttribute('x2', midX); document.getElementById('m-tog-dl').setAttribute('y2', 268 - fold);
-                document.getElementById('m-pin-um').setAttribute('cx', midX); document.getElementById('m-pin-um').setAttribute('cy', 158 + fold);
-                document.getElementById('m-pin-dm').setAttribute('cx', midX); document.getElementById('m-pin-dm').setAttribute('cy', 268 - fold);
+                document.getElementById('m-tog-cross').setAttribute('x', cx - 6);
+                document.getElementById('m-tog-u1').setAttribute('x2', midX); document.getElementById('m-tog-u1').setAttribute('y2', 150 + fold);
+                document.getElementById('m-tog-u2').setAttribute('x1', midX); document.getElementById('m-tog-u2').setAttribute('y1', 150 + fold); document.getElementById('m-tog-u2').setAttribute('x2', endX);
+                document.getElementById('m-tog-d1').setAttribute('x2', midX); document.getElementById('m-tog-d1').setAttribute('y2', 282 - fold);
+                document.getElementById('m-tog-d2').setAttribute('x1', midX); document.getElementById('m-tog-d2').setAttribute('y1', 282 - fold); document.getElementById('m-tog-d2').setAttribute('x2', endX);
+                document.getElementById('m-tog-ul').setAttribute('x1', cx + 2); document.getElementById('m-tog-ul').setAttribute('x2', midX); document.getElementById('m-tog-ul').setAttribute('y2', 150 + fold);
+                document.getElementById('m-tog-dl').setAttribute('x1', cx + 2); document.getElementById('m-tog-dl').setAttribute('x2', midX); document.getElementById('m-tog-dl').setAttribute('y2', 282 - fold);
+                document.getElementById('m-pin-um').setAttribute('cx', midX); document.getElementById('m-pin-um').setAttribute('cy', 150 + fold);
+                document.getElementById('m-pin-dm').setAttribute('cx', midX); document.getElementById('m-pin-dm').setAttribute('cy', 282 - fold);
             } else if (mState.clamp === 'hydraulic') {
-                const px = 115 + platen * 0.9;
-                document.getElementById('m-hyd-oil').setAttribute('width', px - 55);
-                document.getElementById('m-hyd-piston').setAttribute('x', px);
-                document.getElementById('m-hyd-ram').setAttribute('x', px + 20);
-                document.getElementById('m-hyd-ram').setAttribute('width', (260 + platen) - (px + 20));
+                const px = 96 + platenX * 0.72;
+                ['u', 'd'].forEach(side => {
+                    document.getElementById(`m-hyd-oil-${side}`).setAttribute('width', px - 44);
+                    document.getElementById(`m-hyd-pis-${side}`).setAttribute('x', px);
+                    document.getElementById(`m-hyd-ram-${side}`).setAttribute('x', px + 16);
+                    document.getElementById(`m-hyd-ram-${side}`).setAttribute('width', (244 + platenX) - (px + 16));
+                });
             } else {
-                document.getElementById('m-tp-rod').setAttribute('x2', 260 + platen);
-                document.getElementById('m-tp-nuts').setAttribute('transform', `translate(${platen},0)`);
-                document.getElementById('m-tp-nt').setAttribute('fill', clamp > 0 ? '#10b981' : '#f59e0b');
-                document.getElementById('m-tp-nb').setAttribute('fill', clamp > 0 ? '#10b981' : '#f59e0b');
+                document.getElementById('m-tp-rod-u').setAttribute('x2', 244 + platenX);
+                document.getElementById('m-tp-rod-d').setAttribute('x2', 244 + platenX);
+                document.getElementById('m-tp-nuts').setAttribute('transform', `translate(${platenX},0)`);
+                document.getElementById('m-tp-nt').setAttribute('fill', clampTon > 0 ? '#10b981' : '#f59e0b');
+                document.getElementById('m-tp-nb').setAttribute('fill', clampTon > 0 ? '#10b981' : '#f59e0b');
             }
 
+            // Pellets
             const pelG = document.getElementById('m-pellets');
-            pelG.setAttribute('opacity', pel ? '1' : '0');
-            if (pel) {
+            pelG.setAttribute('opacity', pelShow ? '1' : '0');
+            if (pelShow) {
                 const off = (Date.now() * 0.08 * mState.speed) % 30;
                 document.getElementById('m-pel-1').setAttribute('cy', 144 + off);
                 document.getElementById('m-pel-2').setAttribute('cy', 144 + ((off + 10) % 30));
                 document.getElementById('m-pel-3').setAttribute('cy', 144 + ((off + 20) % 30));
             }
 
-            document.getElementById('m-plastic-group').setAttribute('opacity', partOp);
-            document.getElementById('m-pl-sprue').setAttribute('fill', partCol);
-            document.getElementById('m-pl-cav').setAttribute('fill', partCol);
-            ['m-cool-1','m-cool-2','m-cool-3','m-cool-4'].forEach(id => document.getElementById(id).setAttribute('opacity', cool ? '1' : '0.35'));
+            // Cooling Channels
+            ['m-cool-1','m-cool-2','m-cool-3','m-cool-4'].forEach(id => document.getElementById(id).setAttribute('opacity', coolActive ? '1' : '0.35'));
 
+            // Falling FG Part
             const fgEl = document.getElementById('m-fg-part');
             fgEl.setAttribute('opacity', fgShow ? '1' : '0');
             if (fgShow) fgEl.setAttribute('transform', `translate(${fgX},${fgY}) rotate(${fgR})`);
 
-            document.getElementById('m-tel-press').textContent = press;
-            document.getElementById('m-tel-clamp').textContent = clamp;
-            document.getElementById('m-tel-screw').textContent = sPos.toFixed(1);
+            // Telemetry Update
+            const daylightMm = Math.round(lerp(320, 0, platenX / 76));
+            document.getElementById('m-tel-clamp').textContent = clampTon;
+            document.getElementById('m-tel-press').textContent = pressBar.toLocaleString();
+            document.getElementById('m-tel-open').textContent = daylightMm;
+            document.getElementById('m-tel-ej').textContent = ejStatusTxt;
+            const ejBadge = document.getElementById('m-tel-ej-badge');
+            if (ejActive) {
+                ejBadge.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/25 text-amber-300 border border-amber-500/50';
+                ejBadge.textContent = 'ACTIVE ⚡';
+            } else {
+                ejBadge.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-400';
+                ejBadge.textContent = 'IDLE';
+            }
             document.getElementById(`m-bar-${st}`).style.width = `${Math.round(p * 100)}%`;
         }
 
         // =========================================================
-        // TAB 2: FULL-CYCLE DEFECT SIMULATOR ENGINE (8 DEFECTS)
+        // TAB 2: DEFECT CYCLE SIMULATOR ENGINE (8 DEFECTS)
         // =========================================================
+        const DEFECT_STAGES = [
+            { id: 0, short: '1. Feeding', title: 'ขั้นที่ 1: เติมเม็ดพลาสติก (Feeding & Metering)', dur: 2.0 },
+            { id: 1, short: '2. Clamping', title: 'ขั้นที่ 2: ปิดและหนีบแม่พิมพ์ (Clamping)', dur: 2.1 },
+            { id: 2, short: '3. Injection', title: 'ขั้นที่ 3: ฉีดเข้าโพรงแม่พิมพ์ (Injection)', dur: 2.5 },
+            { id: 3, short: '4. Packing', title: 'ขั้นที่ 4: ย้ำแรงดัน (Packing / Holding)', dur: 2.3 },
+            { id: 4, short: '5. Cooling', title: 'ขั้นที่ 5: หล่อเย็น (Cooling — หดรัดแกน Core)', dur: 2.4 },
+            { id: 5, short: '6. Mold Open', title: 'ขั้นที่ 6: เปิดแม่พิมพ์ (ชิ้นงานติดฝั่ง Core)', dur: 2.2 },
+            { id: 6, short: '7. Ejection', title: 'ขั้นที่ 7: เข็มกระทุ้งปลดชิ้นงานสู่ถาด QC', dur: 2.8 }
+        ];
+
         const DEFECTS_LAB = {
             short_shot: {
                 id: 'short_shot', name: 'Short Shot', thai: 'ฉีดไม่เต็ม', title: '1. Short Shot (ฉีดไม่เต็ม)',
-                critStages: [3], critLabel: 'ขั้นที่ 4 (Injection)',
-                why: 'เกิดขึ้นในขั้นที่ 4 (Injection) เมื่อแรงดันฉีด ความเร็ว หรืออุณหภูมิน้ำพลาสติกต่ำเกินไป ทำให้น้ำพลาสติกแข็งตัวก่อนไหลเต็มโพรงแม่พิมพ์ ชิ้นงานที่ปลดออกในขั้นที่ 7 จึงขาดแหว่ง',
+                critStages: [2], critLabel: 'ขั้นที่ 3 (Injection)',
+                why: 'เกิดขึ้นในขั้นที่ 3 (Injection) เมื่อแรงดันฉีด ความเร็ว หรืออุณหภูมิน้ำพลาสติกต่ำเกินไป ทำให้น้ำพลาสติกแข็งตัวก่อนไหลเต็มโพรงแม่พิมพ์ ชิ้นงานที่ติดฝั่ง Core ออกมาจึงขาดแหว่ง',
                 causes: ['Process: แรงดันฉีดหรือความเร็วฉีดต่ำเกินไป', 'Process: อุณหภูมิน้ำพลาสติกต่ำจนหนืดและแข็งตัวไว', 'Mold: ร่องระบายอากาศ (Air Vent) อุดตันขวางทางไหล'],
                 fixes: ['เพิ่มแรงดันฉีด (Injection Pressure) และความเร็วฉีด', 'เพิ่มอุณหภูมิน้ำพลาสติก (Melt Temp) ให้ไหลตัวดีขึ้น', 'ตรวจสอบปริมาณ Shot Size และทำความสะอาด Air Vent'],
                 controls: [
-                    { key: 'press', label: 'แรงดันฉีด (Injection Pressure)', min: 40, max: 160, step: 2, unit: 'MPa', ng: 58, ok: 112, optMin: 100, optMax: 130, w: 0.45, dir: 'up' },
+                    { key: 'press', label: 'แรงดันฉีด (Injection Pressure)', min: 400, max: 1600, step: 20, unit: 'bar', ng: 580, ok: 1120, optMin: 1000, optMax: 1300, w: 0.45, dir: 'up' },
                     { key: 'speed', label: 'ความเร็วฉีด (Injection Speed)', min: 20, max: 120, step: 5, unit: 'mm/s', ng: 30, ok: 75, optMin: 65, optMax: 95, w: 0.30, dir: 'up' },
                     { key: 'temp', label: 'อุณหภูมิน้ำพลาสติก (Melt Temp)', min: 185, max: 260, step: 2, unit: '°C', ng: 194, ok: 230, optMin: 222, optMax: 245, w: 0.25, dir: 'up' }
                 ],
-                warn: (v) => v.press > 138 ? 'ระวัง! แรงดันฉีดสูงเกินไป (>138 MPa) อาจดันแม่พิมพ์อ้าจนเกิด "ครีบเกิน (Flash)" แทนได้' : (v.speed > 105 ? 'ระวัง! ความเร็วฉีดสูงเกินไป อาจอัดอากาศจนเกิด "รอยไหม้ (Burn Mark)"' : null)
+                warn: (v) => v.press > 1380 ? 'ระวัง! แรงดันฉีดสูงเกินไป (>1,380 bar) อาจดันแม่พิมพ์อ้าจนเกิด "ครีบเกิน (Flash)" แทนได้' : (v.speed > 105 ? 'ระวัง! ความเร็วฉีดสูงเกินไป อาจอัดอากาศจนเกิด "รอยไหม้ (Burn Mark)"' : null)
             },
             flash: {
                 id: 'flash', name: 'Flash / Burr', thai: 'ครีบเกิน', title: '2. Flash / Burr (ครีบเกิน)',
-                critStages: [2, 3], critLabel: 'ขั้นที่ 3-4 (Clamping & Injection)',
-                why: 'เกิดขึ้นในขั้นที่ 4 (Injection) เมื่อแรงดันฉีดสูงกว่าแรงหนีบแม่พิมพ์ (Clamping Force) ทำให้แผ่น Moving Platen ถูกดันถอยหลังเล็กน้อยจนน้ำพลาสติกปลิ้นออกตามรอยประกบ (Parting Line)',
+                critStages: [1, 2], critLabel: 'ขั้นที่ 2-3 (Clamping & Injection)',
+                why: 'เกิดขึ้นในขั้นที่ 3 (Injection) เมื่อแรงดันฉีดสูงกว่าแรงหนีบแม่พิมพ์ ทำให้แผ่น Moving Core ถูกดันถอยหลังเล็กน้อยจนน้ำพลาสติกปลิ้นออกตามรอยประกบ (Parting Line)',
                 causes: ['Machine: แรงหนีบแม่พิมพ์ (Clamping Force) น้อยเกินไป', 'Process: แรงดันฉีดสูงเกินไป หรือน้ำพลาสติกเหลวเกินไป', 'Mold: หน้าประกบแม่พิมพ์สกปรกหรือสึกหรอ'],
                 fixes: ['เพิ่มแรงหนีบแม่พิมพ์ (Clamping Force) ให้สูงกว่าแรงดันแยกแม่พิมพ์', 'ลดแรงดันฉีด (Injection Pressure) ลงให้อยู่ในระดับพอดี', 'ลดอุณหภูมิน้ำพลาสติก (Melt Temp) เล็กน้อยเพื่อเพิ่มความหนืด'],
                 controls: [
                     { key: 'clamp', label: 'แรงหนีบแม่พิมพ์ (Clamping Force)', min: 60, max: 220, step: 5, unit: 'Ton', ng: 85, ok: 175, optMin: 160, optMax: 210, w: 0.45, dir: 'up' },
-                    { key: 'press', label: 'แรงดันฉีด (Injection Pressure)', min: 50, max: 160, step: 2, unit: 'MPa', ng: 148, ok: 96, optMin: 80, optMax: 108, w: 0.35, dir: 'down' },
+                    { key: 'press', label: 'แรงดันฉีด (Injection Pressure)', min: 500, max: 1600, step: 20, unit: 'bar', ng: 1480, ok: 960, optMin: 800, optMax: 1080, w: 0.35, dir: 'down' },
                     { key: 'temp', label: 'อุณหภูมิน้ำพลาสติก (Melt Temp)', min: 190, max: 270, step: 2, unit: '°C', ng: 262, ok: 222, optMin: 210, optMax: 232, w: 0.20, dir: 'down' }
                 ],
-                warn: (v) => v.press < 68 ? 'ระวัง! แรงดันฉีดต่ำเกินไป (<68 MPa) อาจทำให้เกิดปัญหา "ฉีดไม่เต็ม (Short Shot)" แทน' : null
+                warn: (v) => v.press < 680 ? 'ระวัง! แรงดันฉีดต่ำเกินไป (<680 bar) อาจทำให้เกิดปัญหา "ฉีดไม่เต็ม (Short Shot)" แทน' : null
             },
             sink_mark: {
                 id: 'sink_mark', name: 'Sink Mark', thai: 'รอยยุบ', title: '3. Sink Mark (รอยยุบ)',
-                critStages: [4, 5], critLabel: 'ขั้นที่ 5-6 (Packing & Cooling)',
-                why: 'ในขั้นที่ 4 น้ำพลาสติกฉีดเต็มโพรง แต่ในขั้นที่ 5-6 (Packing & Cooling) เมื่อแรงดันย้ำและเวลาย้ำไม่พอ เนื้อพลาสติกบริเวณสันหนา (Rib) จะหดตัวดึงผิวด้านนอกให้บุ๋มลงเป็นรอยยุบ',
+                critStages: [3, 4], critLabel: 'ขั้นที่ 4-5 (Packing & Cooling)',
+                why: 'ในขั้นที่ 4-5 (Packing & Cooling) เมื่อแรงดันย้ำและเวลาย้ำไม่พอ เนื้อพลาสติกบริเวณสันหนา (Rib) จะหดตัวดึงผิวด้านนอกให้บุ๋มลงเป็นรอยยุบ',
                 causes: ['Process: แรงดันย้ำ (Packing Pressure) ต่ำเกินไป', 'Process: เวลาย้ำ (Packing Time) สั้นเกินไปก่อน Gate แข็งตัว', 'Design: สันเสริมแรง (Rib) หนาเกิน 60% ของผนังหลัก'],
                 fixes: ['เพิ่มแรงดันย้ำ (Packing Pressure) เพื่ออัดเนื้อพลาสติกชดเชยการหดตัว', 'เพิ่มเวลาย้ำ (Packing Time) จนถึงจุด Gate Freeze', 'ลดอุณหภูมิน้ำพลาสติกลงเล็กน้อยเพื่อลดอัตราการหดตัว'],
                 controls: [
-                    { key: 'holdP', label: 'แรงดันย้ำ (Packing Pressure)', min: 20, max: 120, step: 2, unit: 'MPa', ng: 32, ok: 84, optMin: 76, optMax: 100, w: 0.45, dir: 'up' },
+                    { key: 'holdP', label: 'แรงดันย้ำ (Packing Pressure)', min: 200, max: 1200, step: 20, unit: 'bar', ng: 320, ok: 840, optMin: 760, optMax: 1000, w: 0.45, dir: 'up' },
                     { key: 'holdT', label: 'เวลาย้ำ (Packing Time)', min: 1, max: 12, step: 0.5, unit: 'sec', ng: 2.0, ok: 7.5, optMin: 6.5, optMax: 10.0, w: 0.35, dir: 'up' },
                     { key: 'temp', label: 'อุณหภูมิน้ำพลาสติก (Melt Temp)', min: 190, max: 260, step: 2, unit: '°C', ng: 254, ok: 220, optMin: 210, optMax: 230, w: 0.20, dir: 'down' }
                 ],
-                warn: (v) => v.holdP > 106 ? 'ระวัง! แรงดันย้ำสูงเกินไป (>106 MPa) อาจทำให้ชิ้นงานติดแม่พิมพ์ (Overpacking) หรือเกิดครีบได้' : null
+                warn: (v) => v.holdP > 1060 ? 'ระวัง! แรงดันย้ำสูงเกินไป (>1,060 bar) อาจทำให้ชิ้นงานติดแม่พิมพ์ (Overpacking) หรือเกิดครีบได้' : null
             },
             weld_line: {
                 id: 'weld_line', name: 'Weld Line', thai: 'รอยประสาน', title: '4. Weld Line (รอยประสาน)',
-                critStages: [3], critLabel: 'ขั้นที่ 4 (Injection)',
-                why: 'ในขั้นที่ 4 (Injection) น้ำพลาสติกไหลแยกเป็น 2 สายอ้อมแกนรูเจาะ (Core Pin) หากอุณหภูมิหรือความเร็วต่ำ ปลายน้ำทั้งสองจะเย็นตัวก่อนมาชนกัน เกิดเป็นเส้นรอยต่อสีคล้ำที่ไม่แข็งแรง',
+                critStages: [2], critLabel: 'ขั้นที่ 3 (Injection)',
+                why: 'ในขั้นที่ 3 (Injection) น้ำพลาสติกไหลแยกเป็น 2 สายอ้อมแกนรูเจาะ (Core Pin) หากอุณหภูมิหรือความเร็วต่ำ ปลายน้ำทั้งสองจะเย็นตัวก่อนมาชนกัน เกิดเป็นเส้นรอยต่อสีคล้ำ',
                 causes: ['Process: อุณหภูมิน้ำพลาสติกและแม่พิมพ์ต่ำเกินไป', 'Process: ความเร็วฉีดช้าเกินไป ทำให้น้ำพลาสติกเย็นระหว่างทาง', 'Mold: ไม่มีร่องระบายอากาศตรงจุดบรรจบ'],
                 fixes: ['เพิ่มอุณหภูมิน้ำพลาสติก (Melt Temp) และอุณหภูมิแม่พิมพ์ (Mold Temp)', 'เพิ่มความเร็วในการฉีด (Injection Speed) ให้ไหลมาชนกันขณะยังร้อน', 'เพิ่มร่องระบายอากาศ (Air Vent) ตรงตำแหน่งรอยประสาน'],
                 controls: [
@@ -1146,8 +1524,8 @@
             },
             burn_mark: {
                 id: 'burn_mark', name: 'Burn Mark', thai: 'รอยไหม้', title: '5. Burn Mark (รอยไหม้ / Diesel Effect)',
-                critStages: [3], critLabel: 'ขั้นที่ 4 (Injection)',
-                why: 'ในขั้นที่ 4 (Injection) เมื่อความเร็วฉีดสูงเกินไปและร่องระบายอากาศไม่พอ อากาศที่ปลายโพรงจะถูกบีบอัดอย่างรวดเร็วจนเกิดความร้อนสูงลุกไหม้ (Diesel Effect) ทิ้งคราบดำไว้ที่ปลายชิ้นงาน',
+                critStages: [2], critLabel: 'ขั้นที่ 3 (Injection)',
+                why: 'ในขั้นที่ 3 (Injection) เมื่อความเร็วฉีดสูงเกินไปและร่องระบายอากาศไม่พอ อากาศที่ปลายโพรงจะถูกบีบอัดอย่างรวดเร็วจนลุกไหม้ (Diesel Effect) ทิ้งคราบดำไว้ที่ปลายชิ้นงาน',
                 causes: ['Process: ความเร็วฉีดช่วงปลาย (End-of-Fill) เร็วเกินไป', 'Mold: ร่องระบายอากาศ (Air Vent) ตันหรือเล็กเกินไป', 'Process: อุณหภูมิน้ำพลาสติกสูงเกินสเปก'],
                 fixes: ['ลดความเร็วฉีดช่วงปลาย (End-of-Fill Speed) ลง', 'ทำความสะอาดและขยายความกว้างร่องระบายอากาศ (Air Vent)', 'ลดอุณหภูมิน้ำพลาสติก (Melt Temp) ให้อยู่ในช่วงมาตรฐาน'],
                 controls: [
@@ -1159,42 +1537,42 @@
             },
             warpage: {
                 id: 'warpage', name: 'Warpage', thai: 'ชิ้นงานบิดงอ', title: '6. Warpage (ชิ้นงานบิดงอ / โก่งตัว)',
-                critStages: [5, 6], critLabel: 'ขั้นที่ 6-7 (Cooling & Ejection)',
-                why: 'ในขั้นที่ 6 (Cooling) หากอุณหภูมิแม่พิมพ์ฝั่ง Core และ Cavity ต่างกันมาก หรือเวลาหล่อเย็นสั้นเกินไป เมื่อเข็มกระทุ้งดันชิ้นงานออกในขั้นที่ 7 ความเค้นภายในจะดึงให้ชิ้นงานโก่งงอทันที',
-                causes: ['Mold: อุณหภูมิฝั่ง Cavity และ Core ต่างกันมากเกิน 5°C', 'Process: เวลาหล่อเย็น (Cooling Time) สั้นเกินไป ชิ้นงานยังไม่แข็งตัว', 'Process: แรงดันย้ำสูงเกินไปจนเกิดความเค้นตกค้าง'],
-                fixes: ['ปรับสมดุลอุณหภูมิแม่พิมพ์ฝั่ง Core และ Cavity ให้ใกล้เคียงกัน', 'เพิ่มเวลาหล่อเย็น (Cooling Time) ให้ชิ้นงานคงรูปก่อนปลด', 'ลดแรงดันย้ำ (Packing Pressure) ลงให้อยู่ในระดับพอดี'],
+                critStages: [4, 6], critLabel: 'ขั้นที่ 5 & 7 (Cooling & Ejection)',
+                why: 'ในขั้นที่ 5 (Cooling) หากอุณหภูมิฝั่ง Core และ Cavity ต่างกันมาก หรือหล่อเย็นสั้นเกินไป เมื่อเข็ม Ejector ดันชิ้นงานหลุดจาก Core ในขั้นที่ 7 ความเค้นภายในจะดึงให้ชิ้นงานโก่งงอทันที',
+                causes: ['Mold: อุณหภูมิฝั่ง Cavity และ Core ต่างกันมากเกิน 5°C', 'Process: เวลาหล่อเย็น (Cooling Time) สั้นเกินไป ชิ้นงานยังไม่คงรูป', 'Process: แรงดันย้ำสูงเกินไปจนเกิดความเค้นตกค้าง'],
+                fixes: ['ปรับสมดุลอุณหภูมิแม่พิมพ์ฝั่ง Core และ Cavity ให้ใกล้เคียงกัน', 'เพิ่มเวลาหล่อเย็น (Cooling Time) ให้ชิ้นงานแข็งตัวก่อนปลด', 'ลดแรงดันย้ำ (Packing Pressure) ลงให้อยู่ในระดับพอดี'],
                 controls: [
                     { key: 'tDiff', label: 'ผลต่างอุณหภูมิ Core vs Cavity', min: 0, max: 35, step: 1, unit: '°C', ng: 28, ok: 3, optMin: 0, optMax: 6, w: 0.45, dir: 'down' },
                     { key: 'coolT', label: 'เวลาหล่อเย็น (Cooling Time)', min: 5, max: 25, step: 1, unit: 'sec', ng: 7, ok: 18, optMin: 16, optMax: 24, w: 0.35, dir: 'up' },
-                    { key: 'holdP', label: 'แรงดันย้ำ (Packing Pressure)', min: 30, max: 120, step: 2, unit: 'MPa', ng: 112, ok: 72, optMin: 60, optMax: 82, w: 0.20, dir: 'down' }
+                    { key: 'holdP', label: 'แรงดันย้ำ (Packing Pressure)', min: 300, max: 1200, step: 20, unit: 'bar', ng: 1120, ok: 720, optMin: 600, optMax: 820, w: 0.20, dir: 'down' }
                 ],
-                warn: (v) => v.holdP < 42 ? 'ระวัง! แรงดันย้ำต่ำเกินไป (<42 MPa) อาจทำให้เกิด "รอยยุบ (Sink Mark)" แทนได้' : null
+                warn: (v) => v.holdP < 420 ? 'ระวัง! แรงดันย้ำต่ำเกินไป (<420 bar) อาจทำให้เกิด "รอยยุบ (Sink Mark)" แทนได้' : null
             },
             silver_streak: {
                 id: 'silver_streak', name: 'Silver Streak', thai: 'รอยเส้นเงิน', title: '7. Silver Streak (รอยเส้นเงิน / ความชื้น)',
-                critStages: [0, 1, 3], critLabel: 'ขั้นที่ 1-2 & 4 (Hopper -> Injection)',
-                why: 'เริ่มตั้งแต่ขั้นที่ 1-2 (Hopper & Plasticizing) เมื่ออุณหภูมิอบเม็ดต่ำเกินไป ความชื้นจะลงไปกับเม็ดพลาสติกและกลายเป็นฟองไอน้ำในกระบอกฉีด พอฉีดเข้าโพรงในขั้นที่ 4 จะแตกเป็นริ้วสีเงินรูปตัว V',
+                critStages: [0, 2], critLabel: 'ขั้นที่ 1 & 3 (Hopper -> Injection)',
+                why: 'เริ่มตั้งแต่ขั้นที่ 1 (Hopper) เมื่ออุณหภูมิอบเม็ดต่ำเกินไป ความชื้นจะลงไปกับเม็ดพลาสติกและกลายเป็นไอน้ำในกระบอกฉีด พอฉีดเข้าโพรงในขั้นที่ 3 จะแตกเป็นริ้วสีเงินรูปตัว V',
                 causes: ['Material: เม็ดพลาสติกมีความชื้น (อบเม็ดไม่พอ)', 'Process: อุณหภูมิน้ำพลาสติกสูงเกินจนเกิดก๊าซเสื่อมสภาพ', 'Process: แรงดันต้านกลับ (Back Pressure) ต่ำเกินไป'],
                 fixes: ['อบเม็ดพลาสติกด้วย Hopper Dryer ที่อุณหภูมิมาตรฐาน (เช่น 85–100°C)', 'ลดอุณหภูมิน้ำพลาสติก (Melt Temp) ไม่ให้สูงเกินสเปก', 'เพิ่มแรงดันต้านกลับ (Back Pressure) เล็กน้อยเพื่อไล่ก๊าซ'],
                 controls: [
                     { key: 'dryT', label: 'อุณหภูมิอบเม็ด (Dryer Temp)', min: 40, max: 115, step: 5, unit: '°C', ng: 45, ok: 90, optMin: 80, optMax: 105, w: 0.55, dir: 'up' },
                     { key: 'temp', label: 'อุณหภูมิน้ำพลาสติก (Melt Temp)', min: 190, max: 270, step: 2, unit: '°C', ng: 264, ok: 224, optMin: 210, optMax: 235, w: 0.25, dir: 'down' },
-                    { key: 'backP', label: 'แรงดันต้านกลับ (Back Pressure)', min: 2, max: 20, step: 1, unit: 'MPa', ng: 2, ok: 8, optMin: 6, optMax: 11, w: 0.20, dir: 'up' }
+                    { key: 'backP', label: 'แรงดันต้านกลับ (Back Pressure)', min: 20, max: 200, step: 10, unit: 'bar', ng: 20, ok: 80, optMin: 60, optMax: 110, w: 0.20, dir: 'up' }
                 ],
-                warn: (v) => v.backP > 15 ? 'ระวัง! Back Pressure สูงเกินไป (>15 MPa) จะเกิดแรงเฉือนสูงจนพลาสติกไหม้หรือเสื่อมสภาพ' : null
+                warn: (v) => v.backP > 150 ? 'ระวัง! Back Pressure สูงเกินไป (>150 bar) จะเกิดแรงเฉือนสูงจนพลาสติกไหม้หรือเสื่อมสภาพ' : null
             },
             void: {
                 id: 'void', name: 'Void / Bubble', thai: 'ฟองอากาศภายใน', title: '8. Void (ฟองอากาศ / โพรงสุญญากาศภายใน)',
-                critStages: [4, 5], critLabel: 'ขั้นที่ 5-6 (Packing & Cooling)',
-                why: 'ในขั้นที่ 4 ฉีดเต็มโพรงผนังหนา แต่ในขั้นที่ 5-6 (Packing & Cooling) ผิวด้านนอกแข็งตัวก่อนส่วนเนื้อในที่ยังร้อน เมื่อแรงดันย้ำไม่พอ เนื้อด้านในจะหดตัวดึงแยกออกเป็นโพรงสุญญากาศ (Void)',
+                critStages: [3, 4], critLabel: 'ขั้นที่ 4-5 (Packing & Cooling)',
+                why: 'ในขั้นที่ 4-5 (Packing & Cooling) ผิวด้านนอกของงานผนังหนาแข็งตัวก่อนเนื้อด้านในที่ยังร้อน เมื่อแรงดันย้ำไม่พอ เนื้อด้านในจะหดตัวดึงแยกออกเป็นโพรงสุญญากาศ (Void)',
                 causes: ['Process: แรงดันย้ำและเวลาย้ำไม่เพียงพอสำหรับชิ้นงานหนา', 'Process: อุณหภูมิน้ำพลาสติกสูงเกินไปทำให้หดตัวมาก', 'Material: มีความชื้นหรืออากาศปนในกระบอกฉีด'],
                 fixes: ['เพิ่มแรงดันย้ำ (Packing Pressure) และเวลาย้ำให้เพียงพอ', 'ลดอุณหภูมิน้ำพลาสติก (Melt Temp) เพื่อลดการหดตัวเชิงปริมาตร', 'ตรวจสอบการอบเม็ดและเพิ่ม Back Pressure เล็กน้อย'],
                 controls: [
-                    { key: 'holdP', label: 'แรงดันย้ำ (Packing Pressure)', min: 20, max: 120, step: 2, unit: 'MPa', ng: 30, ok: 88, optMin: 78, optMax: 102, w: 0.45, dir: 'up' },
+                    { key: 'holdP', label: 'แรงดันย้ำ (Packing Pressure)', min: 200, max: 1200, step: 20, unit: 'bar', ng: 300, ok: 880, optMin: 780, optMax: 1020, w: 0.45, dir: 'up' },
                     { key: 'holdT', label: 'เวลาย้ำ (Packing Time)', min: 1, max: 12, step: 0.5, unit: 'sec', ng: 2.0, ok: 8.0, optMin: 7.0, optMax: 10.5, w: 0.30, dir: 'up' },
                     { key: 'temp', label: 'อุณหภูมิน้ำพลาสติก (Melt Temp)', min: 190, max: 270, step: 2, unit: '°C', ng: 260, ok: 218, optMin: 208, optMax: 228, w: 0.25, dir: 'down' }
                 ],
-                warn: (v) => v.holdP > 108 ? 'ระวัง! แรงดันย้ำสูงเกินไป (>108 MPa) อาจทำให้เกิดครีบ (Flash) หรือชิ้นงานติดแม่พิมพ์' : null
+                warn: (v) => v.holdP > 1080 ? 'ระวัง! แรงดันย้ำสูงเกินไป (>1,080 bar) อาจทำให้เกิดครีบ (Flash) หรือชิ้นงานติดแม่พิมพ์' : null
             }
         };
 
@@ -1208,7 +1586,6 @@
                     <span class="text-[10px] text-slate-400 truncate">${d.thai}</span>
                 </button>
             `).join('');
-
             selectDefect('short_shot');
         }
 
@@ -1232,12 +1609,11 @@
             document.getElementById('d-guide-causes').innerHTML = d.causes.map(x => `<li>${x}</li>`).join('');
             document.getElementById('d-guide-fixes').innerHTML = d.fixes.map(x => `<li>${x}</li>`).join('');
 
-            // Build 7-Step Timeline Pills with Critical Stage Warning Badge
-            document.getElementById('d-stage-pills').innerHTML = STAGES_7.map((s, i) => {
+            document.getElementById('d-stage-pills').innerHTML = DEFECT_STAGES.map((s, i) => {
                 const isCrit = d.critStages.includes(i);
                 return `
                     <button onclick="dJump(${i})" id="d-pill-${i}" class="relative text-left px-2.5 py-2 rounded-xl border text-xs bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-600 transition">
-                        ${isCrit ? `<span class="absolute -top-2 right-1.5 px-1.5 py-0.2 rounded bg-rose-600 text-white text-[9px] font-bold shadow">จุดเกิดปัญหา!</span>` : ''}
+                        ${isCrit ? `<span class="absolute -top-2 right-1.5 px-1.5 rounded bg-rose-600 text-white text-[9px] font-bold shadow">จุดเกิดปัญหา!</span>` : ''}
                         <div class="font-bold truncate">${s.short}</div>
                         <div class="w-full bg-slate-800 h-1 rounded-full mt-1.5 overflow-hidden"><div id="d-bar-${i}" class="bg-sky-500 h-full w-0"></div></div>
                     </button>
@@ -1344,7 +1720,6 @@
             else { wBanner.classList.add('hidden'); }
         }
 
-        // Playback Controls for Tab 2
         function dTogglePlay() {
             dState.playing = !dState.playing;
             document.getElementById('d-play-text').textContent = dState.playing ? '⏸ หยุดชั่วคราว' : '▶ เล่นต่อ';
@@ -1362,7 +1737,7 @@
 
         function dUpdatePills() {
             const d = DEFECTS_LAB[dState.activeId];
-            STAGES_7.forEach((s, i) => {
+            DEFECT_STAGES.forEach((s, i) => {
                 const pill = document.getElementById(`d-pill-${i}`), bar = document.getElementById(`d-bar-${i}`);
                 if (!pill) return;
                 const isCrit = d.critStages.includes(i);
@@ -1379,57 +1754,47 @@
             });
         }
 
-        // REAL-TIME ANIMATED DEFECT CYCLE RENDERER
         function renderDefectFrame() {
             const id = dState.activeId;
             const d = DEFECTS_LAB[id];
             const st = dState.stage;
             const p = dState.prog;
-            const s = dState.severity / 100; // 0.0 (OK) to 1.0 (Severe NG)
+            const s = dState.severity / 100;
             const isCritNow = d.critStages.includes(st);
 
-            // 1. Machine Kinematics synced to 7 steps
-            let screwX = 0;       // 0 = retracted, +48 = injected forward
-            let moldOpenX = 52;   // 52 = open, 0 = closed
-            let ejX = 0;          // 0 = retracted, -24 = push left
-            let pelShow = false;
-            let injArrow = false;
-            let clampArrow = false;
-            let gateOp = 0;
+            let screwX = 0, moldOpenX = 56, ejX = 0, pelShow = false, injArrow = false, clampArrow = false, gateOp = 0;
             let telPress = 0, telClamp = 0;
 
-            if (st === 0) { // Feeding
-                pelShow = true; moldOpenX = 52; screwX = 0;
-            } else if (st === 1) { // Plasticizing
-                pelShow = true; moldOpenX = 52; screwX = lerp(40, 0, p); telPress = 10;
-            } else if (st === 2) { // Clamping
-                moldOpenX = lerp(52, 0, Math.min(1, p * 1.3));
-                if (p > 0.7) { clampArrow = true; telClamp = Math.round(lerp(0, id === 'flash' ? dState.values.clamp : 170, (p - 0.7) / 0.3)); }
-            } else if (st === 3) { // Injection
+            if (st === 0) {
+                pelShow = true; moldOpenX = 56; screwX = lerp(32, 0, p); telPress = 80;
+            } else if (st === 1) {
+                moldOpenX = lerp(56, 0, Math.min(1, p * 1.3));
+                if (p > 0.7) { clampArrow = true; telClamp = Math.round(lerp(0, id === 'flash' ? dState.values.clamp : 175, (p - 0.7) / 0.3)); }
+            } else if (st === 2) {
                 moldOpenX = 0; clampArrow = true; injArrow = true; gateOp = 1;
                 screwX = lerp(0, 44, p);
-                telClamp = id === 'flash' ? dState.values.clamp : 170;
-                telPress = Math.round(lerp(25, id === 'short_shot' || id === 'flash' ? dState.values.press : 115, p));
-                // Flash physics: Moving platen pushes back slightly!
-                if (id === 'flash' && s > 0.12 && p > 0.45) {
-                    moldOpenX = lerp(0, s * 10, (p - 0.45) / 0.55);
-                }
-            } else if (st === 4) { // Packing
+                telClamp = id === 'flash' ? dState.values.clamp : 175;
+                telPress = Math.round(lerp(250, id === 'short_shot' || id === 'flash' ? dState.values.press : 1150, p));
+                if (id === 'flash' && s > 0.12 && p > 0.45) moldOpenX = lerp(0, s * 10, (p - 0.45) / 0.55);
+            } else if (st === 3) {
                 moldOpenX = (id === 'flash' && s > 0.12) ? s * 8 : 0;
                 clampArrow = true; gateOp = 1; screwX = lerp(44, 48, p);
-                telClamp = id === 'flash' ? dState.values.clamp : 170;
-                telPress = id === 'sink_mark' || id === 'void' || id === 'warpage' ? dState.values.holdP : 75;
-            } else if (st === 5) { // Cooling
+                telClamp = id === 'flash' ? dState.values.clamp : 175;
+                telPress = id === 'sink_mark' || id === 'void' || id === 'warpage' ? dState.values.holdP : 750;
+            } else if (st === 4) {
                 moldOpenX = 0; clampArrow = true; gateOp = 1; screwX = 48;
-                telClamp = id === 'flash' ? dState.values.clamp : 170;
-            } else if (st === 6) { // Ejection -> FG
-                const op = Math.min(1, p * 2.2);
-                moldOpenX = lerp(0, 52, op);
+                telClamp = id === 'flash' ? dState.values.clamp : 175;
+            } else if (st === 5) {
+                // Mold Opening: Moving Core retracts RIGHT, part stays attached to Moving Core!
+                moldOpenX = lerp(0, 56, p);
                 screwX = 48;
-                if (p > 0.45 && p < 0.85) ejX = -Math.sin(((p - 0.45) / 0.4) * Math.PI) * 24;
+            } else if (st === 6) {
+                // Ejection: Ejector pins push LEFT to eject part from Core into FG Tray!
+                moldOpenX = 56;
+                screwX = 48;
+                if (p < 0.45) ejX = -Math.sin((p / 0.45) * Math.PI) * 26;
             }
 
-            // Apply Machine Transforms
             document.getElementById('d-screw-asm').setAttribute('transform', `translate(${screwX},0)`);
             document.getElementById('d-mold-moving').setAttribute('transform', `translate(${moldOpenX},0)`);
             document.getElementById('d-ejector').setAttribute('transform', `translate(${ejX},0)`);
@@ -1437,7 +1802,6 @@
             document.getElementById('d-clamp-arrows').setAttribute('opacity', clampArrow ? '1' : '0');
             document.getElementById('d-gate-melt').setAttribute('opacity', gateOp);
 
-            // Pellets & Moisture Droplets (Silver Streak)
             const pelG = document.getElementById('d-pellets');
             pelG.setAttribute('opacity', pelShow ? '1' : '0');
             if (pelShow) {
@@ -1446,102 +1810,84 @@
                 document.getElementById('d-pel-2').setAttribute('cy', 144 + ((off + 10) % 30));
                 document.getElementById('d-pel-3').setAttribute('cy', 144 + ((off + 20) % 30));
             }
-            const showMoist = (id === 'silver_streak' && s > 0.12 && (st === 0 || st === 1));
-            document.getElementById('d-moisture-drops').setAttribute('opacity', showMoist ? '1' : '0');
-            document.getElementById('d-barrel-steam').setAttribute('opacity', (id === 'silver_streak' && s > 0.12 && st >= 1 && st <= 3) ? s.toFixed(2) : '0');
+            document.getElementById('d-moisture-drops').setAttribute('opacity', (id === 'silver_streak' && s > 0.12 && st === 0) ? '1' : '0');
+            document.getElementById('d-barrel-steam').setAttribute('opacity', (id === 'silver_streak' && s > 0.12 && st >= 0 && st <= 2) ? s.toFixed(2) : '0');
 
-            // Cooling Channel Colors (Warpage)
             const topCool = document.getElementById('d-cool-top'), topLbl = document.getElementById('d-cool-top-lbl');
             const botCool = document.getElementById('d-cool-bot'), botLbl = document.getElementById('d-cool-bot-lbl');
             if (id === 'warpage') {
                 const diff = dState.values.tDiff;
                 topCool.setAttribute('fill', diff > 10 ? '#ef4444' : '#0ea5e9');
                 topLbl.textContent = `${45 + diff}°C`;
-                botCool.setAttribute('fill', '#0ea5e9');
-                botLbl.textContent = `45°C`;
+                botCool.setAttribute('fill', '#0ea5e9'); botLbl.textContent = `45°C`;
             } else {
                 topCool.setAttribute('fill', '#0ea5e9'); topLbl.textContent = '50°C';
                 botCool.setAttribute('fill', '#0ea5e9'); botLbl.textContent = '50°C';
             }
 
-            // 2. Render Dynamic Cavity & Defect Physics (Center Zoomed Mold)
+            // Dynamic Cavity Layer inside Moving Core (so part rides with Core on Step 6!)
             const cavLayer = document.getElementById('d-cavity-layer');
-            const showInMold = (st >= 3 && st <= 5) || (st === 6 && p < 0.45);
-            const fillProg = st === 3 ? p : (st > 3 ? 1 : 0);
-            const coolProg = st === 5 ? p : (st === 6 ? 1 : 0);
-            const meltCol = `rgb(${Math.round(lerp(249, 14, coolProg))},${Math.round(lerp(115, 165, coolProg))},${Math.round(lerp(22, 233, coolProg))})`;
+            const showOnCore = (st >= 2 && st <= 5) || (st === 6 && p < 0.25);
+            const fillProg = st === 2 ? p : (st > 2 ? 1 : 0);
+            const coolProg = st === 4 ? p : (st > 4 ? 1 : 0);
+            const meltCol = `rgb(${Math.round(lerp(249, 16, coolProg))},${Math.round(lerp(115, 185, coolProg))},${Math.round(lerp(22, 129, coolProg))})`;
+            const pushOffset = (st === 6 && p < 0.25) ? ejX : 0;
 
-            let cavSVG = `<rect x="545" y="158" width="175" height="116" rx="6" fill="#020617" stroke="#334155" stroke-dasharray="4,3"/>`;
-
-            if (showInMold) {
+            let cavSVG = `<rect x="533" y="158" width="177" height="116" rx="6" fill="#020617" stroke="#334155" stroke-dasharray="4,3"/>`;
+            if (showOnCore) {
+                cavSVG += `<g transform="translate(${pushOffset},0)">`;
                 if (id === 'short_shot') {
-                    const maxFill = 175 * (1 - s * 0.32);
-                    const curW = maxFill * fillProg;
-                    cavSVG += `<rect x="545" y="158" width="${curW.toFixed(1)}" height="116" rx="${s > 0.12 ? 18 : 6}" fill="${meltCol}"/>`;
-                    if (s > 0.12 && fillProg > 0.8) cavSVG += `<text x="690" y="220" text-anchor="middle" font-size="10" font-weight="700" fill="#fb7185">ไม่เต็ม!</text>`;
+                    const curW = 177 * (1 - s * 0.32) * fillProg;
+                    cavSVG += `<rect x="533" y="158" width="${curW.toFixed(1)}" height="116" rx="${s > 0.12 ? 18 : 6}" fill="${meltCol}"/>`;
                 } else if (id === 'flash') {
-                    const curW = 175 * fillProg;
-                    cavSVG += `<rect x="545" y="158" width="${curW.toFixed(1)}" height="116" rx="6" fill="${meltCol}"/>`;
+                    const curW = 177 * fillProg;
+                    cavSVG += `<rect x="533" y="158" width="${curW.toFixed(1)}" height="116" rx="6" fill="${meltCol}"/>`;
                     if (s > 0.12 && fillProg > 0.5) {
-                        const fH = s * 32 * ((fillProg - 0.5) / 0.5);
-                        cavSVG += `<rect x="542" y="${158 - fH}" width="6" height="${fH}" fill="#ef4444"/>`;
-                        cavSVG += `<rect x="542" y="274" width="6" height="${fH}" fill="#ef4444"/>`;
-                        cavSVG += `<text x="580" y="148" font-size="10" font-weight="700" fill="#fb7185">⚡ น้ำพลาสติกปลิ้นออก!</text>`;
+                        const fH = s * 30 * ((fillProg - 0.5) / 0.5);
+                        cavSVG += `<rect x="530" y="${158 - fH}" width="6" height="${fH}" fill="#ef4444"/><rect x="530" y="274" width="6" height="${fH}" fill="#ef4444"/>`;
                     }
                 } else if (id === 'sink_mark') {
-                    // Thick Rib T-section
-                    const sinkProg = st === 4 ? p * 0.5 : (st >= 5 ? 0.5 + coolProg * 0.5 : 0);
+                    const sinkProg = st === 3 ? p * 0.5 : (st >= 4 ? 0.5 + coolProg * 0.5 : 0);
                     const dip = s * 20 * sinkProg;
-                    cavSVG = `<path d="M 545 158 L 720 158 L 720 208 L 655 208 L 655 292 L 610 292 L 610 208 L 545 208 Z" fill="#020617" stroke="#334155" stroke-dasharray="4,3"/>`;
-                    if (fillProg > 0) {
-                        cavSVG += `<path d="M 545 158 Q 632 ${158 + dip} 720 158 L 720 208 L 655 208 L 655 292 L 610 292 L 610 208 L 545 208 Z" fill="${meltCol}" opacity="${Math.min(1, fillProg * 1.4)}"/>`;
-                        if (dip > 3) cavSVG += `<text x="632" y="150" text-anchor="middle" font-size="10" font-weight="700" fill="#fb7185">⬇ ผิวยุบตัว (Sink)</text>`;
-                    }
+                    cavSVG = `<path d="M 533 158 L 710 158 L 710 208 L 645 208 L 645 292 L 600 292 L 600 208 L 533 208 Z" fill="#020617" stroke="#334155" stroke-dasharray="4,3"/><g transform="translate(${pushOffset},0)">`;
+                    if (fillProg > 0) cavSVG += `<path d="M 533 158 Q 622 ${158 + dip} 710 158 L 710 208 L 645 208 L 645 292 L 600 292 L 600 208 L 533 208 Z" fill="${meltCol}" opacity="${Math.min(1, fillProg * 1.4)}"/>`;
                 } else if (id === 'weld_line') {
-                    const curW = 175 * fillProg;
-                    cavSVG += `<rect x="545" y="158" width="${curW.toFixed(1)}" height="116" rx="6" fill="${meltCol}"/>`;
-                    cavSVG += `<circle cx="615" cy="216" r="22" fill="#334155" stroke="#94a3b8" stroke-width="2"/>`;
-                    cavSVG += `<text x="615" y="220" text-anchor="middle" font-size="9" font-weight="700" fill="#e2e8f0">PIN</text>`;
+                    const curW = 177 * fillProg;
+                    cavSVG += `<rect x="533" y="158" width="${curW.toFixed(1)}" height="116" rx="6" fill="${meltCol}"/>`;
+                    cavSVG += `<circle cx="605" cy="216" r="22" fill="#334155" stroke="#94a3b8" stroke-width="2"/>`;
                     if (fillProg > 0.65 && s > 0.12) {
-                        const lineW = (curW - 92) > 0 ? (curW - 92) : 0;
-                        cavSVG += `<line x1="637" y1="216" x2="${637 + lineW}" y2="216" stroke="#0f172a" stroke-width="${(s * 5).toFixed(1)}"/>`;
+                        const lineW = Math.max(0, curW - 94);
+                        cavSVG += `<line x1="627" y1="216" x2="${627 + lineW}" y2="216" stroke="#0f172a" stroke-width="${(s * 5).toFixed(1)}"/>`;
                     }
                 } else if (id === 'burn_mark') {
-                    const curW = 175 * fillProg;
-                    cavSVG += `<rect x="545" y="158" width="${curW.toFixed(1)}" height="116" rx="6" fill="${meltCol}"/>`;
+                    const curW = 177 * fillProg;
+                    cavSVG += `<rect x="533" y="158" width="${curW.toFixed(1)}" height="116" rx="6" fill="${meltCol}"/>`;
                     if (s > 0.12 && fillProg > 0.72) {
-                        const ign = st === 3 ? '#fef08a' : '#1c1917';
-                        cavSVG += `<circle cx="708" cy="216" r="${(s * 20).toFixed(1)}" fill="#dc2626" opacity="0.85"/>`;
-                        cavSVG += `<circle cx="708" cy="216" r="${(s * 12).toFixed(1)}" fill="${ign}"/>`;
+                        const ign = st === 2 ? '#fef08a' : '#1c1917';
+                        cavSVG += `<circle cx="698" cy="216" r="${(s * 20).toFixed(1)}" fill="#dc2626" opacity="0.85"/><circle cx="698" cy="216" r="${(s * 12).toFixed(1)}" fill="${ign}"/>`;
                     }
                 } else if (id === 'silver_streak') {
-                    const curW = 175 * fillProg;
-                    cavSVG += `<rect x="545" y="158" width="${curW.toFixed(1)}" height="116" rx="6" fill="${meltCol}"/>`;
+                    const curW = 177 * fillProg;
+                    cavSVG += `<rect x="533" y="158" width="${curW.toFixed(1)}" height="116" rx="6" fill="${meltCol}"/>`;
                     if (s > 0.12 && fillProg > 0.2) {
-                        cavSVG += `<g stroke="#ffffff" stroke-width="2" opacity="${(s * 0.9).toFixed(2)}">
-                            <line x1="550" y1="216" x2="${550 + curW * 0.6}" y2="182"/>
-                            <line x1="550" y1="216" x2="${550 + curW * 0.75}" y2="205"/>
-                            <line x1="550" y1="216" x2="${550 + curW * 0.7}" y2="238"/>
-                        </g>`;
+                        cavSVG += `<g stroke="#ffffff" stroke-width="2" opacity="${(s * 0.9).toFixed(2)}"><line x1="538" y1="216" x2="${538 + curW * 0.6}" y2="182"/><line x1="538" y1="216" x2="${538 + curW * 0.75}" y2="205"/><line x1="538" y1="216" x2="${538 + curW * 0.7}" y2="238"/></g>`;
                     }
                 } else if (id === 'void') {
-                    const curW = 175 * fillProg;
-                    cavSVG += `<rect x="545" y="158" width="${curW.toFixed(1)}" height="116" rx="8" fill="${meltCol}"/>`;
-                    const vProg = st === 4 ? p * 0.4 : (st >= 5 ? 0.4 + coolProg * 0.6 : 0);
-                    if (s > 0.12 && vProg > 0.1) {
-                        cavSVG += `<ellipse cx="632" cy="216" rx="${(s * 26 * vProg).toFixed(1)}" ry="${(s * 15 * vProg).toFixed(1)}" fill="#ffffff" stroke="#ef4444" stroke-width="1.5"/>`;
-                    }
+                    const curW = 177 * fillProg;
+                    cavSVG += `<rect x="533" y="158" width="${curW.toFixed(1)}" height="116" rx="8" fill="${meltCol}"/>`;
+                    const vProg = st === 3 ? p * 0.4 : (st >= 4 ? 0.4 + coolProg * 0.6 : 0);
+                    if (s > 0.12 && vProg > 0.1) cavSVG += `<ellipse cx="622" cy="216" rx="${(s * 26 * vProg).toFixed(1)}" ry="${(s * 15 * vProg).toFixed(1)}" fill="#ffffff" stroke="#ef4444" stroke-width="1.5"/>`;
                 } else {
-                    // Warpage in mold
-                    const curW = 175 * fillProg;
-                    cavSVG += `<rect x="545" y="158" width="${curW.toFixed(1)}" height="116" rx="6" fill="${meltCol}"/>`;
+                    const curW = 177 * fillProg;
+                    cavSVG += `<rect x="533" y="158" width="${curW.toFixed(1)}" height="116" rx="6" fill="${meltCol}"/>`;
                 }
+                cavSVG += `</g>`;
             }
             cavLayer.innerHTML = cavSVG;
 
-            // 3. Render Ejected FG Output Tray (Right Panel)
+            // Ejected FG Output Tray
             const fgLayer = document.getElementById('d-fg-part-layer');
-            const showFG = (st === 6 && p >= 0.45);
+            const showFG = (st === 6 && p >= 0.25);
             const stampBg = document.getElementById('d-stamp-bg');
             const stampTxt = document.getElementById('d-stamp-txt');
 
@@ -1549,42 +1895,28 @@
                 const isOK = dState.severity <= 12;
                 const pFill = isOK ? '#10b981' : '#38bdf8';
                 const pStroke = isOK ? '#047857' : '#0284c7';
-                const dropY = lerp(125, 165, Math.min(1, (p - 0.45) / 0.25));
+                const dropY = lerp(125, 165, Math.min(1, (p - 0.25) / 0.25));
                 let fgSVG = '';
 
                 if (id === 'short_shot') {
                     const w = 140 * (1 - s * 0.35);
-                    fgSVG = `<rect x="907" y="${dropY}" width="140" height="82" rx="6" fill="none" stroke="#475569" stroke-dasharray="4,3"/>
-                             <rect x="907" y="${dropY}" width="${w.toFixed(1)}" height="82" rx="${s > 0.12 ? 16 : 6}" fill="${pFill}" stroke="${pStroke}" stroke-width="2"/>`;
+                    fgSVG = `<rect x="925" y="${dropY}" width="140" height="82" rx="6" fill="none" stroke="#475569" stroke-dasharray="4,3"/><rect x="925" y="${dropY}" width="${w.toFixed(1)}" height="82" rx="${s > 0.12 ? 16 : 6}" fill="${pFill}" stroke="${pStroke}" stroke-width="2"/>`;
                 } else if (id === 'flash') {
                     const fl = s * 14;
-                    fgSVG = `${s > 0.12 ? `<rect x="${907 - fl}" y="${dropY - fl/2}" width="${140 + fl*2}" height="${82 + fl}" rx="8" fill="#fca5a5" stroke="#ef4444"/>` : ''}
-                             <rect x="907" y="${dropY}" width="140" height="82" rx="6" fill="${pFill}" stroke="${pStroke}" stroke-width="2"/>`;
+                    fgSVG = `${s > 0.12 ? `<rect x="${925 - fl}" y="${dropY - fl/2}" width="${140 + fl*2}" height="${82 + fl}" rx="8" fill="#fca5a5" stroke="#ef4444"/>` : ''}<rect x="925" y="${dropY}" width="140" height="82" rx="6" fill="${pFill}" stroke="${pStroke}" stroke-width="2"/>`;
                 } else if (id === 'sink_mark') {
-                    fgSVG = `<rect x="907" y="${dropY}" width="140" height="82" rx="6" fill="${pFill}" stroke="${pStroke}" stroke-width="2"/>
-                             <ellipse cx="977" cy="${dropY + 41}" rx="${(s * 36).toFixed(1)}" ry="${(s * 12).toFixed(1)}" fill="#0369a1" opacity="${(s * 0.8).toFixed(2)}"/>`;
+                    fgSVG = `<rect x="925" y="${dropY}" width="140" height="82" rx="6" fill="${pFill}" stroke="${pStroke}" stroke-width="2"/><ellipse cx="995" cy="${dropY + 41}" rx="${(s * 36).toFixed(1)}" ry="${(s * 12).toFixed(1)}" fill="#0369a1" opacity="${(s * 0.8).toFixed(2)}"/>`;
                 } else if (id === 'weld_line') {
-                    fgSVG = `<rect x="907" y="${dropY}" width="140" height="82" rx="6" fill="${pFill}" stroke="${pStroke}" stroke-width="2"/>
-                             <circle cx="960" cy="${dropY + 41}" r="16" fill="#0f172a" stroke="${pStroke}" stroke-width="2"/>
-                             <line x1="976" y1="${dropY + 41}" x2="1047" y2="${dropY + 41}" stroke="#0f172a" stroke-width="${(s * 4.5).toFixed(1)}"/>`;
+                    fgSVG = `<rect x="925" y="${dropY}" width="140" height="82" rx="6" fill="${pFill}" stroke="${pStroke}" stroke-width="2"/><circle cx="978" cy="${dropY + 41}" r="16" fill="#0f172a" stroke="${pStroke}" stroke-width="2"/><line x1="994" y1="${dropY + 41}" x2="1065" y2="${dropY + 41}" stroke="#0f172a" stroke-width="${(s * 4.5).toFixed(1)}"/>`;
                 } else if (id === 'burn_mark') {
-                    fgSVG = `<rect x="907" y="${dropY}" width="140" height="82" rx="6" fill="${pFill}" stroke="${pStroke}" stroke-width="2"/>
-                             <ellipse cx="1038" cy="${dropY + 41}" rx="${(s * 16).toFixed(1)}" ry="${(s * 24).toFixed(1)}" fill="#1c1917" opacity="${(s * 0.95).toFixed(2)}"/>`;
+                    fgSVG = `<rect x="925" y="${dropY}" width="140" height="82" rx="6" fill="${pFill}" stroke="${pStroke}" stroke-width="2"/><ellipse cx="1056" cy="${dropY + 41}" rx="${(s * 16).toFixed(1)}" ry="${(s * 24).toFixed(1)}" fill="#1c1917" opacity="${(s * 0.95).toFixed(2)}"/>`;
                 } else if (id === 'warpage') {
                     const bow = s * 28;
-                    fgSVG = `<line x1="895" y1="${dropY + 65}" x2="1060" y2="${dropY + 65}" stroke="#475569" stroke-dasharray="4,3"/>
-                             <path d="M 907 ${dropY + 45 - bow} Q 977 ${dropY + 45 + bow*0.6} 1047 ${dropY + 45 - bow} L 1047 ${dropY + 65 - bow} Q 977 ${dropY + 65 + bow*0.6} 907 ${dropY + 65 - bow} Z" fill="${pFill}" stroke="${pStroke}" stroke-width="2"/>`;
+                    fgSVG = `<line x1="910" y1="${dropY + 65}" x2="1080" y2="${dropY + 65}" stroke="#475569" stroke-dasharray="4,3"/><path d="M 925 ${dropY + 45 - bow} Q 995 ${dropY + 45 + bow*0.6} 1065 ${dropY + 45 - bow} L 1065 ${dropY + 65 - bow} Q 995 ${dropY + 65 + bow*0.6} 925 ${dropY + 65 - bow} Z" fill="${pFill}" stroke="${pStroke}" stroke-width="2"/>`;
                 } else if (id === 'silver_streak') {
-                    fgSVG = `<rect x="907" y="${dropY}" width="140" height="82" rx="6" fill="${pFill}" stroke="${pStroke}" stroke-width="2"/>
-                             <g stroke="#ffffff" stroke-width="2" opacity="${(s * 0.95).toFixed(2)}">
-                                <line x1="912" y1="${dropY + 41}" x2="995" y2="${dropY + 15}"/>
-                                <line x1="912" y1="${dropY + 41}" x2="1025" y2="${dropY + 38}"/>
-                                <line x1="912" y1="${dropY + 41}" x2="1005" y2="${dropY + 65}"/>
-                             </g>`;
+                    fgSVG = `<rect x="925" y="${dropY}" width="140" height="82" rx="6" fill="${pFill}" stroke="${pStroke}" stroke-width="2"/><g stroke="#ffffff" stroke-width="2" opacity="${(s * 0.95).toFixed(2)}"><line x1="930" y1="${dropY + 41}" x2="1013" y2="${dropY + 15}"/><line x1="930" y1="${dropY + 41}" x2="1043" y2="${dropY + 38}"/><line x1="930" y1="${dropY + 41}" x2="1023" y2="${dropY + 65}"/></g>`;
                 } else if (id === 'void') {
-                    fgSVG = `<rect x="907" y="${dropY}" width="140" height="82" rx="8" fill="#bae6fd" stroke="${pStroke}" stroke-width="2"/>
-                             <circle cx="965" cy="${dropY + 38}" r="${(s * 13).toFixed(1)}" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-                             <circle cx="998" cy="${dropY + 48}" r="${(s * 9).toFixed(1)}" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>`;
+                    fgSVG = `<rect x="925" y="${dropY}" width="140" height="82" rx="8" fill="#bae6fd" stroke="${pStroke}" stroke-width="2"/><circle cx="983" cy="${dropY + 38}" r="${(s * 13).toFixed(1)}" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/><circle cx="1016" cy="${dropY + 48}" r="${(s * 9).toFixed(1)}" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>`;
                 }
                 fgLayer.innerHTML = fgSVG;
 
@@ -1599,23 +1931,46 @@
                     stampTxt.setAttribute('fill', '#fda4af'); stampTxt.textContent = '✕ NG REJECT';
                 }
             } else {
-                fgLayer.innerHTML = `<text x="977" y="205" text-anchor="middle" font-size="11" fill="#475569">กำลังฉีดในแม่พิมพ์...</text>`;
+                fgLayer.innerHTML = `<text x="995" y="205" text-anchor="middle" font-size="11" fill="#475569">รอเข็ม Ejector ปลดชิ้นงาน...</text>`;
                 stampBg.setAttribute('fill', '#0f172a'); stampBg.setAttribute('stroke', '#334155');
                 stampTxt.setAttribute('fill', '#64748b'); stampTxt.textContent = 'IN PROCESS...';
             }
 
-            // Update SVG Step Text & Telemetry
-            document.getElementById('d-svg-step-txt').textContent = STAGES_7[st].title;
+            document.getElementById('d-svg-step-txt').textContent = DEFECT_STAGES[st].title;
             document.getElementById('d-svg-crit-txt').textContent = isCritNow && dState.severity > 12 ? `⚠️ กำลังเกิดปัญหา ${d.name} ที่ขั้นตอนนี้!` : '';
             document.getElementById('d-tel-prog').textContent = Math.round(((st + p) / 7) * 100);
-            document.getElementById('d-tel-press').textContent = telPress;
+            document.getElementById('d-tel-press').textContent = telPress.toLocaleString();
             document.getElementById('d-tel-clamp').textContent = telClamp;
             const activeBar = document.getElementById(`d-bar-${st}`);
             if (activeBar) activeBar.style.width = `${Math.round(p * 100)}%`;
         }
 
         // =========================================================
-        // MASTER ANIMATION LOOP (requestAnimationFrame)
+        // TAB 4: CLAMPING FORCE CALCULATOR
+        // =========================================================
+        function onCalcPlasticChange() { calcClampingForce(); }
+        function calcClampingForce() {
+            const area = Math.max(0, parseFloat(document.getElementById('calc-area').value) || 0);
+            const cav = Math.max(1, parseInt(document.getElementById('calc-cav').value) || 1);
+            const pressBar = parseFloat(document.getElementById('calc-plastic').value) || 420;
+            const sf = Math.max(0, parseFloat(document.getElementById('calc-sf').value) || 0);
+
+            // 1 bar = 1.0197 kgf/cm2 -> Ton = (Area * Cav * Pressure_bar * 1.0197) / 1000
+            const minTon = (area * cav * pressBar * 1.0197) / 1000;
+            const recTon = minTon * (1 + sf / 100);
+
+            document.getElementById('calc-sf-lbl').textContent = sf;
+            document.getElementById('calc-min-ton').textContent = `${minTon.toFixed(1)} Ton`;
+            document.getElementById('calc-rec-ton').textContent = `${recTon.toFixed(1)} Ton`;
+
+            // Standard machine tonnage brackets
+            const brackets = [50, 80, 100, 120, 150, 180, 200, 250, 300, 350, 450, 550, 650, 850, 1000, 1300, 1600, 2000, 2500, 3000];
+            const recBracket = brackets.find(b => b >= recTon) || Math.ceil(recTon / 500) * 500;
+            document.getElementById('calc-machine-rec').textContent = `เครื่องฉีดขนาด ${recBracket.toLocaleString()} Ton ขึ้นไป`;
+        }
+
+        // =========================================================
+        // MASTER ANIMATION LOOP
         // =========================================================
         let lastTime = null;
         function masterLoop(ts) {
@@ -1623,10 +1978,9 @@
             const dt = Math.min(0.1, (ts - lastTime) / 1000);
             lastTime = ts;
 
-            // Update Tab 1 Machine Loop
             if (activeTab === 'machine') {
                 if (mState.playing) {
-                    mState.prog += (dt * mState.speed) / STAGES_7[mState.stage].dur;
+                    mState.prog += (dt * mState.speed) / MACHINE_STAGES[mState.stage].dur;
                     if (mState.prog >= 1) {
                         mState.prog = 0;
                         mState.stage = (mState.stage + 1) % 7;
@@ -1637,10 +1991,9 @@
                 renderMachineFrame();
             }
 
-            // Update Tab 2 Defect Cycle Loop
             if (activeTab === 'defect') {
                 if (dState.playing) {
-                    dState.prog += (dt * dState.speed) / STAGES_7[dState.stage].dur;
+                    dState.prog += (dt * dState.speed) / DEFECT_STAGES[dState.stage].dur;
                     if (dState.prog >= 1) {
                         dState.prog = 0;
                         dState.stage = (dState.stage + 1) % 7;
@@ -1656,7 +2009,8 @@
         window.onload = function () {
             initMachineUI();
             initDefectUI();
-            switchTab('defect'); // Start directly on the upgraded Defect Cycle Simulator
+            calcClampingForce();
+            switchTab('machine');
             requestAnimationFrame(masterLoop);
         };
     </script>
