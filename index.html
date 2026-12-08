@@ -14,66 +14,84 @@
   }
   .font-mono-num { font-family: 'Consolas', 'Courier New', monospace; }
 
-  /* Authentic Haitian KEBA Metallic-Blue Bezel */
-  .ht-bezel {
-    background: linear-gradient(145deg, #cbd5e1 0%, #94a3b8 30%, #e2e8f0 55%, #64748b 100%);
+  /* =========================================================
+     AUTHENTIC HAITIAN KEBA KVB SHOP-FLOOR PANEL STYLING
+  ========================================================= */
+  .ht-metal-bezel {
+    background: linear-gradient(145deg, #d8dee6 0%, #9aa6b5 28%, #e5eaf0 52%, #748294 100%);
     padding: 6px;
-    border-radius: 14px;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
-  }
-  .ht-fascia {
-    background: linear-gradient(180deg, #254476 0%, #1b345c 50%, #152847 100%);
     border-radius: 10px;
-    border: 1px solid #0e1c33;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72), inset 0 1px 1px rgba(255,255,255,0.85);
   }
-  .keba-lcd-frame {
-    background: linear-gradient(180deg, #a6b1be 0%, #cfd8e3 100%);
-    border: 2px solid #0f1f38;
-    border-radius: 8px;
-    padding: 6px;
+  .ht-blue-panel {
+    background: #1e427c;
+    border: 1.5px solid #0e2244;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .ht-subpanel {
+    background: linear-gradient(180deg, #214887 0%, #1c3d73 100%);
+    border-bottom: 2px solid #b5bec9;
+    padding: 7px 8px;
+  }
+  .ht-subpanel-hw {
+    background: linear-gradient(180deg, #163363 0%, #10264a 100%);
+    padding: 8px 10px 6px 10px;
+  }
+
+  /* Warm-grey/beige plastic LCD bezel (#b4b2aa) */
+  .keba-screen-bezel {
+    background: linear-gradient(180deg, #bfbdb5 0%, #a9a79f 100%);
+    border: 2px solid #0e1e38;
+    border-radius: 5px;
+    padding: 6px 7px 7px 7px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.28);
   }
   .keba-lcd {
-    background: #dce4ee;
+    background: #dce5ef;
     color: #0f172a;
-    border: 2px solid #334155;
-    border-radius: 3px;
+    border: 2px solid #2c3a4f;
+    border-radius: 2px;
     user-select: none;
   }
-  .keba-maroon { background: #9f1239; color: #ffffff; }
-  .keba-maroon.ok { background: #15803d; }
-  .keba-maroon.warn { background: #b45309; }
-  .keba-maroon.estop { background: #dc2626; animation: estopBlink 0.6s infinite; }
+
+  /* Authentic KePlast Status & Table Styling */
+  .keba-alarm-badge { background: #b91c1c; color: #fff; }
+  .keba-alarm-banner { background: #9f1239; color: #fff; }
+  .keba-alarm-banner.ok { background: #15803d; }
+  .keba-alarm-banner.warn { background: #b45309; }
+  .keba-alarm-banner.estop { background: #dc2626; animation: estopBlink 0.6s infinite; }
   @keyframes estopBlink { 0%,100%{background:#dc2626;} 50%{background:#7f1d1d;} }
 
   .keba-box {
-    border: 1px solid #94a3b8;
-    background: #e6ecf4;
+    border: 1px solid #8fa3b8;
+    background: #eef3f8;
     border-radius: 2px;
     overflow: hidden;
   }
   .keba-box-hdr {
-    background: #cdd8e6;
-    border-bottom: 1px solid #94a3b8;
+    background: #ced9e6;
+    border-bottom: 1px solid #8fa3b8;
     padding: 2px 6px;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 700;
     color: #0f172a;
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
-  .keba-tbl { width: 100%; border-collapse: collapse; font-size: 10px; }
+  .keba-tbl { width: 100%; border-collapse: collapse; font-size: 9.5px; }
   .keba-tbl th {
-    background: #d4dfec;
-    border: 1px solid #94a3b8;
+    background: #d5e0ec;
+    border: 1px solid #8fa3b8;
     padding: 2px 3px;
     text-align: center;
     font-weight: 700;
     color: #1e293b;
   }
   .keba-tbl td {
-    border: 1px solid #b6c4d4;
-    padding: 2px 4px;
+    border: 1px solid #b5c3d4;
+    padding: 1.5px 4px;
     text-align: right;
     font-family: 'Consolas', monospace;
   }
@@ -81,16 +99,16 @@
 
   .keba-val {
     display: inline-block;
-    min-width: 38px;
+    min-width: 36px;
     text-align: right;
     padding: 0 3px;
     border-bottom: 1.5px solid #1d4ed8;
-    background: rgba(255,255,255,0.75);
+    background: rgba(255,255,255,0.82);
     color: #0f172a;
     font-family: 'Consolas', monospace;
     font-weight: 700;
     cursor: pointer;
-    border-radius: 2px 2px 0 0;
+    border-radius: 1px;
   }
   .keba-val:hover { background: #bfdbfe; }
   .keba-val.editing {
@@ -106,12 +124,12 @@
 
   .softkey-cell {
     text-align: center;
-    padding: 4px 1px;
-    font-size: 9px;
+    padding: 3.5px 1px;
+    font-size: 8.5px;
     font-weight: 700;
     color: #0f172a;
-    border-right: 1px solid #94a3b8;
-    background: linear-gradient(180deg, #f1f5f9 0%, #dce4ee 100%);
+    border-right: 1px solid #8fa3b8;
+    background: linear-gradient(180deg, #f4f7fa 0%, #dce5ef 100%);
     cursor: pointer;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -120,27 +138,91 @@
   .softkey-cell:last-child { border-right: none; }
   .softkey-cell.active { background: linear-gradient(180deg, #74b1e8 0%, #5b9bd5 100%); }
 
-  .phys-key {
-    background: linear-gradient(180deg, #d8dfe8 0%, #aab5c3 100%);
-    border: 1px solid #334155;
-    border-bottom: 2px solid #0f172a;
-    color: #0f172a;
-    box-shadow: 0 2px 2px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.65);
+  /* Authentic Warm-Grey/Taupe Membrane Keys (#b8b4a8) */
+  .mem-key {
+    position: relative;
+    background: linear-gradient(180deg, #ccc9be 0%, #b4b0a4 55%, #9f9b8f 100%);
+    border: 1px solid #2b2e33;
+    border-bottom: 2px solid #1b1e23;
+    border-radius: 3px;
+    color: #111827;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.55);
     user-select: none;
     touch-action: manipulation;
+    transition: filter 0.08s, transform 0.05s;
   }
-  .phys-key:active { transform: translateY(1px); }
-
-  .led-dot {
-    width: 6px; height: 6px; border-radius: 9999px;
-    background: #475569; border: 1px solid #1e293b;
-    display: inline-block;
+  .mem-key:hover { filter: brightness(1.06); }
+  .mem-key:active, .mem-key.jog-active {
+    transform: translateY(1px);
+    background: linear-gradient(180deg, #a6b8d0 0%, #89a1c2 100%);
   }
-  .led-green { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
-  .led-red { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
-  .led-amber { background: #f59e0b; box-shadow: 0 0 6px #f59e0b; }
+  .mem-key.purge-ready {
+    box-shadow: 0 0 0 2px #f59e0b, 0 1px 3px rgba(0,0,0,0.5);
+  }
+  .mem-led {
+    position: absolute;
+    top: 2.5px;
+    left: 3px;
+    width: 5.5px;
+    height: 5.5px;
+    border-radius: 9999px;
+    background: #3f434a;
+    border: 1px solid #1e2024;
+  }
+  .mem-led.red { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
+  .mem-led.green { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+  .mem-led.amber { background: #f59e0b; box-shadow: 0 0 6px #f59e0b; }
 
-  /* Subtle custom scrollbar for independent split panes */
+  /* Micro labels toggle */
+  .labels-off .key-micro-lbl { display: none; }
+
+  /* Hardware Strip Elements */
+  .hw-key-cyl {
+    width: 28px; height: 28px; border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, #f1f5f9, #64748b 70%, #334155);
+    border: 2.5px solid #0f172a;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.6);
+  }
+  .hw-key-slot {
+    width: 14px; height: 4px; background: #0f172a; border-radius: 1px;
+    transition: transform 0.2s;
+  }
+  .hw-key-on .hw-key-slot { transform: rotate(45deg); background: #16a34a; }
+  .hw-key-off .hw-key-slot { transform: rotate(-45deg); background: #dc2626; }
+
+  .hw-round-push {
+    width: 28px; height: 28px; border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, #334155, #0f172a 75%);
+    border: 2.5px solid #475569;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.8), 0 1px 2px rgba(255,255,255,0.2);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .hw-round-push:active { background: #1d4ed8; transform: scale(0.94); }
+
+  .estop-collar {
+    width: 46px; height: 46px; border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, #fde047, #eab308 75%, #a16207);
+    border: 2px solid #713f12;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.65);
+    cursor: pointer;
+  }
+  .estop-mushroom {
+    width: 34px; height: 34px; border-radius: 9999px;
+    background: radial-gradient(circle at 35% 28%, #f87171, #dc2626 55%, #7f1d1d 100%);
+    border: 1.5px solid #991b1b;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.65), inset 0 2px 3px rgba(255,255,255,0.35);
+    transition: transform 0.12s;
+  }
+  .estop-active .estop-mushroom {
+    transform: scale(0.84);
+    background: radial-gradient(circle at 50% 50%, #b91c1c, #7f1d1d);
+    box-shadow: inset 0 3px 6px rgba(0,0,0,0.85);
+  }
+
+  /* Independent Pane Scrollbars */
   .pane-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
   .pane-scroll::-webkit-scrollbar-track { background: #0f172a; }
   .pane-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
@@ -153,14 +235,12 @@
      COMPACT TOP TOOLBAR (PINNED)
 ========================================================= -->
 <header class="shrink-0 bg-slate-950 border-b border-slate-800 px-3 py-1.5 z-40">
-  <div class="max-w-[1680px] mx-auto flex flex-wrap items-center justify-between gap-2">
+  <div class="max-w-[1680px] mx-auto flex flex-wrap items-center justify-between gap-1.5">
     <div class="flex items-center gap-2">
-      <span class="px-2 py-0.5 rounded-lg bg-blue-700 text-white text-[10px] font-extrabold tracking-wide">KEBA KePlast</span>
-      <div>
-        <h1 class="text-xs sm:text-sm font-extrabold text-white leading-tight">
-          Haitian KEBA KePlast Simulator (162150000170)
-        </h1>
-      </div>
+      <span class="px-2 py-0.5 rounded-lg bg-blue-700 text-white text-[10px] font-extrabold tracking-wide">KEBA KVB</span>
+      <h1 class="text-xs sm:text-sm font-extrabold text-white leading-tight">
+        Haitian KEBA KePlast Simulator (Asset 162150000170)
+      </h1>
     </div>
 
     <div class="flex flex-wrap items-center gap-1.5">
@@ -171,7 +251,7 @@
         <button id="resin-ABS" onclick="selectResin('ABS')" class="px-2 py-0.5 rounded-lg text-[10px] font-bold transition">ABS Housing</button>
         <button id="resin-PC" onclick="selectResin('PC')" class="px-2 py-0.5 rounded-lg text-[10px] font-bold transition">PC Bracket</button>
       </div>
-      <!-- Machine State Presets -->
+      <!-- Setup Presets -->
       <button onclick="loadBlankSetup()" class="px-2 py-1 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/50 text-rose-300 text-[10px] font-bold transition">
         ↺ เริ่มตั้งใหม่จาก 0
       </button>
@@ -181,27 +261,28 @@
       <button onclick="loadOptimalSetup()" class="px-2 py-1 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/50 text-emerald-300 text-[10px] font-bold transition">
         ✓ โหลดค่ามาตรฐาน OK
       </button>
-      <!-- Utility Buttons -->
+      <!-- Utilities -->
       <button onclick="triggerFastHeat()" class="px-2 py-1 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-500/50 text-amber-300 text-[10px] font-bold transition">
         🔥 เร่งความร้อน
       </button>
       <button id="btn-gate-top" onclick="toggleGate()" class="px-2 py-1 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/50 text-emerald-300 text-[10px] font-bold transition">
-        🚪 ประตูนิรภัย: ปิด (Closed)
+        🚪 ประตูนิรภัย: ปิด
+      </button>
+      <button id="btn-labels-toggle" onclick="toggleKeyLabels()" class="px-2 py-1 rounded-xl bg-sky-600/25 hover:bg-sky-600/40 border border-sky-500/50 text-sky-200 text-[10px] font-bold transition">
+        🏷️ ป้ายชื่อปุ่ม: ON
       </button>
     </div>
   </div>
 
   <!-- Hardware Config Bar: Clamp Type (3) & Screw Size (A/B/C) -->
-  <div class="max-w-[1680px] mx-auto mt-1.5 pt-1.5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+  <div class="max-w-[1680px] mx-auto mt-1 pt-1 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
     <div class="flex flex-wrap items-center gap-2">
-      <!-- Clamping Unit Type Selector -->
       <div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl p-0.5 gap-0.5">
         <span class="text-[10px] font-bold text-slate-400 px-1.5">ชุดหนีบ (Clamp):</span>
         <button id="clamp-toggle" onclick="setClampType('toggle')" class="px-2 py-0.5 rounded-lg text-[10px] font-bold transition">Toggle (ข้อพับ)</button>
         <button id="clamp-hydraulic" onclick="setClampType('hydraulic')" class="px-2 py-0.5 rounded-lg text-[10px] font-bold transition">Hydraulic (ไฮดรอลิกตรง)</button>
         <button id="clamp-two-platen" onclick="setClampType('two-platen')" class="px-2 py-0.5 rounded-lg text-[10px] font-bold transition">Two-Platen (2 แผ่นเพลท)</button>
       </div>
-      <!-- Screw Size Selector -->
       <div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl p-0.5 gap-0.5">
         <span class="text-[10px] font-bold text-slate-400 px-1.5">สกรู (Screw):</span>
         <button id="screw-A" onclick="setScrewSize('A')" class="px-2 py-0.5 rounded-lg text-[10px] font-bold transition">A (Ø28 เล็ก)</button>
@@ -209,8 +290,7 @@
         <button id="screw-C" onclick="setScrewSize('C')" class="px-2 py-0.5 rounded-lg text-[10px] font-bold transition">C (Ø45 ใหญ่)</button>
       </div>
     </div>
-    <!-- Live Hardware Spec Badge -->
-    <div id="hw-spec-badge" class="flex flex-wrap items-center gap-2 text-[10px] font-mono-num bg-slate-900/90 border border-slate-700/80 rounded-xl px-2.5 py-0.5 text-slate-300">
+    <div class="flex flex-wrap items-center gap-2 text-[10px] font-mono-num bg-slate-900/90 border border-slate-700/80 rounded-xl px-2.5 py-0.5 text-slate-300">
       <span>Max Clamp: <b id="spec-clamp" class="text-sky-400">180 t</b></span>
       <span class="text-slate-600">|</span>
       <span>Screw: <b id="spec-screw" class="text-amber-400">B (Ø36 mm)</b></span>
@@ -223,209 +303,389 @@
 </header>
 
 <!-- =========================================================
-     MAIN 2-COLUMN VIEWPORT-LOCKED SPLIT WORKBENCH
+     MAIN 2-COLUMN VIEWPORT-LOCKED 50/50 SPLIT WORKBENCH
 ========================================================= -->
 <main class="flex-1 min-h-0 max-w-[1680px] w-full mx-auto p-2 grid grid-cols-1 lg:grid-cols-12 gap-2.5 lg:overflow-hidden">
 
   <!-- =======================================================
-       LEFT PANE (6 cols): AUTHENTIC HAITIAN KEBA HMI
-       Scrolls independently on small screens; compact for 1080p/900p
+       LEFT PANE (6 cols): REAL HAITIAN KEBA KVB SHOP-FLOOR PANEL
   ======================================================= -->
-  <section class="lg:col-span-6 flex flex-col min-h-0 lg:overflow-y-auto pane-scroll pr-0.5">
-    <div class="ht-bezel">
-      <div class="ht-fascia p-2 space-y-1.5">
-        <!-- Brand Header & Yellow Asset Stickers -->
-        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-          <div class="flex items-center gap-2">
-            <svg width="26" height="20" viewBox="0 0 40 32" aria-hidden="true">
-              <polygon points="20,2 38,16 20,30 2,16" fill="#e6d5b8" stroke="#0f172a" stroke-width="1.5"/>
-              <text x="20" y="20" text-anchor="middle" font-size="11" font-weight="900" fill="#172b4d">HT</text>
-            </svg>
-            <div class="leading-none">
-              <div class="text-sm font-black tracking-widest text-[#e6d5b8]">HAITIAN</div>
-              <div class="text-[8px] font-bold tracking-wider text-slate-300">PLASTICS MACHINERY</div>
+  <section id="keba-panel-root" class="lg:col-span-6 flex flex-col min-h-0 lg:overflow-y-auto pane-scroll pr-0.5">
+    <div class="ht-metal-bezel">
+      <div class="ht-blue-panel">
+
+        <!-- ===================================================
+             SUB-PANEL 1: HEADER + LCD SCREEN + F1-F10
+        =================================================== -->
+        <div class="ht-subpanel">
+          <!-- Brand Header & Yellow Asset Tags -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5 px-1">
+            <div class="flex items-center gap-2">
+              <svg width="26" height="20" viewBox="0 0 40 32" aria-hidden="true">
+                <polygon points="20,2 38,16 20,30 2,16" fill="#e6d5b8" stroke="#0f172a" stroke-width="1.5"/>
+                <text x="20" y="20" text-anchor="middle" font-size="11" font-weight="900" fill="#172b4d">HT</text>
+              </svg>
+              <div class="leading-none">
+                <div class="text-sm font-black tracking-widest text-[#e6d5b8]">HAITIAN</div>
+                <div class="text-[8px] font-bold tracking-wider text-slate-200">PLASTICS MACHINERY</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded-[2px] bg-[#f0c419] text-slate-950 font-mono-num font-extrabold text-[10px] border border-yellow-700 shadow-inner">162150000170</span>
+              <span class="px-1.5 py-0.5 rounded-[2px] bg-[#f0c419] text-slate-950 font-mono-num font-extrabold text-[10px] border border-yellow-700 shadow-inner">162150000170</span>
             </div>
           </div>
-          <div class="flex items-center gap-1.5">
-            <span class="px-1.5 py-0.5 rounded-sm bg-yellow-400 text-slate-950 font-mono-num font-extrabold text-[10px] border border-yellow-600">162150000170</span>
-            <span class="px-1.5 py-0.5 rounded-sm bg-yellow-400 text-slate-950 font-mono-num font-extrabold text-[10px] border border-yellow-600">162150000170</span>
+
+          <!-- Warm-Grey Screen Bezel Framing LCD + F1-F10 -->
+          <div class="keba-screen-bezel">
+            <div class="keba-lcd relative overflow-hidden">
+              <!-- Power Off Overlay -->
+              <div id="lcd-off-cover" class="hidden absolute inset-0 z-30 bg-slate-950/95 flex flex-col items-center justify-center text-slate-400 text-xs font-bold gap-2">
+                <div>POWER OFF — สวิตช์กุญแจปิดอยู่</div>
+                <button onclick="togglePower()" class="px-3 py-1 rounded bg-emerald-600 text-white text-xs">บิดกุญแจ ON</button>
+              </div>
+
+              <!-- Top KePlast Status Bar (Alarm + Mold Filename + EN + 16 Super + Clock + HT) -->
+              <div id="lcd-alarm-bar" class="keba-alarm-banner px-1.5 py-0.5 flex items-center justify-between gap-1.5 text-[9.5px] font-bold">
+                <div class="flex items-center gap-1.5 truncate">
+                  <span class="px-1 rounded-[2px] bg-black/25 font-extrabold">▲ <span id="lcd-alarm-code">4</span></span>
+                  <span id="lcd-alarm-msg" class="truncate">Mold Height Auto Adjustment finished successfully</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0 bg-[#dce5ef] text-slate-900 px-1.5 py-0.5 rounded-[2px] text-[8.5px] font-bold border border-slate-400">
+                  <span class="hidden sm:inline text-slate-700 truncate max-w-[115px]" title="ID_0036_BASE+FLIP MULLION GUID...">ID_0036_BASE+FLIP...</span>
+                  <span class="text-blue-900 font-extrabold">EN</span>
+                  <span>16 Super</span>
+                  <span id="lcd-clock">08:06 AM</span>
+                  <span class="px-1 rounded-[2px] bg-[#1e3a8a] text-white font-black">HT</span>
+                </div>
+              </div>
+
+              <!-- Sub-bar: Screen Name + Live Axis Readouts + Min/Max -->
+              <div class="bg-[#cfd9e6] border-b border-slate-400 px-1.5 py-0.5 flex flex-wrap items-center justify-between gap-1 text-[9px]">
+                <span id="lcd-screen-title" class="font-extrabold text-slate-900">PDP</span>
+                <div class="flex items-center gap-2 font-mono-num font-bold text-slate-800">
+                  <span title="Ejector Position">⫢ <b id="hdr-eject">0.0</b> mm</span>
+                  <span title="Mold Position">◫ <b id="hdr-mold">353.0</b> mm</span>
+                  <span title="Screw Position">⇶ <b id="hdr-screw">200.2</b> mm</span>
+                </div>
+                <div id="lcd-minmax" class="font-mono-num font-bold text-slate-700 text-[8.5px]">คลิกตัวเลขที่มีเส้นใต้เพื่อแก้ไข</div>
+              </div>
+
+              <!-- Status Icon Strip -->
+              <div class="bg-[#e3eaf2] border-b border-slate-400 px-1.5 py-0.5 flex flex-wrap items-center justify-between gap-1 text-[8.5px]">
+                <div class="flex items-center gap-1">
+                  <span id="st-mode" class="px-1.5 py-0.2 rounded-[2px] bg-blue-700 text-white font-bold">✋ Manual</span>
+                  <span id="st-pump" class="px-1.5 py-0.2 rounded-[2px] bg-slate-300 text-slate-700 font-bold">⚙ Pump OFF</span>
+                  <span id="st-heat" class="px-1.5 py-0.2 rounded-[2px] bg-slate-300 text-slate-700 font-bold">♨ Heat OFF</span>
+                  <span id="st-gate" class="px-1.5 py-0.2 rounded-[2px] bg-emerald-700 text-white font-bold">🚪 Gate OK</span>
+                  <span id="st-dry" class="hidden px-1.5 py-0.2 rounded-[2px] bg-amber-500 text-slate-950 font-bold">DRY</span>
+                </div>
+                <span class="text-slate-600 font-semibold">KePlast KVB</span>
+              </div>
+
+              <!-- Main Dynamic KEBA Screen Content -->
+              <div id="lcd-body" class="bg-[#f0f4f8] p-1.5 h-[220px] xl:h-[240px] overflow-y-auto text-[10px]"></div>
+
+              <!-- On-Screen Softkeys (10 cells aligned with F1-F10) -->
+              <div id="lcd-softkeys" class="grid grid-cols-10 border-t border-slate-500 bg-slate-300"></div>
+            </div>
+
+            <!-- Physical Warm-Grey F1-F10 Membrane Keys -->
+            <div id="phys-fkeys" class="grid grid-cols-10 gap-1 mt-1.5"></div>
           </div>
         </div>
 
-        <!-- Recessed LCD Screen + Physical F1-F10 -->
-        <div class="keba-lcd-frame">
-          <div class="keba-lcd relative overflow-hidden">
-            <!-- Power Off Overlay -->
-            <div id="lcd-off-cover" class="hidden absolute inset-0 z-30 bg-slate-950/95 flex flex-col items-center justify-center text-slate-400 text-xs font-bold gap-2">
-              <div>POWER OFF — สวิตช์กุญแจปิดอยู่</div>
-              <button onclick="togglePower()" class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs">บิดกุญแจ ON</button>
-            </div>
-
-            <!-- Top Maroon Alarm Bar -->
-            <div id="lcd-alarm-bar" class="keba-maroon px-2 py-0.5 flex items-center justify-between gap-2 text-[10px] font-bold">
-              <div class="flex items-center gap-1.5 truncate">
-                <span>▲</span>
-                <span id="lcd-alarm-code">4</span>
-                <span id="lcd-alarm-msg" class="truncate">Mold Height Auto Adjustment finished successfully</span>
-              </div>
-              <div class="flex items-center gap-2 shrink-0 bg-slate-200 text-slate-900 px-1.5 py-0.5 rounded-sm text-[9px] font-extrabold">
-                <span>16 Super</span>
-                <span id="lcd-clock">08:14 AM</span>
-              </div>
-            </div>
-
-            <!-- Sub-header: Screen Title + Live Axis Positions + HT Badge -->
-            <div class="bg-[#cfd9e6] border-b border-slate-400 px-2 py-0.5 flex flex-wrap items-center justify-between gap-1 text-[9.5px]">
-              <span id="lcd-screen-title" class="font-extrabold text-slate-900">Overview</span>
-              <div class="flex items-center gap-2.5 font-mono-num font-bold text-slate-800">
-                <span title="Ejector Position">⫢ <b id="hdr-eject">0.0</b> mm</span>
-                <span title="Mold Position">◫ <b id="hdr-mold">360.8</b> mm</span>
-                <span title="Screw Position">⇶ <b id="hdr-screw">200.2</b> mm</span>
-              </div>
-              <span class="px-1.5 py-0.5 rounded-sm bg-blue-900 text-white font-black text-[8.5px]">HT</span>
-            </div>
-
-            <!-- Status Icons + Dynamic Min/Max Bar -->
-            <div class="bg-slate-200 border-b border-slate-400 px-2 py-0.5 flex flex-wrap items-center justify-between gap-1 text-[9px]">
-              <div class="flex items-center gap-1">
-                <span id="st-mode" class="px-1.5 py-0.5 rounded-sm bg-blue-600 text-white font-bold">✋ Manual</span>
-                <span id="st-pump" class="px-1.5 py-0.5 rounded-sm bg-slate-300 text-slate-700 font-bold">⚙ Pump OFF</span>
-                <span id="st-heat" class="px-1.5 py-0.5 rounded-sm bg-slate-300 text-slate-700 font-bold">♨ Heat OFF</span>
-                <span id="st-gate" class="px-1.5 py-0.5 rounded-sm bg-emerald-600 text-white font-bold">🚪 Gate OK</span>
-              </div>
-              <div id="lcd-minmax" class="font-mono-num font-bold text-slate-800">คลิกตัวเลขที่มีเส้นใต้เพื่อแก้ไข</div>
-            </div>
-
-            <!-- Main Dynamic KEBA Screen Body (Compact fixed height with internal scroll) -->
-            <div id="lcd-body" class="bg-[#eef2f6] p-1.5 h-[245px] xl:h-[268px] overflow-y-auto text-[10px]"></div>
-
-            <!-- On-Screen Softkeys (10 cells) -->
-            <div id="lcd-softkeys" class="grid grid-cols-10 border-t border-slate-500 bg-slate-300"></div>
-          </div>
-
-          <!-- Physical F1-F10 Buttons -->
-          <div id="phys-fkeys" class="grid grid-cols-10 gap-1 mt-1"></div>
-        </div>
-
-        <!-- LOWER PHYSICAL PANEL: Keypad + Mode/Power -->
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5">
-          <!-- Numeric Keypad + Arrows + OK/C -->
-          <div class="sm:col-span-5 bg-[#162b4d] border border-[#2d4e80] rounded-lg p-1.5 flex items-center justify-between gap-1.5">
-            <div class="grid grid-cols-3 gap-1 w-28 shrink-0">
-              <button onclick="numKey('7')" class="phys-key rounded py-0.5 text-[11px] font-extrabold">7</button>
-              <button onclick="numKey('8')" class="phys-key rounded py-0.5 text-[11px] font-extrabold">8</button>
-              <button onclick="numKey('9')" class="phys-key rounded py-0.5 text-[11px] font-extrabold">9</button>
-              <button onclick="numKey('4')" class="phys-key rounded py-0.5 text-[11px] font-extrabold">4</button>
-              <button onclick="numKey('5')" class="phys-key rounded py-0.5 text-[11px] font-extrabold">5</button>
-              <button onclick="numKey('6')" class="phys-key rounded py-0.5 text-[11px] font-extrabold">6</button>
-              <button onclick="numKey('1')" class="phys-key rounded py-0.5 text-[11px] font-extrabold">1</button>
-              <button onclick="numKey('2')" class="phys-key rounded py-0.5 text-[11px] font-extrabold">2</button>
-              <button onclick="numKey('3')" class="phys-key rounded py-0.5 text-[11px] font-extrabold">3</button>
-              <button onclick="numKey('neg')" class="phys-key rounded py-0.5 text-[9.5px] font-extrabold">+/-</button>
-              <button onclick="numKey('0')" class="phys-key rounded py-0.5 text-[11px] font-extrabold">0</button>
-              <button onclick="numKey('.')" class="phys-key rounded py-0.5 text-[11px] font-extrabold">.</button>
-            </div>
-            <div class="flex flex-col items-center gap-1 flex-1">
-              <div class="grid grid-cols-3 gap-0.5 w-20">
-                <div></div>
-                <button onclick="navField(-1)" class="phys-key rounded py-0.5 text-[9px] font-extrabold">▲</button>
-                <div></div>
-                <button onclick="navField(-1)" class="phys-key rounded py-0.5 text-[9px] font-extrabold">◀</button>
-                <div class="text-[7.5px] text-blue-300 font-bold flex items-center justify-center">NAV</div>
-                <button onclick="navField(1)" class="phys-key rounded py-0.5 text-[9px] font-extrabold">▶</button>
-                <div></div>
-                <button onclick="navField(1)" class="phys-key rounded py-0.5 text-[9px] font-extrabold">▼</button>
-                <div></div>
-              </div>
-              <div class="flex gap-1 w-full justify-center">
-                <button onclick="commitEdit()" class="phys-key rounded px-3 py-0.5 text-[11px] font-extrabold !bg-gradient-to-b !from-sky-200 !to-sky-400">OK</button>
-                <button onclick="cancelEdit()" class="phys-key rounded px-3 py-0.5 text-[11px] font-extrabold !bg-gradient-to-b !from-rose-200 !to-rose-400">C</button>
-              </div>
+        <!-- ===================================================
+             SUB-PANEL 2: T9 NUMERIC KEYPAD & D-PAD
+        =================================================== -->
+        <div class="ht-subpanel flex items-center justify-around gap-3 py-2">
+          <!-- Left: T9 3x4 Keypad inside thin white outline box -->
+          <div class="border border-slate-300/75 rounded-[3px] p-1 bg-[#1a396c]/60">
+            <div class="grid grid-cols-3 gap-1 w-[132px]">
+              <button onclick="numKey('7')" class="mem-key py-1 px-1.5 flex items-baseline justify-between"><span class="text-[11px] font-extrabold">7</span><span class="text-[6.5px] font-bold text-slate-700">ABC</span></button>
+              <button onclick="numKey('8')" class="mem-key py-1 px-1.5 flex items-baseline justify-between"><span class="text-[11px] font-extrabold">8</span><span class="text-[6.5px] font-bold text-slate-700">DEF</span></button>
+              <button onclick="numKey('9')" class="mem-key py-1 px-1.5 flex items-baseline justify-between"><span class="text-[11px] font-extrabold">9</span><span class="text-[6.5px] font-bold text-slate-700">GHI</span></button>
+              <button onclick="numKey('4')" class="mem-key py-1 px-1.5 flex items-baseline justify-between"><span class="text-[11px] font-extrabold">4</span><span class="text-[6.5px] font-bold text-slate-700">JKL</span></button>
+              <button onclick="numKey('5')" class="mem-key py-1 px-1.5 flex items-baseline justify-between"><span class="text-[11px] font-extrabold">5</span><span class="text-[6.5px] font-bold text-slate-700">MNO</span></button>
+              <button onclick="numKey('6')" class="mem-key py-1 px-1.5 flex items-baseline justify-between"><span class="text-[11px] font-extrabold">6</span><span class="text-[6.5px] font-bold text-slate-700">PQR</span></button>
+              <button onclick="numKey('1')" class="mem-key py-1 px-1.5 flex items-baseline justify-between"><span class="text-[11px] font-extrabold">1</span><span class="text-[6.5px] font-bold text-slate-700">STU</span></button>
+              <button onclick="numKey('2')" class="mem-key py-1 px-1.5 flex items-baseline justify-between"><span class="text-[11px] font-extrabold">2</span><span class="text-[6.5px] font-bold text-slate-700">VWX</span></button>
+              <button onclick="numKey('3')" class="mem-key py-1 px-1.5 flex items-baseline justify-between"><span class="text-[11px] font-extrabold">3</span><span class="text-[6.5px] font-bold text-slate-700">YZ</span></button>
+              <button onclick="numKey('neg')" class="mem-key py-1 text-[9.5px] font-extrabold">+/-</button>
+              <button onclick="numKey('0')" class="mem-key py-1 text-[11px] font-extrabold">0</button>
+              <button onclick="numKey('.')" class="mem-key py-1 text-[11px] font-extrabold">.</button>
             </div>
           </div>
 
-          <!-- Modes, Pump, Heater, Start/Stop, Key, E-STOP -->
-          <div class="sm:col-span-7 bg-[#162b4d] border border-[#2d4e80] rounded-lg p-1.5 flex flex-col justify-between gap-1.5">
-            <div class="grid grid-cols-3 sm:grid-cols-6 gap-1">
-              <button id="mk-manual" onclick="setMode('manual')" class="phys-key rounded py-1 px-0.5 text-[8.5px] font-extrabold flex flex-col items-center gap-0.5"><span class="led-dot" id="led-manual"></span>✋ Manual</button>
-              <button id="mk-setup" onclick="setMode('setup')" class="phys-key rounded py-1 px-0.5 text-[8.5px] font-extrabold flex flex-col items-center gap-0.5"><span class="led-dot" id="led-setup"></span>🔧 Setup</button>
-              <button id="mk-semi" onclick="setMode('semi')" class="phys-key rounded py-1 px-0.5 text-[8.5px] font-extrabold flex flex-col items-center gap-0.5"><span class="led-dot" id="led-semi"></span>↻ Semi</button>
-              <button id="mk-auto" onclick="setMode('auto')" class="phys-key rounded py-1 px-0.5 text-[8.5px] font-extrabold flex flex-col items-center gap-0.5"><span class="led-dot" id="led-auto"></span>🔁 Auto</button>
-              <button id="mk-pump" onclick="togglePump()" class="phys-key rounded py-1 px-0.5 text-[8.5px] font-extrabold flex flex-col items-center gap-0.5"><span class="led-dot" id="led-pump"></span>⚙ Pump</button>
-              <button id="mk-heat" onclick="toggleHeater()" class="phys-key rounded py-1 px-0.5 text-[8.5px] font-extrabold flex flex-col items-center gap-0.5"><span class="led-dot" id="led-heat"></span>♨ Heater</button>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-1 pt-1 border-t border-blue-900/70">
-              <button id="hw-key" onclick="togglePower()" class="px-2 py-1 rounded-lg bg-slate-900 border border-emerald-500 text-emerald-300 text-[9.5px] font-extrabold">🔑 Key: ON</button>
-              <div class="flex rounded-lg overflow-hidden border border-slate-600">
-                <button onclick="startCycle()" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-extrabold">▶ START</button>
-                <button onclick="stopCycle()" class="px-2.5 py-1 bg-slate-800 hover:bg-rose-600 text-white text-[10px] font-extrabold border-l border-slate-600">■ STOP</button>
-              </div>
-              <button id="hw-estop" onclick="toggleEStop()" class="px-2.5 py-1 rounded-full bg-red-600 hover:bg-red-500 border-2 border-yellow-400 text-white text-[9.5px] font-black shadow">🛑 E-STOP</button>
+          <!-- Right: Authentic D-Pad Cross + OK (left) & C (right) -->
+          <div class="flex flex-col items-center gap-1">
+            <div class="grid grid-cols-3 gap-1 w-[108px]">
+              <div></div>
+              <button onclick="navField(-1)" class="mem-key h-7 flex items-center justify-center font-black text-xs" title="ขึ้น (Up)">↑</button>
+              <div></div>
+              <button onclick="navField(-1)" class="mem-key h-7 flex items-center justify-center font-black text-xs" title="ซ้าย (Left)">←</button>
+              <div class="bg-[#232b38] rounded-[2px] border border-slate-500/60"></div>
+              <button onclick="navField(1)" class="mem-key h-7 flex items-center justify-center font-black text-xs" title="ขวา (Right)">→</button>
+              <button onclick="commitEdit()" class="mem-key h-7 text-[10.5px] font-extrabold" title="ยืนยัน (OK / Enter)">OK</button>
+              <button onclick="navField(1)" class="mem-key h-7 flex items-center justify-center font-black text-xs" title="ลง (Down)">↓</button>
+              <button onclick="cancelEdit()" class="mem-key h-7 text-[10.5px] font-extrabold" title="ยกเลิก / ล้าง Alarm (C / Esc)">C</button>
             </div>
           </div>
         </div>
 
-        <!-- Dedicated Manual Jog Row -->
-        <div class="bg-[#162b4d] border border-[#2d4e80] rounded-lg p-1.5 space-y-1">
+        <!-- ===================================================
+             SUB-PANEL 3: AUTHENTIC MEMBRANE MACHINE & JOG KEYS
+        =================================================== -->
+        <div class="ht-subpanel space-y-1.5">
+          <!-- Top Row: Modes & Aux -->
           <div class="flex flex-wrap items-center justify-between gap-1">
-            <span class="text-[9.5px] font-bold text-blue-200">ปุ่ม Manual Jog (กดค้างเพื่อสั่งงาน หรือเปิด Hold Assist):</span>
-            <button id="btn-hold-assist" onclick="toggleHoldAssist()" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-600 text-[9px] font-bold text-slate-300 hover:border-amber-400">
-              ✋ Hold Assist (กดค้างอัตโนมัติ): OFF
-            </button>
-          </div>
-          <div class="grid grid-cols-3 sm:grid-cols-5 gap-1">
-            <button id="jog-moldOpen" onpointerdown="startJog('moldOpen',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" class="phys-key rounded py-1 px-1 text-[9px] font-extrabold">|← Open<span class="block text-[7.5px] font-normal">เปิดแม่พิมพ์</span></button>
-            <button id="jog-moldClose" onpointerdown="startJog('moldClose',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" class="phys-key rounded py-1 px-1 text-[9px] font-extrabold">→| Close<span class="block text-[7.5px] font-normal">ปิดแม่พิมพ์</span></button>
-            <button id="jog-ejectFwd" onpointerdown="startJog('ejectFwd',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" class="phys-key rounded py-1 px-1 text-[9px] font-extrabold">⫢▶ Ej.Fwd<span class="block text-[7.5px] font-normal">กระทุ้งออก</span></button>
-            <button id="jog-ejectBwd" onpointerdown="startJog('ejectBwd',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" class="phys-key rounded py-1 px-1 text-[9px] font-extrabold">◀⫢ Ej.Bwd<span class="block text-[7.5px] font-normal">ดึงกลับ</span></button>
-            <button id="jog-suckBack" onpointerdown="startJog('suckBack',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" class="phys-key rounded py-1 px-1 text-[9px] font-extrabold">⇶→ Suck<span class="block text-[7.5px] font-normal">ดึงสกรูถอย</span></button>
+            <div class="flex items-center gap-1 border border-slate-300/60 rounded-[3px] p-0.5 bg-[#19386b]">
+              <!-- Manual -->
+              <button id="mk-manual" onclick="setMode('manual')" title="Manual Mode (โหมดแมนนวล)" class="mem-key w-11 h-9 flex flex-col items-center justify-center">
+                <span id="led-manual" class="mem-led"></span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10V6a2 2 0 0 0-4 0v8l-1.5-1.5a2 2 0 0 0-2.8 2.8L7 21h9a4 4 0 0 0 4-4v-4a2 2 0 0 0-2-2z"/></svg>
+                <span class="key-micro-lbl text-[6.5px] font-bold leading-none">Manual</span>
+              </button>
+              <!-- Semi-Auto -->
+              <button id="mk-semi" onclick="setMode('semi')" title="Semi-Auto (กึ่งอัตโนมัติ 1 รอบ)" class="mem-key w-11 h-9 flex flex-col items-center justify-center">
+                <span id="led-semi" class="mem-led"></span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                <span class="key-micro-lbl text-[6.5px] font-bold leading-none">Semi</span>
+              </button>
+              <!-- Full-Auto -->
+              <button id="mk-auto" onclick="setMode('auto')" title="Full-Auto (อัตโนมัติต่อเนื่อง)" class="mem-key w-11 h-9 flex flex-col items-center justify-center">
+                <span id="led-auto" class="mem-led"></span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                <span class="key-micro-lbl text-[6.5px] font-bold leading-none">Auto</span>
+              </button>
+            </div>
 
-            <button id="jog-nozzleFwd" onpointerdown="startJog('nozzleFwd',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" class="phys-key rounded py-1 px-1 text-[9px] font-extrabold">⬅🔩 Noz.Fwd<span class="block text-[7.5px] font-normal">ดันหัวฉีดเข้า</span></button>
-            <button id="jog-nozzleBwd" onpointerdown="startJog('nozzleBwd',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" class="phys-key rounded py-1 px-1 text-[9px] font-extrabold">🔩➡ Noz.Bwd<span class="block text-[7.5px] font-normal">ถอยหัวฉีด Purge</span></button>
-            <button id="jog-plast" onpointerdown="startJog('plast',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" class="phys-key rounded py-1 px-1 text-[9px] font-extrabold">🔄 Plast<span class="block text-[7.5px] font-normal">ดูดเม็ดพลาสติก</span></button>
-            <button id="jog-inject" onpointerdown="startJog('inject',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" class="phys-key rounded py-1 px-1 text-[9.5px] font-extrabold sm:col-span-2 ring-2 ring-amber-400 !bg-gradient-to-b !from-amber-200 !to-orange-400 !text-slate-950">
-              🔥 ⬅ Inject / Purge<span class="block text-[7.5px] font-bold text-orange-950">กดค้างเพื่อฉีดไล่เม็ด</span>
+            <!-- Mold Setup (Target) -->
+            <button id="mk-setup" onclick="setMode('setup')" title="Mold Setup Mode (โหมดขึ้นแม่พิมพ์ช้า)" class="mem-key w-11 h-9 flex flex-col items-center justify-center">
+              <span id="led-setup" class="mem-led"></span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+              <span class="key-micro-lbl text-[6.5px] font-bold leading-none">Setup</span>
             </button>
+
+            <!-- Auto Mold Height + Hold Assist + Lube -->
+            <div class="flex items-center gap-1 border border-slate-300/60 rounded-[3px] p-0.5 bg-[#19386b]">
+              <button onclick="startAutoMoldHeight()" title="Auto Mold Height Adjust (ปรับความหนาแม่พิมพ์อัตโนมัติ)" class="mem-key w-11 h-9 flex flex-col items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="6"/><line x1="12" y1="9" x2="12" y2="15"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
+                <span class="key-micro-lbl text-[6.5px] font-bold leading-none">AutoMH</span>
+              </button>
+              <button id="mk-hold-assist" onclick="toggleHoldAssist()" title="Hold Assist (กดค้างอัตโนมัติสำหรับ Manual Jog)" class="mem-key w-11 h-9 flex flex-col items-center justify-center">
+                <span id="led-hold" class="mem-led"></span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                <span class="key-micro-lbl text-[6.5px] font-bold leading-none">Hold</span>
+              </button>
+              <button onclick="triggerLube()" title="Manual Lubrication (อัดจารบีหล่อลื่น)" class="mem-key w-11 h-9 flex flex-col items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                <span class="key-micro-lbl text-[6.5px] font-bold leading-none">Lube</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Lower Membrane Matrix: Left (3x4 Clamp/Eject/Core) + Right (Inject/Heat/Pump) -->
+          <div class="grid grid-cols-12 gap-1.5 items-start">
+            <!-- Left 3x4 Grid -->
+            <div class="col-span-6 grid grid-cols-4 gap-1 border border-slate-300/60 rounded-[3px] p-1 bg-[#19386b]">
+              <!-- Row 1: Mold Open, Mold Close, Core A In, Core A Out -->
+              <button id="jog-moldOpen" onpointerdown="startJog('moldOpen',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" title="Mold Open (เปิดแม่พิมพ์)" class="mem-key h-9 flex flex-col items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="4" height="14"/><rect x="17" y="5" width="4" height="14"/><path d="M14 12H9m0 0l2-2m-2 2l2 2"/></svg>
+                <span class="key-micro-lbl text-[6px] font-bold leading-none">Open</span>
+              </button>
+              <button id="jog-moldClose" onpointerdown="startJog('moldClose',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" title="Mold Close (ปิดแม่พิมพ์)" class="mem-key h-9 flex flex-col items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="4" height="14"/><rect x="17" y="5" width="4" height="14"/><path d="M9 12h6m0 0l-2-2m2 2l-2 2"/></svg>
+                <span class="key-micro-lbl text-[6px] font-bold leading-none">Close</span>
+              </button>
+              <button onclick="showToast('Core A In (สไลด์เข้า)')" title="Core A In" class="mem-key h-9 flex flex-col items-center justify-center">
+                <span class="text-[8.5px] font-black leading-none">A↓</span>
+                <span class="key-micro-lbl text-[6px] font-bold leading-none">CoreA</span>
+              </button>
+              <button onclick="showToast('Core A Out (สไลด์ออก)')" title="Core A Out" class="mem-key h-9 flex flex-col items-center justify-center">
+                <span class="text-[8.5px] font-black leading-none">A↑</span>
+                <span class="key-micro-lbl text-[6px] font-bold leading-none">CoreA</span>
+              </button>
+
+              <!-- Row 2: Eject Bwd, Eject Fwd, Core B In, Core B Out -->
+              <button id="jog-ejectBwd" onpointerdown="startJog('ejectBwd',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" title="Ejector Backward (ดึงเข็มกระทุ้งกลับ)" class="mem-key h-9 flex flex-col items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="5" x2="19" y2="19"/><path d="M15 12H5m0 0l3-3m-3 3l3 3"/></svg>
+                <span class="key-micro-lbl text-[6px] font-bold leading-none">EjBwd</span>
+              </button>
+              <button id="jog-ejectFwd" onpointerdown="startJog('ejectFwd',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" title="Ejector Forward (กระทุ้งชิ้นงานออก)" class="mem-key h-9 flex flex-col items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="5" x2="5" y2="19"/><path d="M9 12h10m0 0l-3-3m3 3l-3 3"/></svg>
+                <span class="key-micro-lbl text-[6px] font-bold leading-none">EjFwd</span>
+              </button>
+              <button onclick="showToast('Core B In')" title="Core B In" class="mem-key h-9 flex flex-col items-center justify-center">
+                <span class="text-[8.5px] font-black leading-none">B↓</span>
+                <span class="key-micro-lbl text-[6px] font-bold leading-none">CoreB</span>
+              </button>
+              <button onclick="showToast('Core B Out')" title="Core B Out" class="mem-key h-9 flex flex-col items-center justify-center">
+                <span class="text-[8.5px] font-black leading-none">B↑</span>
+                <span class="key-micro-lbl text-[6px] font-bold leading-none">CoreB</span>
+              </button>
+
+              <!-- Row 3: Mold Height Thin, Mold Height Thick, Air Blast 1, Air Blast 2 -->
+              <button onclick="adjustMoldHeightStep(-5)" title="Mold Height Thin (ลดความหนาแม่พิมพ์)" class="mem-key h-9 flex flex-col items-center justify-center">
+                <span class="text-[8.5px] font-black leading-none">→|←</span>
+                <span class="key-micro-lbl text-[6px] font-bold leading-none">MH-</span>
+              </button>
+              <button onclick="adjustMoldHeightStep(5)" title="Mold Height Thick (เพิ่มความหนาแม่พิมพ์)" class="mem-key h-9 flex flex-col items-center justify-center">
+                <span class="text-[8.5px] font-black leading-none">←|→</span>
+                <span class="key-micro-lbl text-[6px] font-bold leading-none">MH+</span>
+              </button>
+              <button onclick="showToast('Air Blast 1 (เป่าลม 1)')" title="Air Blast 1" class="mem-key h-9 flex flex-col items-center justify-center">
+                <span class="text-[8.5px] font-black leading-none">💨1</span>
+                <span class="key-micro-lbl text-[6px] font-bold leading-none">Air1</span>
+              </button>
+              <button onclick="showToast('Air Blast 2 (เป่าลม 2)')" title="Air Blast 2" class="mem-key h-9 flex flex-col items-center justify-center">
+                <span class="text-[8.5px] font-black leading-none">💨2</span>
+                <span class="key-micro-lbl text-[6px] font-bold leading-none">Air2</span>
+              </button>
+            </div>
+
+            <!-- Right Grid: Injection Unit (5 keys) + Bottom (Heater, Pump, Reset, Dry) -->
+            <div class="col-span-6 flex flex-col gap-1.5">
+              <!-- Row 1: 5 Injection Unit Keys -->
+              <div class="grid grid-cols-5 gap-1 border border-slate-300/60 rounded-[3px] p-1 bg-[#19386b]">
+                <button id="jog-inject" onpointerdown="startJog('inject',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" title="Inject / Air Purge (กดค้างเพื่อฉีดไล่เม็ด)" class="mem-key h-10 flex flex-col items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3,12 9,8 9,16"/><line x1="9" y1="12" x2="21" y2="12"/><path d="M16 9l-3 3 3 3"/></svg>
+                  <span class="key-micro-lbl text-[6px] font-extrabold leading-none text-orange-950">Inject</span>
+                </button>
+                <button id="jog-suckBack" onpointerdown="startJog('suckBack',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" title="Suck Back / Decompression (ดึงสกรูถอย)" class="mem-key h-10 flex flex-col items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="12" x2="20" y2="12"/><path d="M15 8l4 4-4 4"/></svg>
+                  <span class="key-micro-lbl text-[6px] font-bold leading-none">Suck</span>
+                </button>
+                <button id="jog-plast" onpointerdown="startJog('plast',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" title="Plasticize / Charge (ดูดเม็ดพลาสติก)" class="mem-key h-10 flex flex-col items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="8" rx="1"/><line x1="8" y1="8" x2="10" y2="16"/><line x1="12" y1="8" x2="14" y2="16"/><line x1="16" y1="8" x2="18" y2="16"/></svg>
+                  <span class="key-micro-lbl text-[6px] font-bold leading-none">Plast</span>
+                </button>
+                <button id="jog-nozzleFwd" onpointerdown="startJog('nozzleFwd',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" title="Nozzle Forward (ดันชุดหัวฉีดเข้า)" class="mem-key h-10 flex flex-col items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="5" x2="4" y2="19"/><path d="M20 12H8m0 0l3-3m-3 3l3 3"/></svg>
+                  <span class="key-micro-lbl text-[6px] font-bold leading-none">Noz◀</span>
+                </button>
+                <button id="jog-nozzleBwd" onpointerdown="startJog('nozzleBwd',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" title="Nozzle Backward (ถอยชุดหัวฉีดเพื่อ Purge)" class="mem-key h-10 flex flex-col items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="5" x2="4" y2="19"/><path d="M8 12h12m0 0l-3-3m3 3l-3 3"/></svg>
+                  <span class="key-micro-lbl text-[6px] font-bold leading-none">Noz▶</span>
+                </button>
+              </div>
+
+              <!-- Row 2: Heater + Pump (left) | Reset Alarm + Dry Cycle (right) -->
+              <div class="flex items-center justify-between gap-1.5">
+                <div class="grid grid-cols-2 gap-1 border border-slate-300/60 rounded-[3px] p-1 bg-[#19386b] flex-1">
+                  <button id="mk-heat" onclick="toggleHeater()" title="Barrel Heater ON/OFF (เปิด/ปิดฮีตเตอร์)" class="mem-key h-10 flex flex-col items-center justify-center">
+                    <span id="led-heat" class="mem-led"></span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16c0-3 2-3 2-6s-2-3-2-6M12 16c0-3 2-3 2-6s-2-3-2-6M17 16c0-3 2-3 2-6s-2-3-2-6"/><line x1="5" y1="20" x2="19" y2="20"/></svg>
+                    <span class="key-micro-lbl text-[6.5px] font-bold leading-none">Heater</span>
+                  </button>
+                  <button id="mk-pump" onclick="togglePump()" title="Servo Pump Motor ON/OFF (เปิด/ปิดปั๊มมอเตอร์)" class="mem-key h-10 flex flex-col items-center justify-center">
+                    <span id="led-pump" class="mem-led"></span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="13" height="10" rx="2"/><line x1="17" y1="12" x2="21" y2="12"/><line x1="7" y1="10" x2="14" y2="10"/><line x1="7" y1="14" x2="14" y2="14"/></svg>
+                    <span class="key-micro-lbl text-[6.5px] font-bold leading-none">Pump</span>
+                  </button>
+                </div>
+                <div class="grid grid-cols-2 gap-1 border border-slate-300/60 rounded-[3px] p-1 bg-[#19386b] flex-1">
+                  <button onclick="cancelEdit()" title="Reset Alarm (ล้างแจ้งเตือน)" class="mem-key h-10 flex flex-col items-center justify-center">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <span class="key-micro-lbl text-[6.5px] font-bold leading-none">Reset</span>
+                  </button>
+                  <button id="mk-dry" onclick="toggleDryCycle()" title="Dry Cycle (ซ้อมเดินเครื่องเปล่า)" class="mem-key h-10 flex flex-col items-center justify-center">
+                    <span id="led-dry" class="mem-led"></span>
+                    <span class="text-[9px] font-black leading-none">DRY</span>
+                    <span class="key-micro-lbl text-[6.5px] font-bold leading-none">Cycle</span>
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+
+        <!-- ===================================================
+             SUB-PANEL 4: PHYSICAL HARDWARE SWITCH STRIP
+        =================================================== -->
+        <div class="ht-subpanel-hw">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <!-- 1. Metallic Key Switch ON/OFF -->
+            <div id="hw-key-wrap" onclick="togglePower()" class="hw-key-on flex flex-col items-center cursor-pointer" title="Key Switch ON / OFF">
+              <div class="text-[8px] font-extrabold text-slate-200 tracking-wider mb-0.5">ON &nbsp; OFF</div>
+              <div class="hw-key-cyl"><div class="hw-key-slot"></div></div>
+            </div>
+
+            <!-- 2. Black Selector Cap (Toggles Safety Gate) -->
+            <div onclick="toggleGate()" class="flex flex-col items-center cursor-pointer" title="สลับประตูนิรภัย (Safety Gate)">
+              <div class="text-[8px] font-bold text-slate-300 mb-0.5">GATE</div>
+              <div class="w-7 h-7 rounded-full bg-slate-900 border-2 border-slate-500 flex items-center justify-center shadow">
+                <div class="w-4 h-1.5 bg-slate-300 rounded-full rotate-45"></div>
+              </div>
+            </div>
+
+            <!-- 3. Twin Start / Stop Pushbutton -->
+            <div class="flex flex-col items-center">
+              <div class="flex items-center gap-4 text-[9px] font-black text-white mb-0.5"><span>▶</span><span>☐</span></div>
+              <div class="flex bg-black p-0.5 rounded-[3px] border border-slate-500 shadow">
+                <button onclick="startCycle()" title="Cycle Start (เริ่มผลิต)" class="w-9 h-7 bg-gradient-to-b from-slate-100 to-slate-300 hover:brightness-110 border-r border-black flex items-center justify-center">
+                  <span class="w-4 h-1 bg-emerald-600 block"></span>
+                </button>
+                <button onclick="stopCycle()" title="Cycle Stop (หยุดผลิต)" class="w-9 h-7 bg-gradient-to-b from-slate-800 to-slate-950 hover:bg-rose-900 flex items-center justify-center">
+                  <span class="w-3 h-3 rounded-full border-2 border-white block"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4. Twin Round Black Pushbuttons (Mold Close / Open) -->
+            <div class="flex items-center gap-2.5">
+              <div class="flex flex-col items-center">
+                <span class="text-[9px] font-extrabold text-white mb-0.5">←|</span>
+                <button onpointerdown="startJog('moldClose',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" class="hw-round-push" title="Physical Mold Close"></button>
+              </div>
+              <div class="flex flex-col items-center">
+                <span class="text-[9px] font-extrabold text-white mb-0.5">|→</span>
+                <button onpointerdown="startJog('moldOpen',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" class="hw-round-push" title="Physical Mold Open"></button>
+              </div>
+            </div>
+
+            <!-- 5. Large 3D Red Mushroom E-STOP on Yellow Collar -->
+            <div id="hw-estop-wrap" onclick="toggleEStop()" class="estop-collar" title="Emergency Stop (ปุ่มหยุดฉุกเฉิน)">
+              <div class="estop-mushroom"></div>
+            </div>
+          </div>
+          <div class="text-center text-[7.5px] font-bold tracking-[0.2em] text-slate-300/80 mt-1">
+            HAITIAN PLASTICS MACHINERY
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
 
   <!-- =======================================================
-       RIGHT PANE (6 cols): PINNED MACHINE SVG + SCROLLABLE DIAGNOSTICS
+       RIGHT PANE (6 cols): STICKY MACHINE SVG + SCROLLABLE DIAGNOSTICS
   ======================================================= -->
   <section class="lg:col-span-6 flex flex-col min-h-0 gap-2 lg:overflow-hidden">
 
-    <!-- 1. PINNED TOP: LIVE ANIMATED TOGGLE MACHINE & AIR-PURGE VIEW -->
+    <!-- 1. STICKY TOP: LIVE ANIMATED INJECTION MOLDING MACHINE -->
     <div class="shrink-0 bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
       <div class="bg-slate-950/90 border-b border-slate-800 px-3 py-1.5 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span id="sim-dot" class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
-          <h2 id="sim-machine-title" class="text-xs font-extrabold text-white">Haitian Mars — Toggle 180T | Screw B (Ø36)</h2>
+          <h2 id="sim-machine-title" class="text-xs font-extrabold text-white">Haitian Toggle (Mars) 180T | Screw B (Ø36 mm)</h2>
         </div>
         <span id="sim-phase-lbl" class="px-2 py-0.5 rounded-full bg-sky-600/25 border border-sky-500/40 text-sky-300 text-[10px] font-extrabold">IDLE</span>
       </div>
 
       <div class="bg-[#09101d] p-1">
-        <svg viewBox="0 0 660 220" class="w-full h-auto max-h-[215px] mx-auto block">
+        <svg viewBox="0 0 660 220" class="w-full h-auto max-h-[210px] mx-auto block">
           <defs>
             <linearGradient id="g-metal" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#94a3b8"/>
-              <stop offset="50%" stop-color="#475569"/>
-              <stop offset="100%" stop-color="#1e293b"/>
+              <stop offset="0%" stop-color="#94a3b8"/><stop offset="50%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/>
             </linearGradient>
             <linearGradient id="g-platen" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#334155"/>
-              <stop offset="50%" stop-color="#64748b"/>
-              <stop offset="100%" stop-color="#1e293b"/>
+              <stop offset="0%" stop-color="#334155"/><stop offset="50%" stop-color="#64748b"/><stop offset="100%" stop-color="#1e293b"/>
             </linearGradient>
             <linearGradient id="g-hyd-oil" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#0284c7"/>
-              <stop offset="100%" stop-color="#38bdf8"/>
+              <stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#38bdf8"/>
             </linearGradient>
           </defs>
-          <!-- Grid -->
           <rect x="0" y="0" width="660" height="220" fill="#09101d"/>
           <g stroke="#1e293b" stroke-width="0.6" opacity="0.55">
             <line x1="0" y1="55" x2="660" y2="55"/><line x1="0" y1="110" x2="660" y2="110"/><line x1="0" y1="165" x2="660" y2="165"/>
@@ -438,24 +698,20 @@
           <line x1="202" y1="202" x2="313" y2="202" stroke="#10b981" stroke-width="2" stroke-dasharray="5,3"/>
           <text x="257" y="196" text-anchor="middle" font-size="8" font-weight="800" fill="#34d399">FG CONVEYOR</text>
 
-          <!-- Tie Bars (Dynamic x/width for Two-Platen vs Toggle/Hyd) -->
+          <!-- Tie Bars -->
           <rect id="svg-tie-top" x="42" y="52" width="296" height="7" rx="2" fill="url(#g-metal)"/>
           <rect id="svg-tie-bot" x="42" y="160" width="296" height="7" rx="2" fill="url(#g-metal)"/>
 
-          <!-- ================================================= -->
-          <!-- CLAMP TYPE 1: 5-POINT TOGGLE (Mars Series)        -->
-          <!-- ================================================= -->
+          <!-- CLAMP 1: 5-POINT TOGGLE -->
           <g id="svg-clamp-toggle">
             <rect x="30" y="44" width="20" height="138" rx="3" fill="url(#g-platen)" stroke="#94a3b8" stroke-width="1"/>
             <rect x="6" y="98" width="24" height="22" rx="3" fill="#0284c7" stroke="#38bdf8" stroke-width="1"/>
             <line id="svg-clamp-rod" x1="30" y1="109" x2="84" y2="109" stroke="#cbd5e1" stroke-width="5"/>
             <rect id="svg-crosshead" x="78" y="98" width="11" height="22" rx="2" fill="#38bdf8"/>
             <g stroke="#94a3b8" stroke-width="5" stroke-linecap="round">
-              <line id="tg-u1" x1="50" y1="72" x2="110" y2="85"/>
-              <line id="tg-u2" x1="110" y1="85" x2="170" y2="72"/>
+              <line id="tg-u1" x1="50" y1="72" x2="110" y2="85"/><line id="tg-u2" x1="110" y1="85" x2="170" y2="72"/>
               <line id="tg-u3" x1="84" y1="102" x2="110" y2="85" stroke="#38bdf8" stroke-width="3"/>
-              <line id="tg-l1" x1="50" y1="146" x2="110" y2="133"/>
-              <line id="tg-l2" x1="110" y1="133" x2="170" y2="146"/>
+              <line id="tg-l1" x1="50" y1="146" x2="110" y2="133"/><line id="tg-l2" x1="110" y1="133" x2="170" y2="146"/>
               <line id="tg-l3" x1="84" y1="116" x2="110" y2="133" stroke="#38bdf8" stroke-width="3"/>
             </g>
             <circle id="tg-pu" cx="110" cy="85" r="3.5" fill="#0ea5e9" stroke="#fff" stroke-width="1"/>
@@ -463,29 +719,19 @@
             <text x="108" y="36" text-anchor="middle" font-size="8" font-weight="800" fill="#38bdf8">5-POINT TOGGLE</text>
           </g>
 
-          <!-- ================================================= -->
-          <!-- CLAMP TYPE 2: DIRECT HYDRAULIC                    -->
-          <!-- ================================================= -->
+          <!-- CLAMP 2: DIRECT HYDRAULIC -->
           <g id="svg-clamp-hydraulic" class="hidden">
-            <!-- Rear Cylinder Housing -->
             <rect x="14" y="66" width="88" height="86" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
-            <!-- Hydraulic Oil Chamber Glow -->
             <rect id="svg-hyd-oil" x="18" y="72" width="44" height="74" rx="3" fill="url(#g-hyd-oil)" opacity="0.7"/>
-            <!-- Piston Head inside Cylinder -->
             <rect id="svg-hyd-piston" x="58" y="70" width="16" height="78" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>
-            <!-- Thick Chrome Ram Pushing Moving Platen -->
             <rect id="svg-hyd-ram" x="74" y="95" width="96" height="28" rx="2" fill="url(#g-metal)" stroke="#cbd5e1" stroke-width="1"/>
             <text x="90" y="36" text-anchor="middle" font-size="8" font-weight="800" fill="#38bdf8">DIRECT HYDRAULIC RAM</text>
           </g>
 
-          <!-- ================================================= -->
-          <!-- CLAMP TYPE 3: TWO-PLATEN (Jupiter Series)         -->
-          <!-- ================================================= -->
+          <!-- CLAMP 3: TWO-PLATEN -->
           <g id="svg-clamp-two-platen" class="hidden">
-            <!-- Compact Traverse Cylinder under Moving Platen -->
             <rect x="86" y="169" width="84" height="10" rx="2" fill="#0284c7" stroke="#38bdf8" stroke-width="1"/>
             <line id="svg-2p-rod" x1="170" y1="174" x2="170" y2="174" stroke="#cbd5e1" stroke-width="4"/>
-            <!-- Short-Stroke High-Pressure Clamping Cylinders on Stationary Platen -->
             <rect x="336" y="45" width="18" height="20" rx="2" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1"/>
             <rect x="336" y="153" width="18" height="20" rx="2" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1"/>
             <text x="155" y="36" text-anchor="middle" font-size="8" font-weight="800" fill="#38bdf8">TWO-PLATEN (HALF-NUT LOCK)</text>
@@ -494,7 +740,6 @@
           <!-- MOVING PLATEN + CORE (B-SIDE) + 3 EJECTOR PINS -->
           <g id="svg-moving-platen" transform="translate(0,0)">
             <rect x="170" y="44" width="22" height="138" rx="3" fill="url(#g-platen)" stroke="#94a3b8" stroke-width="1"/>
-            <!-- Two-Platen Half-Nut Locks (Visible only in Two-Platen mode) -->
             <g id="svg-2p-halfnuts" class="hidden">
               <rect id="svg-hn-top" x="163" y="46" width="14" height="18" rx="2" fill="#f59e0b" stroke="#fef08a" stroke-width="1"/>
               <rect id="svg-hn-bot" x="163" y="154" width="14" height="18" rx="2" fill="#f59e0b" stroke="#fef08a" stroke-width="1"/>
@@ -506,10 +751,8 @@
               <line x1="194" y1="109" x2="228" y2="109" stroke="#fde047" stroke-width="2.2"/>
               <line x1="194" y1="125" x2="228" y2="125" stroke="#fde047" stroke-width="2.2"/>
             </g>
-            <!-- Core Block (B-Side) -->
             <path d="M 192 70 L 226 70 L 226 88 L 240 88 L 240 130 L 226 130 L 226 148 L 192 148 Z" fill="#64748b" stroke="#cbd5e1" stroke-width="1.2"/>
             <text x="209" y="64" text-anchor="middle" font-size="8" font-weight="800" fill="#93c5fd">CORE (B)</text>
-            <!-- Molded Part Gripping Core -->
             <g id="svg-part-core" opacity="0" transform="translate(0,0)">
               <path id="svg-part-path" d="M 226 82 L 246 82 L 246 136 L 226 136 L 226 127 L 240 127 L 240 91 L 226 91 Z" fill="#10b981" stroke="#064e3b" stroke-width="1"/>
               <rect x="246" y="106" width="28" height="6" fill="#10b981"/>
@@ -526,12 +769,11 @@
 
           <!-- Falling FG Part -->
           <g id="svg-falling-part" opacity="0">
-            <path id="svg-falling-path" d="M -7 -16 L 7 -16 L 7 16 L -7 16 L -7 9 L 2 9 L 2 -9 L -7 -9 Z" fill="#10b981" stroke="#064e3b" stroke-width="1"/>
+            <path d="M -7 -16 L 7 -16 L 7 16 L -7 16 L -7 9 L 2 9 L 2 -9 L -7 -9 Z" fill="#10b981" stroke="#064e3b" stroke-width="1"/>
           </g>
 
-          <!-- MOVABLE INJECTION UNIT (Slides right when Nozzle Bwd) -->
+          <!-- MOVABLE INJECTION UNIT -->
           <g id="svg-inj-carriage" transform="translate(0,0)">
-            <!-- Hopper & Animated Pellets -->
             <polygon points="528,16 584,16 566,68 546,68" fill="#334155" stroke="#94a3b8" stroke-width="1.2"/>
             <polygon points="535,24 577,24 564,62 548,62" fill="#eab308" opacity="0.85"/>
             <g id="svg-pellets" opacity="0">
@@ -539,15 +781,11 @@
               <circle id="pel-2" cx="558" cy="76" r="2.2" fill="#facc15"/>
               <circle id="pel-3" cx="552" cy="82" r="2.2" fill="#fde047"/>
             </g>
-            <!-- Nozzle Tip -->
             <polygon points="344,105 374,94 374,124 344,113" fill="#64748b" stroke="#cbd5e1" stroke-width="1"/>
-            <!-- Scalable Barrel & Screw Assembly (Scales for Screw A/B/C around y=109) -->
             <g id="svg-screw-scale-group" transform="translate(0,0)">
-              <!-- Barrel -->
               <rect x="374" y="89" width="214" height="40" rx="3" fill="url(#g-metal)" stroke="#94a3b8" stroke-width="1"/>
               <rect id="svg-barrel-melt" x="374" y="97" width="208" height="24" fill="#334155"/>
               <rect id="svg-melt-front" x="374" y="98" width="40" height="22" fill="#f97316" opacity="0.9"/>
-              <!-- 6 Heater Bands -->
               <g id="svg-heaters" fill="#475569">
                 <rect x="380" y="83" width="26" height="5" rx="1"/><rect x="380" y="130" width="26" height="5" rx="1"/>
                 <rect x="412" y="83" width="26" height="5" rx="1"/><rect x="412" y="130" width="26" height="5" rx="1"/>
@@ -556,7 +794,6 @@
                 <rect x="508" y="83" width="26" height="5" rx="1"/><rect x="508" y="130" width="26" height="5" rx="1"/>
                 <rect x="540" y="83" width="26" height="5" rx="1"/><rect x="540" y="130" width="26" height="5" rx="1"/>
               </g>
-              <!-- Screw -->
               <g id="svg-screw" transform="translate(0,0)">
                 <polygon points="376,109 390,99 390,119" fill="#e2e8f0"/>
                 <rect x="390" y="101" width="182" height="16" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
@@ -613,18 +850,18 @@
           <div class="bg-slate-900 border border-slate-800 rounded-lg py-0.5 px-1"><div class="text-[8px] text-slate-400">Nozzle Gap</div><b id="hud-gap" class="text-sky-400">0 mm</b></div>
           <div class="bg-slate-900 border border-slate-800 rounded-lg py-0.5 px-1"><div class="text-[8px] text-slate-400">Purged</div><b id="hud-purged" class="text-amber-400">0.0 g</b></div>
           <div class="bg-slate-900 border border-slate-800 rounded-lg py-0.5 px-1"><div class="text-[8px] text-slate-400">Screw</div><b id="hud-screw" class="text-orange-400">200.2</b></div>
-          <div class="bg-slate-900 border border-slate-800 rounded-lg py-0.5 px-1"><div class="text-[8px] text-slate-400">Mold</div><b id="hud-mold" class="text-indigo-400">360.8</b></div>
+          <div class="bg-slate-900 border border-slate-800 rounded-lg py-0.5 px-1"><div class="text-[8px] text-slate-400">Mold</div><b id="hud-mold" class="text-indigo-400">353.0</b></div>
           <div class="bg-slate-900 border border-slate-800 rounded-lg py-0.5 px-1"><div class="text-[8px] text-slate-400">Clamp</div><b id="hud-clamp" class="text-emerald-400">0.0 t</b></div>
         </div>
       </div>
 
-      <!-- Dynamic Thai Interlock Alert Card -->
+      <!-- Interlock Alert Card -->
       <div id="interlock-card" class="hidden bg-rose-950/90 border-t border-rose-500/60 p-2 space-y-1 max-h-[115px] overflow-y-auto pane-scroll"></div>
     </div>
 
     <!-- 2. SCROLLABLE BOTTOM: 8-STEP CHECKLIST + REAL-TIME FG DIAGNOSTICS -->
     <div class="flex-1 min-h-0 lg:overflow-y-auto pane-scroll flex flex-col gap-2 pr-0.5">
-      <!-- 8-Step Setup Checklist Strip -->
+      <!-- 8-Step Setup Progress Bar -->
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-2.5 space-y-1.5">
         <div class="flex items-center justify-between">
           <h3 class="text-[11px] font-extrabold text-white">📋 แถบสถานะการตั้งเครื่อง 8 ขั้นตอน (คลิกเพื่อไปหน้าจอนั้น)</h3>
@@ -646,49 +883,29 @@
           </div>
         </div>
 
-        <!-- KPIs + Live FG Part SVG -->
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
           <div class="sm:col-span-5 bg-slate-950 border border-slate-800 rounded-xl p-1.5 flex flex-col items-center">
             <svg viewBox="0 0 180 100" class="w-full max-w-[160px] h-auto">
               <rect x="0" y="0" width="180" height="100" rx="6" fill="#0f172a"/>
-              <!-- Main Molded Part Shape -->
               <g id="fg-part-wrap" transform="translate(0,0)">
                 <path id="fg-part-shape" d="M 35 22 L 145 22 L 145 78 L 35 78 Z" fill="#10b981" stroke="#34d399" stroke-width="1.5"/>
-                <!-- Sprue & Drooling -->
                 <rect x="85" y="10" width="10" height="12" fill="#10b981"/>
                 <path id="fg-vis-drool" d="M 90 10 Q 96 4 108 6" stroke="#f59e0b" stroke-width="2" fill="none" opacity="0"/>
-                <!-- Flash/Burr -->
                 <path id="fg-vis-flash" d="M 30 18 L 150 18 L 150 82 L 30 82 Z" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="4,2" opacity="0"/>
-                <!-- Sink Mark -->
                 <ellipse id="fg-vis-sink" cx="90" cy="50" rx="22" ry="7" fill="#064e3b" opacity="0"/>
-                <!-- Burn Mark -->
                 <circle id="fg-vis-burn" cx="140" cy="28" r="7" fill="#1c1917" stroke="#dc2626" stroke-width="1.5" opacity="0"/>
               </g>
               <text id="fg-svg-lbl" x="90" y="93" text-anchor="middle" font-size="8.5" font-weight="800" fill="#34d399">FG PASS (สมบูรณ์)</text>
             </svg>
           </div>
-
           <div class="sm:col-span-7 grid grid-cols-2 gap-1.5 font-mono-num">
-            <div class="bg-slate-950 border border-slate-800 rounded-xl p-1.5">
-              <div class="text-[9px] text-slate-400">Quality Score</div>
-              <div id="diag-score" class="text-sm font-extrabold text-emerald-400">100%</div>
-            </div>
-            <div class="bg-slate-950 border border-slate-800 rounded-xl p-1.5">
-              <div class="text-[9px] text-slate-400">Cycle Time</div>
-              <div id="diag-cycle" class="text-sm font-extrabold text-sky-400">24.5 s</div>
-            </div>
-            <div class="bg-slate-950 border border-slate-800 rounded-xl p-1.5">
-              <div class="text-[9px] text-slate-400">Cushion</div>
-              <div id="diag-cushion" class="text-sm font-extrabold text-amber-400">21.9 mm</div>
-            </div>
-            <div class="bg-slate-950 border border-slate-800 rounded-xl p-1.5">
-              <div class="text-[9px] text-slate-400">Clamp Margin</div>
-              <div id="diag-margin" class="text-sm font-extrabold text-indigo-400">+45 t</div>
-            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-1.5"><div class="text-[9px] text-slate-400">Quality Score</div><div id="diag-score" class="text-sm font-extrabold text-emerald-400">100%</div></div>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-1.5"><div class="text-[9px] text-slate-400">Cycle Time</div><div id="diag-cycle" class="text-sm font-extrabold text-sky-400">24.5 s</div></div>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-1.5"><div class="text-[9px] text-slate-400">Cushion</div><div id="diag-cushion" class="text-sm font-extrabold text-amber-400">21.9 mm</div></div>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-1.5"><div class="text-[9px] text-slate-400">Clamp Margin</div><div id="diag-margin" class="text-sm font-extrabold text-indigo-400">+45 t</div></div>
           </div>
         </div>
 
-        <!-- Detected Issues List with Jump-to-Fix Buttons -->
         <div id="diag-issues-list" class="space-y-1.5"></div>
       </div>
     </div>
@@ -700,27 +917,18 @@
 
 <script>
 // =========================================================================
-// 1. HARDWARE SPECS (CLAMP & SCREW), RESIN SPECIFICATIONS & STATE MODEL
+// 1. HARDWARE SPECS, RESINS & STATE MODEL
 // =========================================================================
 const CLAMP_SPECS = {
-  toggle: {
-    id: 'toggle', name: 'Toggle (Mars)', maxTon: 180, speedFactor: 1.15,
-    desc: 'ระบบข้อพับ 5-Point เร็ว ประหยัดพลังงาน ล็อกเชิงกล'
-  },
-  hydraulic: {
-    id: 'hydraulic', name: 'Direct Hydraulic', maxTon: 160, speedFactor: 0.88,
-    desc: 'ไฮดรอลิกดันตรง แรงหนีบสม่ำเสมอ ตั้งค่าง่าย'
-  },
-  'two-platen': {
-    id: 'two-platen', name: 'Two-Platen (Jupiter)', maxTon: 250, speedFactor: 0.96,
-    desc: 'ระบบ 2 แผ่นเพลท กะทัดรัด ระยะเปิดกว้าง แรงหนีบสูง'
-  }
+  toggle: { id: 'toggle', name: 'Toggle (Mars)', maxTon: 180, speedFactor: 1.15 },
+  hydraulic: { id: 'hydraulic', name: 'Direct Hydraulic', maxTon: 160, speedFactor: 0.88 },
+  'two-platen': { id: 'two-platen', name: 'Two-Platen (Jupiter)', maxTon: 250, speedFactor: 0.96 }
 };
 
 const SCREW_SPECS = {
-  A: { id: 'A', dia: 28, maxPressBar: 195, maxPressMpa: 220, maxShotG: 85, gPerMm: 0.28, scaleY: 0.78, label: 'A (Ø28 mm)' },
-  B: { id: 'B', dia: 36, maxPressBar: 175, maxPressMpa: 185, maxShotG: 145, gPerMm: 0.46, scaleY: 1.00, label: 'B (Ø36 mm)' },
-  C: { id: 'C', dia: 45, maxPressBar: 145, maxPressMpa: 150, maxShotG: 230, gPerMm: 0.72, scaleY: 1.24, label: 'C (Ø45 mm)' }
+  A: { id: 'A', dia: 28, maxPressBar: 195, maxShotG: 85, gPerMm: 0.28, scaleY: 0.78, label: 'A (Ø28 mm)' },
+  B: { id: 'B', dia: 36, maxPressBar: 175, maxShotG: 145, gPerMm: 0.46, scaleY: 1.00, label: 'B (Ø36 mm)' },
+  C: { id: 'C', dia: 45, maxPressBar: 145, maxShotG: 230, gPerMm: 0.72, scaleY: 1.24, label: 'C (Ø45 mm)' }
 };
 
 const RESINS = {
@@ -762,27 +970,28 @@ const REAL_PHOTO_PDP = [
 ];
 
 const state = {
-  clampType: 'toggle', // 'toggle' | 'hydraulic' | 'two-platen'
-  screwSize: 'B',      // 'A' | 'B' | 'C'
+  clampType: 'toggle',
+  screwSize: 'B',
   resinId: 'ABS',
+  showLabels: true,
   powerOn: true,
   eStop: false,
   gateClosed: true,
   pumpOn: false,
   heaterOn: false,
-  mode: 'manual', // manual | setup | semi | auto
+  dryCycle: false,
+  mode: 'manual',
   running: false,
-  phase: 'idle', // idle | close | inject | hold | cool_plast | open | eject
+  phase: 'idle',
   phaseT: 0,
   cycleT: 0,
   lastCycleT: 29.4,
-  actCloseT: 1.9,
-  actOpenT: 11.1,
+  actCloseT: 2.0,
+  actOpenT: 2.0,
   actPlastT: 3.6,
   lastCushion: 21.9,
 
-  // Screen & Editing
-  screen: 'home',
+  screen: 'pdp',
   prevScreen: 'home',
   editPath: null,
   editBuf: '',
@@ -791,14 +1000,12 @@ const state = {
   editDec: 1,
   highlightPath: null,
 
-  // Alarm
-  alarm: { code: 4, msg: 'Mold Height Auto Adjustment finished successfully', style: 'maroon' },
+  alarm: { code: 3, msg: 'ID_0036_BASE+FLIP MULLION GUID...', style: 'maroon' },
 
-  // Live Positions & Purge State
   ejectPos: 0.0,
-  moldPos: 360.8,
+  moldPos: 353.0,
   screwPos: 200.2,
-  nozzlePos: 0.0, // 0 = forward, 45 = retracted for Air Purge
+  nozzlePos: 0.0,
   clampForceAct: 0.0,
   pumpPress: 0,
   pumpVel: 0,
@@ -807,7 +1014,6 @@ const state = {
   backPressAct: 0,
   oilTemp: 30,
 
-  // Manual Jog & Purge
   jog: null,
   holdAssist: false,
   purgedGrams: 0.0,
@@ -817,7 +1023,6 @@ const state = {
   autoHeightRunning: false,
   autoHeightT: 0,
 
-  // Part & Counters
   partOnCore: false,
   partFalling: false,
   fallX: 246,
@@ -830,55 +1035,34 @@ const state = {
   okCount: 0,
   ngCount: 0,
 
-  // Actual Temperatures
   tempAct: [100, 100, 100, 100, 102, 100],
   tempOut: [0, 4, 2, 2, 0, 7],
 
-  // KEBA Editable Parameters
   p: {
-    // Heating
     tempSet: [100, 100, 100, 100, 100, 100],
-    // Mold 5-Stage Forward
     moldFwdPos: [200.0, 50.0, 25.0, 5.0],
     moldFwdPress: [45, 45, 45, 10, 69],
     moldFwdVel: [50, 65, 65, 30, 15],
-    // Mold 5-Stage Backward
     moldBwdPos: [355.0, 285.0, 200.0, 25.0, 5.0],
     moldBwdPress: [20, 25, 25, 25, 95],
     moldBwdVel: [15, 33, 35, 30, 30],
-    // SmartMold
     smClosePress: 100, smCloseVel: 70, smProtPos: 9.0, smProtPress: 35, smProtVel: 20, smHiPos: 5.0, smHiPress: 175, smHiVel: 30,
     smOpenPos: 500.0, smOpenPress: 175, smOpenVel: 99, smRelPos: 10.0, smRelPress: 120, smRelVel: 25,
-    // Func
     moldCloseDelay: 0.0, moldProtectTime: 5.0, fastClose: 0, moldOpenDelay: 0.0,
     rampCloseStart: 100.0, rampCloseMid: 100.0, rampCloseStop: 100.0,
     rampOpenStart: 100.0, rampOpenMid: 100.0, rampOpenStop: 100.0, rampOpenSmooth: 10.0,
-    // Para
     setupOpenPress: 10, setupOpenVel: 5, setupClosePress: 10, setupCloseVel: 5,
     closeStages: 5, openStages: 5, limMaxPressFwd: 175, limMaxVelFwd: 100, limMaxPressProt: 50,
-    // Adv (Ramp)
     maxRampCloseP: 1000.0, maxRampCloseV: 329.0, maxRampOpenP: 1000.0, maxRampOpenV: 154.2,
     minOutCloseP: 1, minOutCloseV: 1.0, manualRampStop: 40,
-    // Height
     mhFwdP: 35, mhFwdV: 25, mhBwdP: 35, mhBwdV: 25, mhClampPress: 100, mhClampForce: 150.0,
-    // Eject
     ejFwdPos: 45.0, ejFwdPress: 45, ejFwdVel: 40, ejBwdPos: 0.0, ejBwdPress: 35, ejBwdVel: 40, ejCount: 2,
-    // Core
     coreEnable: 0, corePress: 50, coreVel: 35,
-    // Inject
     injPos: [75.0, 55.0, 35.0, 22.0],
     injPress: [90, 100, 90, 75],
     injVel: [50, 65, 50, 30],
-    vpPos: 22.0,
-    holdPress: 65,
-    holdTime: 4.5,
-    coolTime: 12.0,
-    // Plast
-    shotSize: 90.0,
-    screwRpm: 85,
-    backPress: 10,
-    suckBack: 6.0,
-    // Misc
+    vpPos: 22.0, holdPress: 65, holdTime: 4.5, coolTime: 12.0,
+    shotSize: 90.0, screwRpm: 85, backPress: 10, suckBack: 6.0,
     maxCycleTime: 100.0
   },
 
@@ -886,7 +1070,7 @@ const state = {
 };
 
 // =========================================================================
-// 2. SOFTKEYS & SCREEN NAVIGATION
+// 2. SOFTKEYS & 14 KEBA SCREENS
 // =========================================================================
 const HOME_KEYS = [
   { lbl: 'Home', t: 'home' }, { lbl: 'Mold', t: 'mold' }, { lbl: 'Eject', t: 'eject' },
@@ -899,21 +1083,21 @@ const MOLD_KEYS = [
   { lbl: '', t: null }, { lbl: 'Mold', t: 'mold' }, { lbl: 'Help', t: 'help' }, { lbl: 'Back', t: 'back' }
 ];
 const PDP_KEYS = [
-  { lbl: 'Home', t: 'home' }, { lbl: 'PDP', t: 'pdp' }, { lbl: 'Mold', t: 'mold' },
-  { lbl: 'Inject', t: 'inject' }, { lbl: 'Plast', t: 'plast' }, { lbl: 'Heating', t: 'heating' },
-  { lbl: '', t: null }, { lbl: '', t: null }, { lbl: 'Help', t: 'help' }, { lbl: 'Back', t: 'back' }
+  { lbl: 'Home', t: 'home' }, { lbl: 'PDP', t: 'pdp' }, { lbl: 'SPC', t: 'spc' },
+  { lbl: 'Mold', t: 'mold' }, { lbl: 'Inject', t: 'inject' }, { lbl: 'Plast', t: 'plast' },
+  { lbl: 'Heating', t: 'heating' }, { lbl: '', t: null }, { lbl: 'Help', t: 'help' }, { lbl: 'Back', t: 'back' }
 ];
 
 const SCREEN_NAMES = {
   home: 'Overview', mold: 'Mold', smartmold: 'Smart Mold', mold_func: 'Mold Functions',
   mold_para: 'Mold Para', mold_adv: 'Mold Ramp', mold_height: 'Mold Height Adjust',
   eject: 'Ejector', core: 'Core Pull', inject: 'Inject', plast: 'Plasticize (Plast)',
-  nozzle: 'Nozzle Unit', heating: 'Heating Zones', pdp: 'PDP — Process data protocol'
+  nozzle: 'Nozzle Unit', heating: 'Heating Zones', pdp: 'PDP', spc: 'SPC — Control Chart'
 };
 
 function getSoftkeys(scr) {
   if (['mold','smartmold','mold_func','mold_para','mold_adv','mold_height'].includes(scr)) return MOLD_KEYS;
-  if (scr === 'pdp') return PDP_KEYS;
+  if (scr === 'pdp' || scr === 'spc') return PDP_KEYS;
   return HOME_KEYS;
 }
 
@@ -933,21 +1117,10 @@ function openScreen(target, highlightPath = null) {
 // =========================================================================
 // 3. INLINE PARAMETER EDITING
 // =========================================================================
-function getP(path) {
-  const parts = path.split('.');
-  let o = state.p;
-  for (const k of parts) o = o[k];
-  return o;
-}
-function setP(path, val) {
-  const parts = path.split('.');
-  let o = state.p;
-  for (let i = 0; i < parts.length - 1; i++) o = o[parts[i]];
-  o[parts[parts.length - 1]] = val;
-}
+function getP(path) { const parts = path.split('.'); let o = state.p; for (const k of parts) o = o[k]; return o; }
+function setP(path, val) { const parts = path.split('.'); let o = state.p; for (let i = 0; i < parts.length - 1; i++) o = o[parts[i]]; o[parts[parts.length - 1]] = val; }
 function ed(path, min, max, dec = 1) {
-  const isEd = state.editPath === path;
-  const isHi = state.highlightPath === path;
+  const isEd = state.editPath === path, isHi = state.highlightPath === path;
   const txt = isEd ? (state.editBuf === '' ? '_' : state.editBuf) : Number(getP(path)).toFixed(dec);
   return `<span class="keba-val ${isEd ? 'editing' : ''} ${isHi ? 'highlight-fix' : ''}" data-path="${path}" data-min="${min}" data-max="${max}" data-dec="${dec}" onclick="startEdit('${path}',${min},${max},${dec})">${txt}</span>`;
 }
@@ -960,7 +1133,7 @@ function startEdit(path, min, max, dec) {
   renderScreen();
 }
 function numKey(ch) {
-  if (!state.powerOn || !state.editPath) { showToast('คลิกที่ตัวเลขที่มีเส้นใต้บนหน้าจอ LCD ก่อนพิมพ์ค่า'); return; }
+  if (!state.powerOn || !state.editPath) { showToast('คลิกตัวเลขที่มีเส้นใต้บนหน้าจอ LCD ก่อนพิมพ์ค่า'); return; }
   if (ch === 'neg') state.editBuf = state.editBuf.startsWith('-') ? state.editBuf.slice(1) : '-' + state.editBuf;
   else if (ch === '.') { if (!state.editBuf.includes('.')) state.editBuf += (state.editBuf === '' ? '0.' : '.'); }
   else if (state.editBuf.length < 7) state.editBuf += ch;
@@ -1002,7 +1175,7 @@ window.addEventListener('keydown', (e) => {
 });
 
 // =========================================================================
-// 4. RENDER 13 AUTHENTIC KEBA SCREENS
+// 4. RENDER ALL 14 KEBA SCREENS (INCLUDING PDP & SPC)
 // =========================================================================
 function renderScreen() {
   document.getElementById('lcd-screen-title').textContent = SCREEN_NAMES[state.screen] || state.screen;
@@ -1011,45 +1184,40 @@ function renderScreen() {
 
   if (state.screen === 'home') {
     const zones = state.tempAct.map((t, i) => `
-      <div class="text-center min-w-[30px]">
-        <div class="text-[8px] font-extrabold ${state.heaterOn ? 'text-red-600' : 'text-slate-400'}">${state.heaterOn ? 'SSS' : '---'}</div>
-        <div class="bg-white border border-slate-500 px-1 font-mono-num font-extrabold text-[10px]">${Math.round(t)}</div>
-        <div class="text-[8px] font-mono-num text-slate-600">${state.tempOut[i]}%</div>
+      <div class="text-center min-w-[28px]">
+        <div class="text-[7.5px] font-extrabold ${state.heaterOn ? 'text-red-600' : 'text-slate-400'}">${state.heaterOn ? 'SSS' : '---'}</div>
+        <div class="bg-white border border-slate-500 px-0.5 font-mono-num font-extrabold text-[9.5px]">${Math.round(t)}</div>
+        <div class="text-[7.5px] font-mono-num text-slate-600">${state.tempOut[i]}%</div>
       </div>`).join('');
     const remain = Math.max(0, state.shotsTotal - state.shotsActual);
     const cs = CLAMP_SPECS[state.clampType], ss = SCREW_SPECS[state.screwSize];
     body.innerHTML = `
       <div class="keba-box">
-        <div class="keba-box-hdr"><span>Overview — ${cs.name} | Screw ${ss.label}</span><span>Pump 1: ${state.pumpPress} bar | ${state.pumpVel}%</span></div>
-        <div class="p-1.5 space-y-1.5">
+        <div class="keba-box-hdr"><span>Overview — ${cs.name} | Screw ${ss.label}</span><span>Pump: ${state.pumpPress} bar | ${state.pumpVel}%</span></div>
+        <div class="p-1 space-y-1">
           <div class="flex items-center justify-between gap-2">
-            <div class="text-[9.5px] font-mono-num"><div>P: <b>${state.pumpPress}</b> bar</div><div>V: <b>${state.pumpVel}</b> %</div></div>
-            <div class="flex gap-1 items-end">${zones}<span class="text-[9px] font-bold pb-2.5">°C</span></div>
-            <div class="text-[9.5px] font-mono-num text-right"><div>InjP: <b>${state.injPressAct}</b> bar</div><div>Oil: <b>${state.oilTemp}°C</b></div></div>
+            <div class="text-[9px] font-mono-num"><div>P: <b>${state.pumpPress}</b> bar</div><div>V: <b>${state.pumpVel}</b> %</div></div>
+            <div class="flex gap-1 items-end">${zones}<span class="text-[8.5px] font-bold pb-2">°C</span></div>
+            <div class="text-[9px] font-mono-num text-right"><div>InjP: <b>${state.injPressAct}</b> bar</div><div>Oil: <b>${state.oilTemp}°C</b></div></div>
           </div>
-          <div class="grid grid-cols-12 gap-1.5 bg-[#dce4ee] border border-slate-400 p-1 items-center">
-            <svg viewBox="0 0 240 60" class="col-span-8 w-full h-14">
-              <rect x="4" y="42" width="232" height="14" fill="#5b7394"/>
-              <rect x="12" y="14" width="76" height="28" fill="#4e6587"/>
-              <rect x="${50 + (1 - Math.min(1, state.moldPos/360))*22}" y="18" width="20" height="20" fill="#eef2f6" stroke="#1e3a8a" stroke-width="1.2"/>
-              <rect x="98" y="10" width="12" height="36" fill="#3b5273"/>
-              <rect x="110" y="20" width="90" height="14" fill="#4e6587"/>
-              <rect x="${114 + Math.min(1, state.screwPos/200)*42}" y="23" width="38" height="8" fill="#e2e8f0"/>
-              <polygon points="180,4 204,4 196,20 188,20" fill="#4e6587"/>
+          <div class="grid grid-cols-12 gap-1 bg-[#dce5ef] border border-slate-400 p-1 items-center">
+            <svg viewBox="0 0 240 52" class="col-span-8 w-full h-12">
+              <rect x="4" y="36" width="232" height="12" fill="#5b7394"/>
+              <rect x="12" y="12" width="76" height="24" fill="#4e6587"/>
+              <rect x="${50 + (1 - Math.min(1, state.moldPos/360))*22}" y="15" width="20" height="18" fill="#eef3f8" stroke="#1e3a8a" stroke-width="1.2"/>
+              <rect x="98" y="8" width="12" height="32" fill="#3b5273"/>
+              <rect x="110" y="17" width="90" height="12" fill="#4e6587"/>
+              <rect x="${114 + Math.min(1, state.screwPos/200)*42}" y="20" width="38" height="6" fill="#e2e8f0"/>
+              <polygon points="180,3 204,3 196,17 188,17" fill="#4e6587"/>
             </svg>
-            <div class="col-span-4 text-[9px] font-mono-num leading-tight">
+            <div class="col-span-4 text-[8.5px] font-mono-num leading-tight">
               <div class="font-bold text-blue-900">Screw</div>
               <div>RPM: <b>${state.screwRpmAct}</b></div>
               <div>BackP: <b>${state.backPressAct}</b> bar</div>
               <div>Clamp: <b>${state.clampForceAct.toFixed(0)}</b> t</div>
             </div>
           </div>
-          <div class="grid grid-cols-3 gap-1.5 font-mono-num text-[9.5px]">
-            <div>Eject: <b>${state.ejectPos.toFixed(1)}</b> mm<div class="h-1.5 bg-slate-300 border border-slate-500"><div class="h-full bg-blue-600" style="width:${Math.min(100,state.ejectPos/60*100)}%"></div></div></div>
-            <div>Mold: <b>${state.moldPos.toFixed(1)}</b> mm<div class="h-1.5 bg-slate-300 border border-slate-500"><div class="h-full bg-blue-600" style="width:${Math.min(100,state.moldPos/400*100)}%"></div></div></div>
-            <div>Screw: <b>${state.screwPos.toFixed(1)}</b> mm<div class="h-1.5 bg-slate-300 border border-slate-500"><div class="h-full bg-blue-600" style="width:${Math.min(100,state.screwPos/220*100)}%"></div></div></div>
-          </div>
-          <div class="grid grid-cols-2 gap-1.5">
+          <div class="grid grid-cols-2 gap-1">
             <table class="keba-tbl"><tr><th>Actual</th><th>Remain</th><th>Total</th></tr><tr><td>${state.shotsActual}</td><td>${remain}</td><td>${state.shotsTotal}</td></tr></table>
             <table class="keba-tbl"><tr><th>Act</th><th>Last</th><th>Max (s)</th></tr><tr><td>${state.cycleT.toFixed(1)}</td><td>${state.lastCycleT.toFixed(1)}</td><td>${ed('maxCycleTime',10,300,1)}</td></tr></table>
           </div>
@@ -1057,8 +1225,8 @@ function renderScreen() {
       </div>`;
   } else if (state.screen === 'mold') {
     body.innerHTML = `
-      <div class="grid grid-cols-12 gap-1.5">
-        <div class="col-span-8 space-y-1.5">
+      <div class="grid grid-cols-12 gap-1">
+        <div class="col-span-8 space-y-1">
           <div class="keba-box">
             <div class="keba-box-hdr"><span>Mold Forward setting</span><span>Max 700.0 mm</span></div>
             <table class="keba-tbl">
@@ -1080,26 +1248,26 @@ function renderScreen() {
         </div>
         <div class="col-span-4 keba-box">
           <div class="keba-box-hdr"><span>Information</span></div>
-          <div class="p-1.5 space-y-1 text-[10px]">
-            <div class="flex justify-between"><span>Total shots</span><b class="font-mono-num">${state.totalShotCounter}</b></div>
-            <div class="flex justify-between"><span>Cycle time</span><b class="font-mono-num">${state.lastCycleT.toFixed(1)} s</b></div>
-            <div class="flex justify-between"><span>Act. close</span><b class="font-mono-num">${state.actCloseT.toFixed(1)} s</b></div>
-            <div class="flex justify-between"><span>Act. open</span><b class="font-mono-num">${state.actOpenT.toFixed(1)} s</b></div>
-            <div class="pt-2 mt-2 border-t border-slate-400 flex justify-between items-center"><span>Clamp</span><span>${ed('mhClampForce',0,160,1)} t</span></div>
+          <div class="p-1.5 space-y-1 text-[9.5px]">
+            <div class="flex justify-between"><span>Total</span><b class="font-mono-num">${state.totalShotCounter}</b></div>
+            <div class="flex justify-between"><span>Cycle</span><b class="font-mono-num">${state.lastCycleT.toFixed(1)} s</b></div>
+            <div class="flex justify-between"><span>Close</span><b class="font-mono-num">${state.actCloseT.toFixed(1)} s</b></div>
+            <div class="flex justify-between"><span>Open</span><b class="font-mono-num">${state.actOpenT.toFixed(1)} s</b></div>
+            <div class="pt-1.5 mt-1 border-t border-slate-400 flex justify-between items-center"><span>Clamp</span><span>${ed('mhClampForce',0,250,1)} t</span></div>
           </div>
         </div>
       </div>`;
   } else if (state.screen === 'smartmold') {
-    const c1 = 62 - p.smCloseVel * 0.5, c2 = 62 - p.smProtVel * 0.5, c3 = 62 - p.smHiVel * 0.5;
-    const o1 = 62 - p.smRelVel * 0.5, o2 = 62 - p.smOpenVel * 0.5;
+    const c1 = 60 - p.smCloseVel * 0.48, c2 = 60 - p.smProtVel * 0.48, c3 = 60 - p.smHiVel * 0.48;
+    const o1 = 60 - p.smRelVel * 0.48, o2 = 60 - p.smOpenVel * 0.48;
     body.innerHTML = `
-      <div class="space-y-1.5">
+      <div class="space-y-1">
         <div class="keba-box">
           <div class="keba-box-hdr"><span>Mold close parameter settings</span><span>Act: ${state.actCloseT.toFixed(1)} s</span></div>
-          <div class="p-1 grid grid-cols-2 gap-1.5 items-center">
-            <svg viewBox="0 0 170 70" class="w-full h-16 bg-white border border-slate-400">
+          <div class="p-1 grid grid-cols-2 gap-1 items-center">
+            <svg viewBox="0 0 170 66" class="w-full h-14 bg-white border border-slate-400">
               <polyline fill="none" stroke="#2563eb" stroke-width="2" points="10,${c1} 95,${c1} 105,${c2} 135,${c2} 142,${c3} 162,${c3}"/>
-              <text x="14" y="12" font-size="8" fill="#1e3a8a" font-weight="700">Close Vel %</text>
+              <text x="12" y="12" font-size="8" fill="#1e3a8a" font-weight="700">Close Vel %</text>
             </svg>
             <table class="keba-tbl">
               <tr><th></th><th>Close</th><th>Prot</th><th>HiP</th></tr>
@@ -1111,10 +1279,10 @@ function renderScreen() {
         </div>
         <div class="keba-box">
           <div class="keba-box-hdr"><span>Mold open parameter settings</span><span>Act: ${state.actOpenT.toFixed(1)} s</span></div>
-          <div class="p-1 grid grid-cols-2 gap-1.5 items-center">
-            <svg viewBox="0 0 170 70" class="w-full h-16 bg-white border border-slate-400">
-              <polyline fill="none" stroke="#16a34a" stroke-width="2" points="10,${o1} 45,${o1} 55,${o2} 140,${o2} 160,55"/>
-              <text x="14" y="12" font-size="8" fill="#15803d" font-weight="700">Open Vel %</text>
+          <div class="p-1 grid grid-cols-2 gap-1 items-center">
+            <svg viewBox="0 0 170 66" class="w-full h-14 bg-white border border-slate-400">
+              <polyline fill="none" stroke="#16a34a" stroke-width="2" points="10,${o1} 45,${o1} 55,${o2} 140,${o2} 160,52"/>
+              <text x="12" y="12" font-size="8" fill="#15803d" font-weight="700">Open Vel %</text>
             </svg>
             <table class="keba-tbl">
               <tr><th></th><th>Open</th><th>Release</th></tr>
@@ -1180,7 +1348,7 @@ function renderScreen() {
           </table>
           <div class="space-y-1.5">
             <div class="flex justify-between"><span>Clamp pressure</span><span>${ed('mhClampPress',30,175,0)} bar</span></div>
-            <div class="flex justify-between font-bold"><span>Clamp force</span><span>${ed('mhClampForce',0,160,1)} t</span></div>
+            <div class="flex justify-between font-bold"><span>Clamp force</span><span>${ed('mhClampForce',0,250,1)} t</span></div>
             <button onclick="startAutoMoldHeight()" class="w-full py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-extrabold shadow">
               ${state.autoHeightRunning ? '⏳ Calibrating...' : '▶ Auto Mold Height Adjust'}
             </button>
@@ -1220,15 +1388,15 @@ function renderScreen() {
           <table class="keba-tbl">
             <tr><th></th><th>Stage 1</th><th>Stage 2</th><th>Stage 3</th><th>Stage 4</th></tr>
             <tr><td class="lbl">Pos (mm)</td><td>${ed('injPos.0',0,200,1)}</td><td>${ed('injPos.1',0,180,1)}</td><td>${ed('injPos.2',0,150,1)}</td><td>${ed('injPos.3',0,100,1)}</td></tr>
-            <tr><td class="lbl">Press (bar)</td><td>${ed('injPress.0',0,175,0)}</td><td>${ed('injPress.1',0,175,0)}</td><td>${ed('injPress.2',0,175,0)}</td><td>${ed('injPress.3',0,175,0)}</td></tr>
+            <tr><td class="lbl">Press (bar)</td><td>${ed('injPress.0',0,200,0)}</td><td>${ed('injPress.1',0,200,0)}</td><td>${ed('injPress.2',0,200,0)}</td><td>${ed('injPress.3',0,200,0)}</td></tr>
             <tr><td class="lbl">Vel (%)</td><td>${ed('injVel.0',0,100,0)}</td><td>${ed('injVel.1',0,100,0)}</td><td>${ed('injVel.2',0,100,0)}</td><td>${ed('injVel.3',0,100,0)}</td></tr>
           </table>
         </div>
         <div class="keba-box"><div class="keba-box-hdr"><span>Holding &amp; Cooling</span></div>
           <div class="p-1.5 grid grid-cols-3 gap-2">
-            <div>Hold Press: ${ed('holdPress',0,150,0)} bar</div>
-            <div>Hold Time: ${ed('holdTime',0,25,1)} s</div>
-            <div>Cool Time: ${ed('coolTime',0,60,1)} s</div>
+            <div>Hold P: ${ed('holdPress',0,150,0)} bar</div>
+            <div>Hold T: ${ed('holdTime',0,25,1)} s</div>
+            <div>Cool T: ${ed('coolTime',0,60,1)} s</div>
           </div>
         </div>
       </div>`;
@@ -1258,11 +1426,11 @@ function renderScreen() {
     body.innerHTML = `
       <div class="keba-box">
         <div class="keba-box-hdr"><span>Barrel Heating (6 Zones)</span><span>Oil: ${state.oilTemp}°C</span></div>
-        <div class="p-1.5 space-y-1.5">
+        <div class="p-1.5 space-y-1">
           <div class="flex flex-wrap gap-1">
-            <button onclick="applyResinTemps('PP')" class="px-2 py-0.5 rounded bg-blue-600 text-white text-[9.5px] font-bold">Preset PP</button>
-            <button onclick="applyResinTemps('ABS')" class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[9.5px] font-bold">Preset ABS</button>
-            <button onclick="applyResinTemps('PC')" class="px-2 py-0.5 rounded bg-purple-600 text-white text-[9.5px] font-bold">Preset PC</button>
+            <button onclick="applyResinTemps('PP')" class="px-2 py-0.5 rounded bg-blue-600 text-white text-[9px] font-bold">Preset PP</button>
+            <button onclick="applyResinTemps('ABS')" class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[9px] font-bold">Preset ABS</button>
+            <button onclick="applyResinTemps('PC')" class="px-2 py-0.5 rounded bg-purple-600 text-white text-[9px] font-bold">Preset PC</button>
           </div>
           <table class="keba-tbl">
             <tr><th class="text-left">Zone</th><th>Set °C</th><th>Actual °C</th><th>Out %</th></tr>
@@ -1277,14 +1445,41 @@ function renderScreen() {
     body.innerHTML = `
       <div class="keba-box">
         <div class="keba-box-hdr"><span>Process data protocol</span><span>Shots: ${rows.length}</span></div>
-        <table class="keba-tbl text-[9.5px]">
-          <tr><th>Shot</th><th>Min. inj pos</th><th>Act. plast</th><th>Act. open</th><th>Act. close</th></tr>
+        <table class="keba-tbl text-[9px]">
+          <tr><th>[Shots]<br>Shotcounter</th><th>[mm] Inject<br>Min. inj. pos</th><th>[s] Inject<br>Act. plast time</th><th>[s] Mold<br>Act. open time</th><th>[s] Mold<br>Act. close time</th></tr>
           ${rows.map((r,i)=>`<tr class="${i===rows.length-1?'bg-blue-100 font-bold':''}"><td>${r.shot}</td><td>${r.minPos.toFixed(1)}</td><td class="${r.plastT>20?'text-red-700 font-extrabold':''}">${r.plastT.toFixed(1)}</td><td>${r.openT.toFixed(1)}</td><td>${r.closeT.toFixed(1)}</td></tr>`).join('')}
           <tr class="bg-slate-200 font-bold"><td class="lbl">Minimum</td><td>${s1.mn.toFixed(1)}</td><td>${s2.mn.toFixed(1)}</td><td>${s3.mn.toFixed(1)}</td><td>${s4.mn.toFixed(1)}</td></tr>
           <tr class="bg-slate-200 font-bold"><td class="lbl">Maximum</td><td>${s1.mx.toFixed(1)}</td><td>${s2.mx.toFixed(1)}</td><td>${s3.mx.toFixed(1)}</td><td>${s4.mx.toFixed(1)}</td></tr>
           <tr class="bg-slate-200 font-bold"><td class="lbl">Difference</td><td>${s1.df.toFixed(1)}</td><td>${s2.df.toFixed(1)}</td><td>${s3.df.toFixed(1)}</td><td>${s4.df.toFixed(1)}</td></tr>
-          <tr class="bg-slate-100 font-bold"><td class="lbl">Mean</td><td>${s1.av.toFixed(1)}</td><td>${s2.av.toFixed(1)}</td><td>${s3.av.toFixed(1)}</td><td>${s4.av.toFixed(1)}</td></tr>
+          <tr class="bg-slate-100 font-bold"><td class="lbl">Mean (Sample)</td><td>${s1.av.toFixed(1)}</td><td>${s2.av.toFixed(1)}</td><td>${s3.av.toFixed(1)}</td><td>${s4.av.toFixed(1)}</td></tr>
         </table>
+      </div>`;
+  } else if (state.screen === 'spc') {
+    const rows = state.pdpRows.slice(-11);
+    const ptsCush = rows.map((r, i) => `${20 + i * 28},${70 - Math.min(55, r.minPos * 2)}`).join(' ');
+    const ptsPlast = rows.map((r, i) => `${20 + i * 28},${70 - Math.min(58, r.plastT * 0.9)}`).join(' ');
+    body.innerHTML = `
+      <div class="space-y-1.5">
+        <div class="keba-box">
+          <div class="keba-box-hdr"><span>SPC — Min. Injection Position (Cushion mm)</span><span>Target: 21.9 mm</span></div>
+          <div class="p-1 bg-white">
+            <svg viewBox="0 0 320 80" class="w-full h-16">
+              <line x1="15" y1="26" x2="310" y2="26" stroke="#10b981" stroke-dasharray="3,2" stroke-width="1"/>
+              <polyline fill="none" stroke="#2563eb" stroke-width="2" points="${ptsCush}"/>
+              <text x="18" y="14" font-size="8" fill="#1e3a8a" font-weight="700">Cushion Trend (Last ${rows.length} Shots)</text>
+            </svg>
+          </div>
+        </div>
+        <div class="keba-box">
+          <div class="keba-box-hdr"><span>SPC — Act. Plasticizing Time (s)</span><span class="text-rose-700">Anomaly: 60.2s @ Shot 4809</span></div>
+          <div class="p-1 bg-white">
+            <svg viewBox="0 0 320 80" class="w-full h-16">
+              <line x1="15" y1="62" x2="310" y2="62" stroke="#94a3b8" stroke-dasharray="3,2" stroke-width="1"/>
+              <polyline fill="none" stroke="#dc2626" stroke-width="2" points="${ptsPlast}"/>
+              <text x="18" y="14" font-size="8" fill="#991b1b" font-weight="700">Plast Time Trend (s)</text>
+            </svg>
+          </div>
+        </div>
       </div>`;
   }
 
@@ -1294,13 +1489,38 @@ function renderScreen() {
     `<div class="softkey-cell ${s.t === state.screen ? 'active' : ''}" onclick="openScreen('${s.t || ''}')">${s.lbl}</div>`
   ).join('');
   document.getElementById('phys-fkeys').innerHTML = sks.map((s, i) =>
-    `<button class="phys-key rounded py-1 text-[10px] font-extrabold" onclick="openScreen('${s.t || ''}')">F${i+1}</button>`
+    `<button class="mem-key py-1 text-[9.5px] font-extrabold" onclick="openScreen('${s.t || ''}')">F${i+1}</button>`
   ).join('');
 }
 
 // =========================================================================
 // 5. PRESETS, HARDWARE CONFIG, MODES, INTERLOCKS & MANUAL PURGE
 // =========================================================================
+function toggleKeyLabels() {
+  state.showLabels = !state.showLabels;
+  document.getElementById('keba-panel-root').classList.toggle('labels-off', !state.showLabels);
+  const b = document.getElementById('btn-labels-toggle');
+  b.textContent = `🏷️ ป้ายชื่อปุ่ม: ${state.showLabels ? 'ON' : 'OFF'}`;
+}
+
+function toggleDryCycle() {
+  state.dryCycle = !state.dryCycle;
+  showToast(state.dryCycle ? 'เปิดโหมด Dry Cycle (ซ้อมเดินเครื่องเปล่า)' : 'ปิดโหมด Dry Cycle');
+  refreshAll();
+}
+
+function triggerLube() {
+  if (!state.pumpOn) { showToast('กรุณาเปิด Pump ก่อนอัดจารบี'); return; }
+  setAlarm(5, 'Central Lubrication Active — อัดจารบีหล่อลื่นสำเร็จ', 'ok');
+  showToast('สั่งอัดจารบีหล่อลื่นชุดหนีบแล้ว');
+}
+
+function adjustMoldHeightStep(delta) {
+  state.p.mhClampForce = Math.max(0, Math.min(CLAMP_SPECS[state.clampType].maxTon, state.p.mhClampForce + delta));
+  showToast(`ปรับแรงหนีบ Mold Height เป็น ${state.p.mhClampForce.toFixed(1)} t`);
+  refreshAll();
+}
+
 function setClampType(t) {
   state.clampType = t;
   ['toggle', 'hydraulic', 'two-platen'].forEach(k => {
@@ -1334,7 +1554,6 @@ function setScrewSize(s) {
       : 'px-2 py-0.5 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition';
   });
   const sc = SCREW_SPECS[s].scaleY;
-  // Scale barrel & screw vertically around center y=109
   const grp = document.getElementById('svg-screw-scale-group');
   if (grp) grp.setAttribute('transform', `translate(0, ${109 * (1 - sc)}) scale(1, ${sc})`);
   const lbl = document.getElementById('svg-screw-lbl');
@@ -1357,8 +1576,8 @@ function selectResin(id) {
   ['PP','ABS','PC'].forEach(k => {
     const b = document.getElementById('resin-' + k);
     b.className = k === id
-      ? 'px-2 py-1 rounded-lg text-[10.5px] font-bold bg-sky-600 text-white transition'
-      : 'px-2 py-1 rounded-lg text-[10.5px] font-bold text-slate-300 hover:text-white transition';
+      ? 'px-2 py-0.5 rounded-lg text-[10px] font-bold bg-sky-600 text-white transition'
+      : 'px-2 py-0.5 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition';
   });
   refreshAll();
 }
@@ -1373,10 +1592,8 @@ function applyResinTemps(id) {
 function loadBlankSetup() {
   state.running = false; state.phase = 'idle'; state.jog = null;
   state.pumpOn = false; state.heaterOn = false; state.mode = 'manual';
-  state.tempAct = [30, 30, 30, 30, 30, 30];
-  state.p.tempSet = [0, 0, 0, 0, 0, 0];
-  state.p.mhClampForce = 0;
-  state.p.injPress = [0, 0, 0, 0]; state.p.injVel = [0, 0, 0, 0];
+  state.tempAct = [30, 30, 30, 30, 30, 30]; state.p.tempSet = [0, 0, 0, 0, 0, 0];
+  state.p.mhClampForce = 0; state.p.injPress = [0, 0, 0, 0]; state.p.injVel = [0, 0, 0, 0];
   state.p.holdPress = 0; state.p.holdTime = 0; state.p.coolTime = 0;
   state.p.shotSize = 0; state.p.vpPos = 0; state.p.suckBack = 0;
   state.screwPos = 0.0; state.nozzlePos = 0.0;
@@ -1389,10 +1606,7 @@ function loadRealPhotoPreset() {
   state.p.tempSet = [100, 100, 100, 100, 100, 100];
   state.tempAct = [100, 100, 100, 100, 102, 100];
   state.p.mhClampForce = 150.0;
-  state.p.moldFwdPos = [200.0, 50.0, 25.0, 5.0];
-  state.p.moldFwdPress = [45, 45, 45, 10, 69];
-  state.p.moldFwdVel = [50, 65, 65, 30, 15];
-  state.moldPos = 360.8; state.screwPos = 200.2; state.ejectPos = 0.0; state.nozzlePos = 0.0;
+  state.moldPos = 353.0; state.screwPos = 200.2; state.ejectPos = 0.0; state.nozzlePos = 0.0;
   state.pdpRows = REAL_PHOTO_PDP.map(r => ({ ...r }));
   setAlarm(4, 'Mold Height Auto Adjustment finished successfully', 'maroon');
   refreshAll();
@@ -1403,13 +1617,12 @@ function loadOptimalSetup() {
   state.powerOn = true; state.eStop = false; state.gateClosed = true;
   state.pumpOn = true; state.heaterOn = true;
   state.p.tempSet = [...r.tempIdeal]; state.tempAct = [...r.tempIdeal];
-  state.p.mhClampForce = Math.min(155, r.reqClamp + 35);
+  state.p.mhClampForce = Math.min(CLAMP_SPECS[state.clampType].maxTon, r.reqClamp + 35);
   state.p.injPress = [...r.injPressIdeal]; state.p.injVel = [...r.injVelIdeal];
   state.p.vpPos = r.vpIdeal; state.p.holdPress = r.holdPressIdeal; state.p.holdTime = r.holdTimeIdeal;
   state.p.coolTime = r.coolIdeal; state.p.shotSize = r.shotIdeal; state.p.suckBack = 6.0; state.p.backPress = 10;
   state.screwPos = r.shotIdeal; state.nozzlePos = 0.0;
-  state.interlockAlerts = [];
-  renderInterlockCard();
+  state.interlockAlerts = []; renderInterlockCard();
   setAlarm(0, `Optimal OK Setup Loaded (${r.label})`, 'ok');
   refreshAll();
 }
@@ -1426,7 +1639,7 @@ function triggerFastHeat() {
 function setAlarm(code, msg, style = 'maroon') {
   state.alarm = { code, msg, style };
   const bar = document.getElementById('lcd-alarm-bar');
-  bar.className = `keba-maroon ${style === 'ok' ? 'ok' : style === 'warn' ? 'warn' : style === 'estop' ? 'estop' : ''} px-2 py-1 flex items-center justify-between gap-2 text-[10.5px] font-bold`;
+  bar.className = `keba-alarm-banner ${style === 'ok' ? 'ok' : style === 'warn' ? 'warn' : style === 'estop' ? 'estop' : ''} px-1.5 py-0.5 flex items-center justify-between gap-1.5 text-[9.5px] font-bold`;
   document.getElementById('lcd-alarm-code').textContent = code;
   document.getElementById('lcd-alarm-msg').textContent = msg;
 }
@@ -1434,14 +1647,16 @@ function setAlarm(code, msg, style = 'maroon') {
 function togglePower() {
   state.powerOn = !state.powerOn;
   document.getElementById('lcd-off-cover').classList.toggle('hidden', state.powerOn);
-  const b = document.getElementById('hw-key');
-  b.textContent = state.powerOn ? '🔑 Key: ON' : '🔑 Key: OFF';
+  const w = document.getElementById('hw-key-wrap');
+  w.classList.toggle('hw-key-on', state.powerOn);
+  w.classList.toggle('hw-key-off', !state.powerOn);
   if (!state.powerOn) { state.running = false; state.pumpOn = false; state.heaterOn = false; state.jog = null; }
   refreshAll();
 }
 
 function toggleEStop() {
   state.eStop = !state.eStop;
+  document.getElementById('hw-estop-wrap').classList.toggle('estop-active', state.eStop);
   if (state.eStop) {
     state.running = false; state.pumpOn = false; state.heaterOn = false; state.jog = null;
     setAlarm(99, 'EMERGENCY STOP ACTIVATED!', 'estop');
@@ -1455,10 +1670,10 @@ function toggleGate() {
   state.gateClosed = !state.gateClosed;
   document.getElementById('svg-gate-overlay').setAttribute('opacity', state.gateClosed ? '0' : '1');
   const b = document.getElementById('btn-gate-top');
-  b.textContent = state.gateClosed ? '🚪 ประตูนิรภัย: ปิด (Closed)' : '🚪 ประตูนิรภัย: เปิด (OPEN!)';
+  b.textContent = state.gateClosed ? '🚪 ประตูนิรภัย: ปิด' : '🚪 ประตูนิรภัย: เปิด!';
   b.className = state.gateClosed
-    ? 'px-2.5 py-1.5 rounded-xl bg-emerald-600/20 border border-emerald-500/50 text-emerald-300 text-[10.5px] font-bold transition'
-    : 'px-2.5 py-1.5 rounded-xl bg-rose-600/30 border border-rose-500 text-rose-200 text-[10.5px] font-bold transition';
+    ? 'px-2 py-1 rounded-xl bg-emerald-600/20 border border-emerald-500/50 text-emerald-300 text-[10px] font-bold transition'
+    : 'px-2 py-1 rounded-xl bg-rose-600/30 border border-rose-500 text-rose-200 text-[10px] font-bold transition';
   if (!state.gateClosed) { state.running = false; state.jog = null; setAlarm(12, 'Safety Gate Open!', 'maroon'); }
   else setAlarm(0, 'Safety Gate Closed', 'ok');
   refreshAll();
@@ -1497,11 +1712,8 @@ function startAutoMoldHeight() {
 function toggleHoldAssist() {
   state.holdAssist = !state.holdAssist;
   if (!state.holdAssist) state.jog = null;
-  const b = document.getElementById('btn-hold-assist');
-  b.textContent = `✋ Hold Assist (กดค้างอัตโนมัติ): ${state.holdAssist ? 'ON' : 'OFF'}`;
-  b.className = state.holdAssist
-    ? 'px-2 py-0.5 rounded bg-amber-500/25 border border-amber-400 text-[9.5px] font-bold text-amber-200'
-    : 'px-2 py-0.5 rounded bg-slate-900 border border-slate-600 text-[9.5px] font-bold text-slate-300';
+  showToast(`Hold Assist (กดค้างอัตโนมัติ): ${state.holdAssist ? 'ON' : 'OFF'}`);
+  updateLEDs();
 }
 
 function startJog(act, evt) {
@@ -1517,7 +1729,7 @@ function startJog(act, evt) {
   if (state.eStop) alerts.push({ msg: 'ติดปุ่มหยุดฉุกเฉิน (E-STOP Active)', fn: 'fixInterlock("estop")' });
   if (!state.pumpOn) alerts.push({ msg: 'ปั๊มมอเตอร์ปิดอยู่ (Pump OFF)', fn: 'fixInterlock("pump")' });
   if ((act === 'moldClose' || act === 'moldOpen') && !state.gateClosed) alerts.push({ msg: 'ประตูนิรภัยเปิดอยู่ (Safety Gate Open)', fn: 'fixInterlock("gate")' });
-  if (act === 'inject' || act === 'plast' || act === 'suckBack') {
+  if ((act === 'inject' || act === 'plast' || act === 'suckBack') && !state.dryCycle) {
     if (!state.heaterOn || avgT < r.tempMin - 15) alerts.push({ msg: `Cold Start Protection: อุณหภูมิ ${Math.round(avgT)}°C ต่ำกว่าจุดหลอม ${r.id} (${r.tempMin}°C)`, fn: 'fixInterlock("heat")' });
   }
   if (act === 'inject') {
@@ -1534,9 +1746,7 @@ function startJog(act, evt) {
   refreshAll();
 }
 
-function stopJog() {
-  if (!state.holdAssist) state.jog = null;
-}
+function stopJog() { if (!state.holdAssist) state.jog = null; }
 
 function renderInterlockCard() {
   const card = document.getElementById('interlock-card');
@@ -1560,32 +1770,27 @@ function fixInterlock(type) {
   else if (type === 'heat') triggerFastHeat();
   else if (type === 'charge') state.screwPos = Math.max(80, state.p.shotSize || 80);
   else if (type === 'injparams') { state.p.injPress = [...r.injPressIdeal]; state.p.injVel = [...r.injVelIdeal]; }
-  state.interlockAlerts = [];
-  renderInterlockCard();
-  refreshAll();
+  state.interlockAlerts = []; renderInterlockCard(); refreshAll();
 }
 
 function readyToPurgeOneClick() {
   const r = RESINS[state.resinId];
   state.powerOn = true; document.getElementById('lcd-off-cover').classList.add('hidden');
-  state.eStop = false; state.mode = 'manual'; state.running = false; state.phase = 'idle';
+  state.eStop = false; document.getElementById('hw-estop-wrap').classList.remove('estop-active');
+  state.mode = 'manual'; state.running = false; state.phase = 'idle';
   state.pumpOn = true; state.heaterOn = true;
   if (Math.max(...state.p.tempSet) < r.tempMin) state.p.tempSet = [...r.tempIdeal];
   state.tempAct = [...state.p.tempSet];
   if (Math.max(...state.p.injPress) <= 0) { state.p.injPress = [...r.injPressIdeal]; state.p.injVel = [...r.injVelIdeal]; }
-  state.nozzlePos = 45.0;
-  state.screwPos = 80.0;
-  state.interlockAlerts = [];
-  renderInterlockCard();
-  setAlarm(0, 'Ready to Purge! กดค้างปุ่ม 🔥 Inject / Purge เพื่อฉีดไล่เม็ด', 'ok');
-  showToast('พร้อม Purge แล้ว! กดค้างปุ่มสีส้ม "🔥 ⬅ Inject / Purge" ด้านซ้ายได้เลย');
+  state.nozzlePos = 45.0; state.screwPos = 80.0;
+  state.interlockAlerts = []; renderInterlockCard();
+  document.getElementById('jog-inject').classList.add('purge-ready');
+  setAlarm(0, 'Ready to Purge! กดค้างปุ่ม Inject บนแผงควบคุมเพื่อฉีดไล่เม็ด', 'ok');
+  showToast('พร้อม Purge แล้ว! กดค้างปุ่ม Inject (กรอบส้ม) บนแผงซ้ายได้เลย');
   refreshAll();
 }
 
-function clearPurgePatty() {
-  state.purgedGrams = 0; state.purgeLevel = 0;
-  showToast('เก็บก้อน Purge เรียบร้อย');
-}
+function clearPurgePatty() { state.purgedGrams = 0; state.purgeLevel = 0; showToast('เก็บก้อน Purge เรียบร้อย'); }
 
 function startCycle() {
   const alerts = [];
@@ -1595,7 +1800,7 @@ function startCycle() {
   if (state.eStop) alerts.push({ msg: 'ติด E-STOP', fn: 'fixInterlock("estop")' });
   if (!state.pumpOn) alerts.push({ msg: 'ปั๊มมอเตอร์ปิดอยู่', fn: 'fixInterlock("pump")' });
   if (!state.gateClosed) alerts.push({ msg: 'ประตูนิรภัยเปิดอยู่', fn: 'fixInterlock("gate")' });
-  if (!state.heaterOn || avgT < r.tempMin - 15) alerts.push({ msg: 'อุณหภูมิกระบอกยังไม่ถึงจุดหลอม', fn: 'fixInterlock("heat")' });
+  if (!state.dryCycle && (!state.heaterOn || avgT < r.tempMin - 15)) alerts.push({ msg: 'อุณหภูมิกระบอกยังไม่ถึงจุดหลอม', fn: 'fixInterlock("heat")' });
   state.interlockAlerts = alerts; renderInterlockCard();
   if (alerts.length) { setAlarm(31, alerts[0].msg, 'maroon'); return; }
 
@@ -1613,7 +1818,7 @@ function stopCycle() {
 }
 
 // =========================================================================
-// 6. 8-STEP CHECKLIST & REAL-TIME FG QUALITY DIAGNOSTIC ENGINE
+// 6. 8-STEP CHECKLIST & REAL-TIME FG QUALITY DIAGNOSTICS
 // =========================================================================
 function evaluateDiagnostics() {
   const r = RESINS[state.resinId], p = state.p;
@@ -1630,59 +1835,29 @@ function evaluateDiagnostics() {
   const issues = [];
   const flags = { shortShot:false, flash:false, sink:false, burn:false, warp:false, drool:false, stick:false };
 
-  if (p.mhClampForce > cs.maxTon) {
-    issues.push({ t: `เกินพิกัดแรงหนีบชุด ${cs.name} (${cs.maxTon} t)`, c: `ตั้งแรงหนีบ ${p.mhClampForce} t เกินความสามารถเครื่อง ให้ลดค่าหรือเปลี่ยนเป็น Two-Platen (250 t)`, scr: 'mold_height', field: 'mhClampForce' });
-  }
-  if (maxInjP > ss.maxPressBar) {
-    issues.push({ t: `แรงดันฉีดเกินพิกัด Screw ${ss.id} (${ss.maxPressBar} bar)`, c: `สกรูขนาด ${ss.label} รับแรงดันสูงสุด ${ss.maxPressBar} bar ให้ลดแรงดันหรือเปลี่ยนเป็นสกรูขนาดเล็กลง`, scr: 'inject', field: 'injPress.0' });
-  }
-  if (shotPct > 85 && p.shotSize > 0) {
-    flags.shortShot = true;
-    issues.push({ t: `Shot Size เกินความจุสกรู ${ss.id} (${shotPct}%)`, c: `น้ำหนักฉีด ${shotWeightG} g ใกล้เต็มความจุ ${ss.maxShotG} g แนะนำเปลี่ยนเป็นสกรูขนาดใหญ่ขึ้น`, scr: 'plast', field: 'shotSize' });
-  }
-  if (maxInjP < r.injPressMin || p.shotSize < 40 || avgT < r.tempMin - 10) {
-    flags.shortShot = true;
-    issues.push({ t: 'Short Shot (ฉีดไม่เต็มเบ้า)', c: 'แรงดันฉีด อุณหภูมิ หรือ Shot Size ต่ำเกินไป', scr: 'inject', field: 'injPress.0' });
-  }
-  if (clampMargin < 0 || maxInjP > r.injPressMax) {
-    flags.flash = true;
-    issues.push({ t: 'Flash / Burr (ครีบเกิน)', c: `แรงหนีบไม่พอ (Margin ${clampMargin} t) หรือแรงดันฉีดสูงเกิน`, scr: 'mold_height', field: 'mhClampForce' });
-  }
-  if (p.holdPress < r.holdPressMin || p.holdTime < 2.0) {
-    flags.sink = true;
-    issues.push({ t: 'Sink Mark (รอยยุบตัว)', c: 'แรงดันย้ำ (Holding Pressure) หรือเวลาย้ำต่ำเกินไป', scr: 'inject', field: 'holdPress' });
-  }
-  if (maxInjV > 90 || p.tempSet[0] > r.tempMax + 15) {
-    flags.burn = true;
-    issues.push({ t: 'Burn Mark (รอยไหม้ดำ)', c: 'ความเร็วฉีดสูงเกิน 90% หรืออุณหภูมิหัวฉีดสูงเกินสเปก', scr: 'inject', field: 'injVel.0' });
-  }
-  if (p.coolTime < r.coolMin || p.ejFwdVel > 85) {
-    flags.warp = true;
-    issues.push({ t: 'Warpage (ชิ้นงานบิดงอ)', c: 'เวลาหล่อเย็นสั้นเกินไปหรือความเร็วเข็มกระทุ้งสูงเกิน', scr: 'inject', field: 'coolTime' });
-  }
-  if (p.suckBack < 2.0 || p.backPress > 22) {
-    flags.drool = true;
-    issues.push({ t: 'Drooling (น้ำพลาสติกย้อย)', c: 'ระยะ Suck Back น้อยเกินไปหรือ Back Pressure สูงเกิน', scr: 'plast', field: 'suckBack' });
-  }
-  if (p.holdPress > r.holdPressMax + 20) {
-    flags.stick = true;
-    issues.push({ t: 'Sticking in Cavity (เสี่ยงติดฝั่งตัวเมีย)', c: 'แรงดันย้ำสูงเกินไปจนชิ้นงานอัดแน่นติดผนัง Cavity', scr: 'inject', field: 'holdPress' });
-  }
+  if (p.mhClampForce > cs.maxTon) issues.push({ t: `เกินพิกัดแรงหนีบชุด ${cs.name} (${cs.maxTon} t)`, c: `ตั้งแรงหนีบ ${p.mhClampForce} t เกินความสามารถเครื่อง`, scr: 'mold_height', field: 'mhClampForce' });
+  if (maxInjP > ss.maxPressBar) issues.push({ t: `แรงดันฉีดเกินพิกัด Screw ${ss.id} (${ss.maxPressBar} bar)`, c: `สกรู ${ss.label} รับแรงดันสูงสุด ${ss.maxPressBar} bar`, scr: 'inject', field: 'injPress.0' });
+  if (shotPct > 85 && p.shotSize > 0) { flags.shortShot = true; issues.push({ t: `Shot Size เกินความจุสกรู ${ss.id} (${shotPct}%)`, c: `น้ำหนักฉีด ${shotWeightG} g ใกล้เต็มความจุ ${ss.maxShotG} g`, scr: 'plast', field: 'shotSize' }); }
+  if (maxInjP < r.injPressMin || p.shotSize < 40 || avgT < r.tempMin - 10) { flags.shortShot = true; issues.push({ t: 'Short Shot (ฉีดไม่เต็มเบ้า)', c: 'แรงดันฉีด อุณหภูมิ หรือ Shot Size ต่ำเกินไป', scr: 'inject', field: 'injPress.0' }); }
+  if (clampMargin < 0 || maxInjP > r.injPressMax) { flags.flash = true; issues.push({ t: 'Flash / Burr (ครีบเกิน)', c: `แรงหนีบไม่พอ (Margin ${clampMargin} t) หรือแรงดันฉีดสูงเกิน`, scr: 'mold_height', field: 'mhClampForce' }); }
+  if (p.holdPress < r.holdPressMin || p.holdTime < 2.0) { flags.sink = true; issues.push({ t: 'Sink Mark (รอยยุบตัว)', c: 'แรงดันย้ำ (Holding) หรือเวลาย้ำต่ำเกินไป', scr: 'inject', field: 'holdPress' }); }
+  if (maxInjV > 90 || p.tempSet[0] > r.tempMax + 15) { flags.burn = true; issues.push({ t: 'Burn Mark (รอยไหม้ดำ)', c: 'ความเร็วฉีดสูงเกิน 90% หรืออุณหภูมิหัวฉีดสูงเกิน', scr: 'inject', field: 'injVel.0' }); }
+  if (p.coolTime < r.coolMin || p.ejFwdVel > 85) { flags.warp = true; issues.push({ t: 'Warpage (ชิ้นงานบิดงอ)', c: 'เวลาหล่อเย็นสั้นเกินไปหรือความเร็วเข็มกระทุ้งสูงเกิน', scr: 'inject', field: 'coolTime' }); }
+  if (p.suckBack < 2.0 || p.backPress > 22) { flags.drool = true; issues.push({ t: 'Drooling (น้ำพลาสติกย้อย)', c: 'ระยะ Suck Back น้อยเกินไปหรือ Back Pressure สูงเกิน', scr: 'plast', field: 'suckBack' }); }
+  if (p.holdPress > r.holdPressMax + 20) { flags.stick = true; issues.push({ t: 'Sticking in Cavity (เสี่ยงติดฝั่งตัวเมีย)', c: 'แรงดันย้ำสูงเกินไปจนชิ้นงานอัดแน่นติดผนัง Cavity', scr: 'inject', field: 'holdPress' }); }
 
   const score = Math.max(0, 100 - issues.length * 18);
   const status = issues.length === 0 ? 'OK' : (issues.length === 1 ? 'MARGINAL' : 'NG');
 
-  // Update Diagnostic UI
   const badge = document.getElementById('diag-badge');
   badge.textContent = status;
-  badge.className = `px-2 py-0.5 rounded-full text-[10px] font-extrabold ${status==='OK'?'bg-emerald-500 text-slate-950':(status==='MARGINAL'?'bg-amber-400 text-slate-950':'bg-rose-500 text-white')}`;
+  badge.className = `px-2 py-0.5 rounded-full text-[9.5px] font-extrabold ${status==='OK'?'bg-emerald-500 text-slate-950':(status==='MARGINAL'?'bg-amber-400 text-slate-950':'bg-rose-500 text-white')}`;
   document.getElementById('diag-score').textContent = score + '%';
-  document.getElementById('diag-score').className = `text-base font-extrabold ${status==='OK'?'text-emerald-400':(status==='MARGINAL'?'text-amber-400':'text-rose-400')}`;
+  document.getElementById('diag-score').className = `text-sm font-extrabold ${status==='OK'?'text-emerald-400':(status==='MARGINAL'?'text-amber-400':'text-rose-400')}`;
   document.getElementById('diag-cycle').textContent = estCycle.toFixed(1) + ' s';
   document.getElementById('diag-cushion').textContent = cushion.toFixed(1) + ' mm';
   document.getElementById('diag-margin').textContent = `${clampMargin>=0?'+':''}${clampMargin} t`;
 
-  // Update FG Part SVG Visual Defects
   const shape = document.getElementById('fg-part-shape');
   shape.setAttribute('d', flags.shortShot ? 'M 35 22 L 118 22 L 112 45 L 122 65 L 105 78 L 35 78 Z' : 'M 35 22 L 145 22 L 145 78 L 35 78 Z');
   shape.setAttribute('fill', status === 'OK' ? '#10b981' : (status === 'MARGINAL' ? '#f59e0b' : '#f43f5e'));
@@ -1692,22 +1867,20 @@ function evaluateDiagnostics() {
   document.getElementById('fg-vis-burn').setAttribute('opacity', flags.burn ? '1' : '0');
   document.getElementById('fg-vis-drool').setAttribute('opacity', flags.drool ? '1' : '0');
   const lbl = document.getElementById('fg-svg-lbl');
-  lbl.textContent = status === 'OK' ? 'FG PASS (ชิ้นงานสมบูรณ์)' : (flags.stick ? '⚠ STICKING IN CAVITY' : `NG RISK (${issues.length} อาการ)`);
+  lbl.textContent = status === 'OK' ? 'FG PASS (สมบูรณ์)' : (flags.stick ? '⚠ STICKING IN CAVITY' : `NG RISK (${issues.length} อาการ)`);
   lbl.setAttribute('fill', status === 'OK' ? '#34d399' : '#fda4af');
 
-  // Render Issues List
   const list = document.getElementById('diag-issues-list');
   if (!issues.length) {
-    list.innerHTML = `<div class="bg-emerald-500/10 border border-emerald-500/40 rounded-xl p-2 text-[11px] text-emerald-300 font-semibold">✓ ค่าพารามิเตอร์ทั้งหมดเหมาะสมสำหรับ ${r.label} พร้อมเดินผลิตชิ้นงาน OK</div>`;
+    list.innerHTML = `<div class="bg-emerald-500/10 border border-emerald-500/40 rounded-xl p-2 text-[10.5px] text-emerald-300 font-semibold">✓ ค่าพารามิเตอร์ทั้งหมดเหมาะสมสำหรับ ${r.label} พร้อมเดินผลิตชิ้นงาน OK</div>`;
   } else {
     list.innerHTML = issues.map(it => `
       <div class="bg-slate-950 border border-rose-500/40 rounded-xl p-2 flex items-center justify-between gap-2">
-        <div class="text-[10.5px]"><div class="font-extrabold text-rose-300">• ${it.t}</div><div class="text-slate-400 text-[9.5px]">${it.c}</div></div>
-        <button onclick="openScreen('${it.scr}','${it.field}')" class="shrink-0 px-2 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[9.5px] font-bold">[ไปแก้ที่หน้า ${SCREEN_NAMES[it.scr].split(' ')[0]}]</button>
+        <div class="text-[10px]"><div class="font-extrabold text-rose-300">• ${it.t}</div><div class="text-slate-400 text-[9px]">${it.c}</div></div>
+        <button onclick="openScreen('${it.scr}','${it.field}')" class="shrink-0 px-2 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[9px] font-bold">[ไปแก้ที่หน้า ${SCREEN_NAMES[it.scr].split(' ')[0]}]</button>
       </div>`).join('');
   }
 
-  // Update 8-Step Setup Checklist Strip
   const steps = [
     { n:'1.Power', ok: state.powerOn && !state.eStop && state.gateClosed, scr:'home' },
     { n:'2.Heat', ok: state.heaterOn && avgT >= r.tempMin - 10, scr:'heating' },
@@ -1721,7 +1894,7 @@ function evaluateDiagnostics() {
   const doneCnt = steps.filter(s => s.ok).length;
   document.getElementById('setup-score-badge').textContent = `${doneCnt}/8 พร้อม`;
   document.getElementById('setup-steps-grid').innerHTML = steps.map(s => `
-    <button onclick="openScreen('${s.scr}')" class="py-1.5 px-1 rounded-lg border text-[9.5px] font-extrabold transition ${s.ok ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-300' : 'bg-slate-950 border-slate-700 text-slate-400 hover:border-sky-400'}">
+    <button onclick="openScreen('${s.scr}')" class="py-1 px-1 rounded-lg border text-[9px] font-extrabold transition ${s.ok ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-300' : 'bg-slate-950 border-slate-700 text-slate-400 hover:border-sky-400'}">
       ${s.ok ? '✓' : '○'} ${s.n}
     </button>`).join('');
 
@@ -1730,25 +1903,25 @@ function evaluateDiagnostics() {
 
 function updateLEDs() {
   ['manual','setup','semi','auto'].forEach(m => {
-    document.getElementById('led-' + m).className = 'led-dot ' + (state.mode === m ? (m==='auto'||m==='semi'?'led-green':'led-red') : '');
+    const el = document.getElementById('led-' + m);
+    if (el) el.className = 'mem-led ' + (state.mode === m ? (m==='auto'||m==='semi'?'green':'red') : '');
   });
-  document.getElementById('led-pump').className = 'led-dot ' + (state.pumpOn ? 'led-green' : '');
-  document.getElementById('led-heat').className = 'led-dot ' + (state.heaterOn ? 'led-red' : '');
+  document.getElementById('led-pump').className = 'mem-led ' + (state.pumpOn ? 'green' : '');
+  document.getElementById('led-heat').className = 'mem-led ' + (state.heaterOn ? 'red' : '');
+  document.getElementById('led-hold').className = 'mem-led ' + (state.holdAssist ? 'amber' : '');
+  document.getElementById('led-dry').className = 'mem-led ' + (state.dryCycle ? 'amber' : '');
 
   document.getElementById('st-mode').textContent = state.mode === 'auto' ? '🔁 Full-Auto' : state.mode === 'semi' ? '↻ Semi-Auto' : state.mode === 'setup' ? '🔧 Setup' : '✋ Manual';
   document.getElementById('st-pump').textContent = state.pumpOn ? '⚙ Pump ON' : '⚙ Pump OFF';
-  document.getElementById('st-pump').className = `px-1.5 py-0.5 rounded-sm font-bold ${state.pumpOn?'bg-emerald-600 text-white':'bg-slate-300 text-slate-700'}`;
+  document.getElementById('st-pump').className = `px-1.5 py-0.2 rounded-[2px] font-bold ${state.pumpOn?'bg-emerald-700 text-white':'bg-slate-300 text-slate-700'}`;
   document.getElementById('st-heat').textContent = state.heaterOn ? '♨ Heat ON' : '♨ Heat OFF';
-  document.getElementById('st-heat').className = `px-1.5 py-0.5 rounded-sm font-bold ${state.heaterOn?'bg-red-600 text-white':'bg-slate-300 text-slate-700'}`;
+  document.getElementById('st-heat').className = `px-1.5 py-0.2 rounded-[2px] font-bold ${state.heaterOn?'bg-red-600 text-white':'bg-slate-300 text-slate-700'}`;
   document.getElementById('st-gate').textContent = state.gateClosed ? '🚪 Gate OK' : '🚪 OPEN!';
-  document.getElementById('st-gate').className = `px-1.5 py-0.5 rounded-sm font-bold ${state.gateClosed?'bg-emerald-600 text-white':'bg-red-600 text-white'}`;
+  document.getElementById('st-gate').className = `px-1.5 py-0.2 rounded-[2px] font-bold ${state.gateClosed?'bg-emerald-700 text-white':'bg-red-600 text-white'}`;
+  document.getElementById('st-dry').classList.toggle('hidden', !state.dryCycle);
 }
 
-function refreshAll() {
-  updateLEDs();
-  renderScreen();
-  evaluateDiagnostics();
-}
+function refreshAll() { updateLEDs(); renderScreen(); evaluateDiagnostics(); }
 
 // =========================================================================
 // 7. 60FPS PHYSICS & SVG ANIMATION LOOP
@@ -1760,7 +1933,6 @@ function tick(now) {
   lastTs = now;
 
   if (state.powerOn && !state.eStop) {
-    // Thermal simulation
     for (let i = 0; i < 6; i++) {
       const tgt = state.heaterOn ? state.p.tempSet[i] : 30;
       const diff = tgt - state.tempAct[i];
@@ -1768,7 +1940,6 @@ function tick(now) {
       state.tempOut[i] = state.heaterOn ? Math.max(0, Math.min(99, Math.round(diff * 2 + 6))) : 0;
     }
 
-    // Auto Mold Height Adjust
     if (state.autoHeightRunning) {
       state.autoHeightT -= dt;
       state.moldPos = 15 + Math.sin(state.autoHeightT * 8) * 12;
@@ -1777,9 +1948,7 @@ function tick(now) {
         setAlarm(4, `Mold Height Auto Adjustment finished successfully (${state.p.mhClampForce.toFixed(1)} t)`, 'ok');
         refreshAll();
       }
-    }
-    // Manual Jogging
-    else if (state.jog && state.pumpOn) {
+    } else if (state.jog && state.pumpOn) {
       const f = state.mode === 'setup' ? 0.35 : 1.0;
       const cf = CLAMP_SPECS[state.clampType].speedFactor;
       const ss = SCREW_SPECS[state.screwSize];
@@ -1812,9 +1981,7 @@ function tick(now) {
           state.screwRpmAct = state.p.screwRpm || 85; state.backPressAct = state.p.backPress || 10;
         } else if (state.holdAssist) state.jog = null;
       }
-    }
-    // Auto / Semi-Auto Cycle
-    else if (state.running && state.pumpOn && state.gateClosed) {
+    } else if (state.running && state.pumpOn && state.gateClosed) {
       state.cycleT += dt; state.phaseT += dt;
       const p = state.p;
       if (state.phase === 'close') {
@@ -1841,9 +2008,7 @@ function tick(now) {
           state.screwPhase = (state.screwPhase + dt * 16) % 20;
           state.screwRpmAct = p.screwRpm || 85; state.actPlastT = Number(Math.max(2.2, state.phaseT + 1.8).toFixed(1));
         } else state.screwRpmAct = 0;
-        if (state.phaseT >= Math.max(1.8, (p.coolTime || 8) * 0.25) && state.screwPos >= tgt - 0.5) {
-          state.phase = 'open'; state.phaseT = 0;
-        }
+        if (state.phaseT >= Math.max(1.8, (p.coolTime || 8) * 0.25) && state.screwPos >= tgt - 0.5) { state.phase = 'open'; state.phaseT = 0; }
       } else if (state.phase === 'open') {
         state.clampForceAct = 0;
         const maxO = Math.max(200, p.moldBwdPos[0] || 355);
@@ -1863,7 +2028,6 @@ function tick(now) {
             state.ejectPos = 0; state.ejDone++;
             if (state.ejDone < Math.max(1, p.ejCount || 1)) state.ejDir = 1;
             else {
-              // Shot Complete -> Log to PDP & OK/NG Counters
               const diag = evaluateDiagnostics();
               if (diag.status === 'OK') state.okCount++; else state.ngCount++;
               document.getElementById('cnt-ok').textContent = state.okCount;
@@ -1872,7 +2036,7 @@ function tick(now) {
               state.lastCycleT = Number((state.cycleT * 2.1).toFixed(1));
               const lastShot = state.pdpRows.length ? state.pdpRows[state.pdpRows.length - 1].shot : 4809;
               state.pdpRows.push({ shot: lastShot + 1, minPos: state.lastCushion, plastT: state.actPlastT, openT: state.actOpenT, closeT: state.actCloseT });
-              if (state.screen === 'pdp' || state.screen === 'home') renderScreen();
+              if (state.screen === 'pdp' || state.screen === 'spc' || state.screen === 'home') renderScreen();
               if (state.mode === 'semi') { state.running = false; state.phase = 'idle'; setAlarm(0, 'Semi-Auto Cycle Finished', 'ok'); updateLEDs(); }
               else { state.phase = 'close'; state.phaseT = 0; state.cycleT = 0; }
             }
@@ -1908,7 +2072,7 @@ function renderMachineSVG() {
   const pTx = (1 - openR) * 68;
   document.getElementById('svg-moving-platen').setAttribute('transform', `translate(${pTx},0)`);
 
-  // 1. Toggle linkage animation
+  // Toggle linkage
   const rearX = 50, movX = 170 + pTx, midX = (rearX + movX) / 2, bend = openR * 22;
   const uY = 72 + bend, lY = 146 - bend, chX = rearX + 16 + (1 - openR) * 42;
   document.getElementById('svg-clamp-rod').setAttribute('x2', chX);
@@ -1922,14 +2086,14 @@ function renderMachineSVG() {
   document.getElementById('tg-l3').setAttribute('x1', chX); document.getElementById('tg-l3').setAttribute('x2', midX); document.getElementById('tg-l3').setAttribute('y2', lY);
   document.getElementById('tg-pl').setAttribute('cx', midX); document.getElementById('tg-pl').setAttribute('cy', lY);
 
-  // 2. Direct Hydraulic Ram animation
+  // Hydraulic
   const hydPistonX = 34 + (1 - openR) * 44;
   document.getElementById('svg-hyd-oil').setAttribute('width', Math.max(8, hydPistonX - 18));
   document.getElementById('svg-hyd-piston').setAttribute('x', hydPistonX);
   document.getElementById('svg-hyd-ram').setAttribute('x', hydPistonX + 16);
   document.getElementById('svg-hyd-ram').setAttribute('width', Math.max(20, movX - (hydPistonX + 16)));
 
-  // 3. Two-Platen Traverse Rod & Half-Nut Lock animation
+  // Two-Platen
   document.getElementById('svg-2p-rod').setAttribute('x2', movX);
   const locked = openR < 0.05;
   document.getElementById('svg-hn-top').setAttribute('fill', locked ? '#10b981' : '#f59e0b');
@@ -1957,7 +2121,6 @@ function renderMachineSVG() {
   const resinCol = RESINS[state.resinId].color;
   document.getElementById('svg-melt-front').setAttribute('fill', resinCol);
 
-  // Rotating Screw & Falling Pellets
   const isPlast = (state.jog === 'plast' && state.pumpOn) || (state.running && state.phase === 'cool_plast' && state.screwRpmAct > 0);
   document.getElementById('svg-screw-flights').setAttribute('transform', `translate(${isPlast ? -(state.screwPhase % 20) * 0.5 : 0},0)`);
   document.getElementById('svg-pellets').setAttribute('opacity', isPlast ? '1' : '0');
@@ -1966,12 +2129,11 @@ function renderMachineSVG() {
     ['pel-1','pel-2','pel-3'].forEach((id, i) => document.getElementById(id).setAttribute('cy', 68 + ((tp + i * 7) % 22)));
   }
 
-  // Manual Air-Purge Stream, Patty & Steam
+  // Air-Purge Stream, Patty & Steam
   const isPurge = state.jog === 'inject' && state.pumpOn && state.screwPos > 0.2;
   const isAirPurge = isPurge && state.nozzlePos > 10;
   const isSprueSquirt = isPurge && state.nozzlePos <= 10 && state.moldPos >= 5;
-  const tipX = 344 + nozTx;
-  const wob = Math.sin(performance.now() / 45) * 3.5;
+  const tipX = 344 + nozTx, wob = Math.sin(performance.now() / 45) * 3.5;
 
   const stEl = document.getElementById('svg-purge-stream');
   stEl.setAttribute('opacity', isAirPurge ? '1' : '0');
@@ -1995,7 +2157,6 @@ function renderMachineSVG() {
   bEl.setAttribute('opacity', isPurge ? '1' : '0');
   if (isPurge) document.getElementById('svg-purge-badge-txt').textContent = isAirPurge ? `🔥 AIR PURGE: ${state.screwPos.toFixed(1)}mm | ${state.injPressAct} bar` : `🔥 MANUAL INJECT: ${state.screwPos.toFixed(1)}mm`;
 
-  // Heaters & HUD
   const avgT = state.tempAct.reduce((a,b)=>a+b,0)/6;
   document.getElementById('svg-barrel-melt').setAttribute('fill', avgT > 240 ? '#ef4444' : (avgT > 160 ? '#f97316' : '#334155'));
   document.getElementById('svg-heaters').setAttribute('fill', !state.heaterOn ? '#475569' : (avgT > 190 ? '#ef4444' : '#f59e0b'));
@@ -2014,24 +2175,20 @@ function renderMachineSVG() {
 let toastT = null;
 function showToast(msg) {
   const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.style.opacity = '1';
-  clearTimeout(toastT);
-  toastT = setTimeout(() => { el.style.opacity = '0'; }, 2600);
+  el.textContent = msg; el.style.opacity = '1';
+  clearTimeout(toastT); toastT = setTimeout(() => { el.style.opacity = '0'; }, 2500);
 }
 
-// =========================================================================
-// 8. INITIALIZE
 // =========================================================================
 // 8. EXPOSE HANDLERS & SAFE INITIALIZE (GITHUB PAGES READY)
 // =========================================================================
 Object.assign(window, {
   selectResin, applyResinTemps, loadBlankSetup, loadRealPhotoPreset, loadOptimalSetup,
-  triggerFastHeat, toggleGate, setClampType, setScrewSize, togglePower, toggleEStop,
-  setMode, togglePump, toggleHeater, startCycle, stopCycle, startAutoMoldHeight,
-  toggleHoldAssist, startJog, stopJog, readyToPurgeOneClick, clearPurgePatty,
-  openScreen, startEdit, numKey, navField, commitEdit, cancelEdit,
-  fixInterlock, renderScreen, renderInterlockCard, refreshAll
+  triggerFastHeat, toggleGate, toggleKeyLabels, toggleDryCycle, triggerLube, adjustMoldHeightStep,
+  setClampType, setScrewSize, togglePower, toggleEStop, setMode, togglePump, toggleHeater,
+  startCycle, stopCycle, startAutoMoldHeight, toggleHoldAssist, startJog, stopJog,
+  readyToPurgeOneClick, clearPurgePatty, openScreen, startEdit, numKey, navField,
+  commitEdit, cancelEdit, fixInterlock, renderScreen, renderInterlockCard, refreshAll, showToast
 });
 
 function initSimulator() {
