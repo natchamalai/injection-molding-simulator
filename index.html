@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Haitian KEBA KePlast Full Setup &amp; Part Quality Diagnostic Simulator (Asset 162150000170)</title>
+<title>Haitian KEBA KePlast 3D Full Setup &amp; Part Quality Diagnostic Simulator (Asset 162150000170)</title>
 <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   body {
@@ -237,9 +238,9 @@
 <header class="shrink-0 bg-slate-950 border-b border-slate-800 px-3 py-1.5 z-40">
   <div class="max-w-[1680px] mx-auto flex flex-wrap items-center justify-between gap-1.5">
     <div class="flex items-center gap-2">
-      <span class="px-2 py-0.5 rounded-lg bg-blue-700 text-white text-[10px] font-extrabold tracking-wide">KEBA KVB</span>
+      <span class="px-2 py-0.5 rounded-lg bg-blue-700 text-white text-[10px] font-extrabold tracking-wide">KEBA KVB • 3D</span>
       <h1 class="text-xs sm:text-sm font-extrabold text-white leading-tight">
-        Haitian KEBA KePlast Simulator (Asset 162150000170)
+        Haitian KEBA KePlast 3D Simulator (Asset 162150000170)
       </h1>
     </div>
 
@@ -345,7 +346,7 @@
                 <button onclick="togglePower()" class="px-3 py-1 rounded bg-emerald-600 text-white text-xs">บิดกุญแจ ON</button>
               </div>
 
-              <!-- Top KePlast Status Bar (Alarm + Mold Filename + EN + 16 Super + Clock + HT) -->
+              <!-- Top KePlast Status Bar -->
               <div id="lcd-alarm-bar" class="keba-alarm-banner px-1.5 py-0.5 flex items-center justify-between gap-1.5 text-[9.5px] font-bold">
                 <div class="flex items-center gap-1.5 truncate">
                   <span class="px-1 rounded-[2px] bg-black/25 font-extrabold">▲ <span id="lcd-alarm-code">4</span></span>
@@ -399,7 +400,7 @@
              SUB-PANEL 2: T9 NUMERIC KEYPAD & D-PAD
         =================================================== -->
         <div class="ht-subpanel flex items-center justify-around gap-3 py-2">
-          <!-- Left: T9 3x4 Keypad inside thin white outline box -->
+          <!-- Left: T9 3x4 Keypad -->
           <div class="border border-slate-300/75 rounded-[3px] p-1 bg-[#1a396c]/60">
             <div class="grid grid-cols-3 gap-1 w-[132px]">
               <button onclick="numKey('7')" class="mem-key py-1 px-1.5 flex items-baseline justify-between"><span class="text-[11px] font-extrabold">7</span><span class="text-[6.5px] font-bold text-slate-700">ABC</span></button>
@@ -417,7 +418,7 @@
             </div>
           </div>
 
-          <!-- Right: Authentic D-Pad Cross + OK (left) & C (right) -->
+          <!-- Right: Authentic D-Pad Cross + OK & C -->
           <div class="flex flex-col items-center gap-1">
             <div class="grid grid-cols-3 gap-1 w-[108px]">
               <div></div>
@@ -440,19 +441,16 @@
           <!-- Top Row: Modes & Aux -->
           <div class="flex flex-wrap items-center justify-between gap-1">
             <div class="flex items-center gap-1 border border-slate-300/60 rounded-[3px] p-0.5 bg-[#19386b]">
-              <!-- Manual -->
               <button id="mk-manual" onclick="setMode('manual')" title="Manual Mode (โหมดแมนนวล)" class="mem-key w-11 h-9 flex flex-col items-center justify-center">
                 <span id="led-manual" class="mem-led"></span>
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10V6a2 2 0 0 0-4 0v8l-1.5-1.5a2 2 0 0 0-2.8 2.8L7 21h9a4 4 0 0 0 4-4v-4a2 2 0 0 0-2-2z"/></svg>
                 <span class="key-micro-lbl text-[6.5px] font-bold leading-none">Manual</span>
               </button>
-              <!-- Semi-Auto -->
               <button id="mk-semi" onclick="setMode('semi')" title="Semi-Auto (กึ่งอัตโนมัติ 1 รอบ)" class="mem-key w-11 h-9 flex flex-col items-center justify-center">
                 <span id="led-semi" class="mem-led"></span>
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
                 <span class="key-micro-lbl text-[6.5px] font-bold leading-none">Semi</span>
               </button>
-              <!-- Full-Auto -->
               <button id="mk-auto" onclick="setMode('auto')" title="Full-Auto (อัตโนมัติต่อเนื่อง)" class="mem-key w-11 h-9 flex flex-col items-center justify-center">
                 <span id="led-auto" class="mem-led"></span>
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
@@ -460,14 +458,12 @@
               </button>
             </div>
 
-            <!-- Mold Setup (Target) -->
             <button id="mk-setup" onclick="setMode('setup')" title="Mold Setup Mode (โหมดขึ้นแม่พิมพ์ช้า)" class="mem-key w-11 h-9 flex flex-col items-center justify-center">
               <span id="led-setup" class="mem-led"></span>
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
               <span class="key-micro-lbl text-[6.5px] font-bold leading-none">Setup</span>
             </button>
 
-            <!-- Auto Mold Height + Hold Assist + Lube -->
             <div class="flex items-center gap-1 border border-slate-300/60 rounded-[3px] p-0.5 bg-[#19386b]">
               <button onclick="startAutoMoldHeight()" title="Auto Mold Height Adjust (ปรับความหนาแม่พิมพ์อัตโนมัติ)" class="mem-key w-11 h-9 flex flex-col items-center justify-center">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="6"/><line x1="12" y1="9" x2="12" y2="15"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
@@ -485,11 +481,9 @@
             </div>
           </div>
 
-          <!-- Lower Membrane Matrix: Left (3x4 Clamp/Eject/Core) + Right (Inject/Heat/Pump) -->
+          <!-- Lower Membrane Matrix -->
           <div class="grid grid-cols-12 gap-1.5 items-start">
-            <!-- Left 3x4 Grid -->
             <div class="col-span-6 grid grid-cols-4 gap-1 border border-slate-300/60 rounded-[3px] p-1 bg-[#19386b]">
-              <!-- Row 1: Mold Open, Mold Close, Core A In, Core A Out -->
               <button id="jog-moldOpen" onpointerdown="startJog('moldOpen',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" title="Mold Open (เปิดแม่พิมพ์)" class="mem-key h-9 flex flex-col items-center justify-center">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="4" height="14"/><rect x="17" y="5" width="4" height="14"/><path d="M14 12H9m0 0l2-2m-2 2l2 2"/></svg>
                 <span class="key-micro-lbl text-[6px] font-bold leading-none">Open</span>
@@ -507,7 +501,6 @@
                 <span class="key-micro-lbl text-[6px] font-bold leading-none">CoreA</span>
               </button>
 
-              <!-- Row 2: Eject Bwd, Eject Fwd, Core B In, Core B Out -->
               <button id="jog-ejectBwd" onpointerdown="startJog('ejectBwd',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" title="Ejector Backward (ดึงเข็มกระทุ้งกลับ)" class="mem-key h-9 flex flex-col items-center justify-center">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="5" x2="19" y2="19"/><path d="M15 12H5m0 0l3-3m-3 3l3 3"/></svg>
                 <span class="key-micro-lbl text-[6px] font-bold leading-none">EjBwd</span>
@@ -525,7 +518,6 @@
                 <span class="key-micro-lbl text-[6px] font-bold leading-none">CoreB</span>
               </button>
 
-              <!-- Row 3: Mold Height Thin, Mold Height Thick, Air Blast 1, Air Blast 2 -->
               <button onclick="adjustMoldHeightStep(-5)" title="Mold Height Thin (ลดความหนาแม่พิมพ์)" class="mem-key h-9 flex flex-col items-center justify-center">
                 <span class="text-[8.5px] font-black leading-none">→|←</span>
                 <span class="key-micro-lbl text-[6px] font-bold leading-none">MH-</span>
@@ -544,9 +536,7 @@
               </button>
             </div>
 
-            <!-- Right Grid: Injection Unit (5 keys) + Bottom (Heater, Pump, Reset, Dry) -->
             <div class="col-span-6 flex flex-col gap-1.5">
-              <!-- Row 1: 5 Injection Unit Keys -->
               <div class="grid grid-cols-5 gap-1 border border-slate-300/60 rounded-[3px] p-1 bg-[#19386b]">
                 <button id="jog-inject" onpointerdown="startJog('inject',event)" onpointerup="stopJog()" onpointerleave="stopJog()" onpointercancel="stopJog()" title="Inject / Air Purge (กดค้างเพื่อฉีดไล่เม็ด)" class="mem-key h-10 flex flex-col items-center justify-center">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3,12 9,8 9,16"/><line x1="9" y1="12" x2="21" y2="12"/><path d="M16 9l-3 3 3 3"/></svg>
@@ -570,7 +560,6 @@
                 </button>
               </div>
 
-              <!-- Row 2: Heater + Pump (left) | Reset Alarm + Dry Cycle (right) -->
               <div class="flex items-center justify-between gap-1.5">
                 <div class="grid grid-cols-2 gap-1 border border-slate-300/60 rounded-[3px] p-1 bg-[#19386b] flex-1">
                   <button id="mk-heat" onclick="toggleHeater()" title="Barrel Heater ON/OFF (เปิด/ปิดฮีตเตอร์)" class="mem-key h-10 flex flex-col items-center justify-center">
@@ -605,13 +594,11 @@
         =================================================== -->
         <div class="ht-subpanel-hw">
           <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-            <!-- 1. Metallic Key Switch ON/OFF -->
             <div id="hw-key-wrap" onclick="togglePower()" class="hw-key-on flex flex-col items-center cursor-pointer" title="Key Switch ON / OFF">
               <div class="text-[8px] font-extrabold text-slate-200 tracking-wider mb-0.5">ON &nbsp; OFF</div>
               <div class="hw-key-cyl"><div class="hw-key-slot"></div></div>
             </div>
 
-            <!-- 2. Black Selector Cap (Toggles Safety Gate) -->
             <div onclick="toggleGate()" class="flex flex-col items-center cursor-pointer" title="สลับประตูนิรภัย (Safety Gate)">
               <div class="text-[8px] font-bold text-slate-300 mb-0.5">GATE</div>
               <div class="w-7 h-7 rounded-full bg-slate-900 border-2 border-slate-500 flex items-center justify-center shadow">
@@ -619,7 +606,6 @@
               </div>
             </div>
 
-            <!-- 3. Twin Start / Stop Pushbutton -->
             <div class="flex flex-col items-center">
               <div class="flex items-center gap-4 text-[9px] font-black text-white mb-0.5"><span>▶</span><span>☐</span></div>
               <div class="flex bg-black p-0.5 rounded-[3px] border border-slate-500 shadow">
@@ -632,7 +618,6 @@
               </div>
             </div>
 
-            <!-- 4. Twin Round Black Pushbuttons (Mold Close / Open) -->
             <div class="flex items-center gap-2.5">
               <div class="flex flex-col items-center">
                 <span class="text-[9px] font-extrabold text-white mb-0.5">←|</span>
@@ -644,7 +629,6 @@
               </div>
             </div>
 
-            <!-- 5. Large 3D Red Mushroom E-STOP on Yellow Collar -->
             <div id="hw-estop-wrap" onclick="toggleEStop()" class="estop-collar" title="Emergency Stop (ปุ่มหยุดฉุกเฉิน)">
               <div class="estop-mushroom"></div>
             </div>
@@ -659,11 +643,11 @@
   </section>
 
   <!-- =======================================================
-       RIGHT PANE (6 cols): STICKY MACHINE SVG + SCROLLABLE DIAGNOSTICS
+       RIGHT PANE (6 cols): STICKY 3D MACHINE + SCROLLABLE DIAGNOSTICS
   ======================================================= -->
   <section class="lg:col-span-6 flex flex-col min-h-0 gap-2 lg:overflow-hidden">
 
-    <!-- 1. STICKY TOP: LIVE ANIMATED INJECTION MOLDING MACHINE -->
+    <!-- 1. STICKY TOP: REALISTIC 3D INJECTION MOLDING MACHINE (THREE.JS) -->
     <div class="shrink-0 bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
       <div class="bg-slate-950/90 border-b border-slate-800 px-3 py-1.5 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
@@ -673,167 +657,45 @@
         <span id="sim-phase-lbl" class="px-2 py-0.5 rounded-full bg-sky-600/25 border border-sky-500/40 text-sky-300 text-[10px] font-extrabold">IDLE</span>
       </div>
 
-      <div class="bg-[#09101d] p-1">
-        <svg viewBox="0 0 660 220" class="w-full h-auto max-h-[210px] mx-auto block">
-          <defs>
-            <linearGradient id="g-metal" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#94a3b8"/><stop offset="50%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/>
-            </linearGradient>
-            <linearGradient id="g-platen" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#334155"/><stop offset="50%" stop-color="#64748b"/><stop offset="100%" stop-color="#1e293b"/>
-            </linearGradient>
-            <linearGradient id="g-hyd-oil" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#38bdf8"/>
-            </linearGradient>
-          </defs>
-          <rect x="0" y="0" width="660" height="220" fill="#09101d"/>
-          <g stroke="#1e293b" stroke-width="0.6" opacity="0.55">
-            <line x1="0" y1="55" x2="660" y2="55"/><line x1="0" y1="110" x2="660" y2="110"/><line x1="0" y1="165" x2="660" y2="165"/>
-            <line x1="110" y1="0" x2="110" y2="220"/><line x1="220" y1="0" x2="220" y2="220"/><line x1="330" y1="0" x2="330" y2="220"/><line x1="440" y1="0" x2="440" y2="220"/><line x1="550" y1="0" x2="550" y2="220"/>
-          </g>
+      <!-- 3D WebGL Viewport (Bright Studio + Realistic PBR Metals) -->
+      <div id="machine-3d-wrap" class="relative bg-[#eef2f6] w-full h-[215px] xl:h-[245px] overflow-hidden select-none cursor-grab active:cursor-grabbing">
+        <canvas id="machine-3d-canvas" class="w-full h-full block"></canvas>
 
-          <!-- Machine Base & FG Conveyor -->
-          <rect x="14" y="182" width="632" height="26" rx="4" fill="#1e3a8a" stroke="#3b82f6" stroke-width="1"/>
-          <rect x="200" y="182" width="115" height="26" fill="#060a12"/>
-          <line x1="202" y1="202" x2="313" y2="202" stroke="#10b981" stroke-width="2" stroke-dasharray="5,3"/>
-          <text x="257" y="196" text-anchor="middle" font-size="8" font-weight="800" fill="#34d399">FG CONVEYOR</text>
+        <!-- Camera Preset Buttons -->
+        <div class="absolute top-2 left-2 flex flex-wrap gap-1 z-10">
+          <button id="cam-overview" onclick="setCamPreset('overview')" class="px-2 py-0.5 rounded-lg bg-sky-600 text-white text-[9.5px] font-bold shadow">มุมมองรวม (3D)</button>
+          <button id="cam-mold" onclick="setCamPreset('mold')" class="px-2 py-0.5 rounded-lg bg-slate-900/80 text-slate-100 hover:bg-slate-800 text-[9.5px] font-bold shadow">ซูมแม่พิมพ์ (Mold)</button>
+          <button id="cam-screw" onclick="setCamPreset('screw')" class="px-2 py-0.5 rounded-lg bg-slate-900/80 text-slate-100 hover:bg-slate-800 text-[9.5px] font-bold shadow">ซูมสกรู (Screw)</button>
+          <button id="cam-hopper" onclick="setCamPreset('hopper')" class="px-2 py-0.5 rounded-lg bg-slate-900/80 text-slate-100 hover:bg-slate-800 text-[9.5px] font-bold shadow">ซูม Hopper &amp; หลอมเม็ด</button>
+          <button id="cam-side" onclick="setCamPreset('side')" class="px-2 py-0.5 rounded-lg bg-slate-900/80 text-slate-100 hover:bg-slate-800 text-[9.5px] font-bold shadow">ด้านข้าง (Side)</button>
+        </div>
 
-          <!-- Tie Bars -->
-          <rect id="svg-tie-top" x="42" y="52" width="296" height="7" rx="2" fill="url(#g-metal)"/>
-          <rect id="svg-tie-bot" x="42" y="160" width="296" height="7" rx="2" fill="url(#g-metal)"/>
+        <!-- X-Ray Cutaway Toggle -->
+        <button id="btn-xray" onclick="toggleCutaway3D()" class="absolute top-2 right-2 z-10 px-2.5 py-0.5 rounded-lg bg-amber-500 text-slate-950 text-[9.5px] font-extrabold shadow hover:bg-amber-400">
+          🔍 ผ่าครึ่ง X-Ray: ON
+        </button>
 
-          <!-- CLAMP 1: 5-POINT TOGGLE -->
-          <g id="svg-clamp-toggle">
-            <rect x="30" y="44" width="20" height="138" rx="3" fill="url(#g-platen)" stroke="#94a3b8" stroke-width="1"/>
-            <rect x="6" y="98" width="24" height="22" rx="3" fill="#0284c7" stroke="#38bdf8" stroke-width="1"/>
-            <line id="svg-clamp-rod" x1="30" y1="109" x2="84" y2="109" stroke="#cbd5e1" stroke-width="5"/>
-            <rect id="svg-crosshead" x="78" y="98" width="11" height="22" rx="2" fill="#38bdf8"/>
-            <g stroke="#94a3b8" stroke-width="5" stroke-linecap="round">
-              <line id="tg-u1" x1="50" y1="72" x2="110" y2="85"/><line id="tg-u2" x1="110" y1="85" x2="170" y2="72"/>
-              <line id="tg-u3" x1="84" y1="102" x2="110" y2="85" stroke="#38bdf8" stroke-width="3"/>
-              <line id="tg-l1" x1="50" y1="146" x2="110" y2="133"/><line id="tg-l2" x1="110" y1="133" x2="170" y2="146"/>
-              <line id="tg-l3" x1="84" y1="116" x2="110" y2="133" stroke="#38bdf8" stroke-width="3"/>
-            </g>
-            <circle id="tg-pu" cx="110" cy="85" r="3.5" fill="#0ea5e9" stroke="#fff" stroke-width="1"/>
-            <circle id="tg-pl" cx="110" cy="133" r="3.5" fill="#0ea5e9" stroke="#fff" stroke-width="1"/>
-            <text x="108" y="36" text-anchor="middle" font-size="8" font-weight="800" fill="#38bdf8">5-POINT TOGGLE</text>
-          </g>
+        <!-- Dynamic 3D Status Badges (Safety Gate / Air-Purge) -->
+        <div id="badge-3d-gate" class="hidden absolute top-10 left-1/2 -translate-x-1/2 z-10 px-3 py-1 rounded-lg bg-rose-600/95 border border-rose-300 text-white text-[10px] font-extrabold shadow-lg pointer-events-none">
+          🚪 SAFETY GATE OPEN — ประตูนิรภัยเปิดอยู่
+        </div>
+        <div id="badge-3d-purge" class="hidden absolute bottom-7 right-2 z-10 px-2.5 py-0.5 rounded-lg bg-orange-600/95 border border-amber-300 text-white text-[9.5px] font-extrabold shadow pointer-events-none">
+          🔥 AIR PURGING...
+        </div>
 
-          <!-- CLAMP 2: DIRECT HYDRAULIC -->
-          <g id="svg-clamp-hydraulic" class="hidden">
-            <rect x="14" y="66" width="88" height="86" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
-            <rect id="svg-hyd-oil" x="18" y="72" width="44" height="74" rx="3" fill="url(#g-hyd-oil)" opacity="0.7"/>
-            <rect id="svg-hyd-piston" x="58" y="70" width="16" height="78" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>
-            <rect id="svg-hyd-ram" x="74" y="95" width="96" height="28" rx="2" fill="url(#g-metal)" stroke="#cbd5e1" stroke-width="1"/>
-            <text x="90" y="36" text-anchor="middle" font-size="8" font-weight="800" fill="#38bdf8">DIRECT HYDRAULIC RAM</text>
-          </g>
+        <!-- Orbit Hint -->
+        <div class="absolute bottom-1.5 left-2 px-2 py-0.5 rounded bg-slate-900/75 text-slate-100 text-[9px] font-semibold pointer-events-none">
+          🖱️ คลิกซ้ายลากเพื่อหมุน 360° • เลื่อนลูกกลิ้งเพื่อซูม
+        </div>
 
-          <!-- CLAMP 3: TWO-PLATEN -->
-          <g id="svg-clamp-two-platen" class="hidden">
-            <rect x="86" y="169" width="84" height="10" rx="2" fill="#0284c7" stroke="#38bdf8" stroke-width="1"/>
-            <line id="svg-2p-rod" x1="170" y1="174" x2="170" y2="174" stroke="#cbd5e1" stroke-width="4"/>
-            <rect x="336" y="45" width="18" height="20" rx="2" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1"/>
-            <rect x="336" y="153" width="18" height="20" rx="2" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1"/>
-            <text x="155" y="36" text-anchor="middle" font-size="8" font-weight="800" fill="#38bdf8">TWO-PLATEN (HALF-NUT LOCK)</text>
-          </g>
-
-          <!-- MOVING PLATEN + CORE (B-SIDE) + 3 EJECTOR PINS -->
-          <g id="svg-moving-platen" transform="translate(0,0)">
-            <rect x="170" y="44" width="22" height="138" rx="3" fill="url(#g-platen)" stroke="#94a3b8" stroke-width="1"/>
-            <g id="svg-2p-halfnuts" class="hidden">
-              <rect id="svg-hn-top" x="163" y="46" width="14" height="18" rx="2" fill="#f59e0b" stroke="#fef08a" stroke-width="1"/>
-              <rect id="svg-hn-bot" x="163" y="154" width="14" height="18" rx="2" fill="#f59e0b" stroke="#fef08a" stroke-width="1"/>
-            </g>
-            <g id="svg-ejector-asm" transform="translate(0,0)">
-              <rect x="154" y="100" width="16" height="18" rx="2" fill="#f59e0b"/>
-              <rect x="188" y="87" width="6" height="44" fill="#fbbf24"/>
-              <line x1="194" y1="93" x2="228" y2="93" stroke="#fde047" stroke-width="2.2"/>
-              <line x1="194" y1="109" x2="228" y2="109" stroke="#fde047" stroke-width="2.2"/>
-              <line x1="194" y1="125" x2="228" y2="125" stroke="#fde047" stroke-width="2.2"/>
-            </g>
-            <path d="M 192 70 L 226 70 L 226 88 L 240 88 L 240 130 L 226 130 L 226 148 L 192 148 Z" fill="#64748b" stroke="#cbd5e1" stroke-width="1.2"/>
-            <text x="209" y="64" text-anchor="middle" font-size="8" font-weight="800" fill="#93c5fd">CORE (B)</text>
-            <g id="svg-part-core" opacity="0" transform="translate(0,0)">
-              <path id="svg-part-path" d="M 226 82 L 246 82 L 246 136 L 226 136 L 226 127 L 240 127 L 240 91 L 226 91 Z" fill="#10b981" stroke="#064e3b" stroke-width="1"/>
-              <rect x="246" y="106" width="28" height="6" fill="#10b981"/>
-            </g>
-          </g>
-
-          <!-- STATIONARY PLATEN + CAVITY (A-SIDE) -->
-          <g>
-            <rect x="322" y="44" width="22" height="138" rx="3" fill="url(#g-platen)" stroke="#94a3b8" stroke-width="1"/>
-            <path d="M 294 70 L 322 70 L 322 148 L 294 148 L 294 136 L 308 136 L 308 82 L 294 82 Z" fill="#475569" stroke="#cbd5e1" stroke-width="1.2"/>
-            <rect x="308" y="106" width="36" height="6" fill="#1e293b"/>
-            <text x="308" y="64" text-anchor="middle" font-size="8" font-weight="800" fill="#cbd5e1">CAVITY (A)</text>
-          </g>
-
-          <!-- Falling FG Part -->
-          <g id="svg-falling-part" opacity="0">
-            <path d="M -7 -16 L 7 -16 L 7 16 L -7 16 L -7 9 L 2 9 L 2 -9 L -7 -9 Z" fill="#10b981" stroke="#064e3b" stroke-width="1"/>
-          </g>
-
-          <!-- MOVABLE INJECTION UNIT -->
-          <g id="svg-inj-carriage" transform="translate(0,0)">
-            <polygon points="528,16 584,16 566,68 546,68" fill="#334155" stroke="#94a3b8" stroke-width="1.2"/>
-            <polygon points="535,24 577,24 564,62 548,62" fill="#eab308" opacity="0.85"/>
-            <g id="svg-pellets" opacity="0">
-              <circle id="pel-1" cx="554" cy="70" r="2.2" fill="#fde047"/>
-              <circle id="pel-2" cx="558" cy="76" r="2.2" fill="#facc15"/>
-              <circle id="pel-3" cx="552" cy="82" r="2.2" fill="#fde047"/>
-            </g>
-            <polygon points="344,105 374,94 374,124 344,113" fill="#64748b" stroke="#cbd5e1" stroke-width="1"/>
-            <g id="svg-screw-scale-group" transform="translate(0,0)">
-              <rect x="374" y="89" width="214" height="40" rx="3" fill="url(#g-metal)" stroke="#94a3b8" stroke-width="1"/>
-              <rect id="svg-barrel-melt" x="374" y="97" width="208" height="24" fill="#334155"/>
-              <rect id="svg-melt-front" x="374" y="98" width="40" height="22" fill="#f97316" opacity="0.9"/>
-              <g id="svg-heaters" fill="#475569">
-                <rect x="380" y="83" width="26" height="5" rx="1"/><rect x="380" y="130" width="26" height="5" rx="1"/>
-                <rect x="412" y="83" width="26" height="5" rx="1"/><rect x="412" y="130" width="26" height="5" rx="1"/>
-                <rect x="444" y="83" width="26" height="5" rx="1"/><rect x="444" y="130" width="26" height="5" rx="1"/>
-                <rect x="476" y="83" width="26" height="5" rx="1"/><rect x="476" y="130" width="26" height="5" rx="1"/>
-                <rect x="508" y="83" width="26" height="5" rx="1"/><rect x="508" y="130" width="26" height="5" rx="1"/>
-                <rect x="540" y="83" width="26" height="5" rx="1"/><rect x="540" y="130" width="26" height="5" rx="1"/>
-              </g>
-              <g id="svg-screw" transform="translate(0,0)">
-                <polygon points="376,109 390,99 390,119" fill="#e2e8f0"/>
-                <rect x="390" y="101" width="182" height="16" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
-                <g id="svg-screw-flights" stroke="#334155" stroke-width="2.2">
-                  <line x1="402" y1="99" x2="412" y2="119"/><line x1="422" y1="99" x2="432" y2="119"/>
-                  <line x1="442" y1="99" x2="452" y2="119"/><line x1="462" y1="99" x2="472" y2="119"/>
-                  <line x1="482" y1="99" x2="492" y2="119"/><line x1="502" y1="99" x2="512" y2="119"/>
-                  <line x1="522" y1="99" x2="532" y2="119"/><line x1="542" y1="99" x2="552" y2="119"/>
-                </g>
-              </g>
-            </g>
-            <text id="svg-screw-lbl" x="480" y="150" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fbbf24">Screw B (Ø36 mm)</text>
-            <rect x="588" y="91" width="54" height="36" rx="5" fill="#1d4282" stroke="#60a5fa" stroke-width="1"/>
-            <text x="615" y="112" text-anchor="middle" font-size="8.5" font-weight="800" fill="#dbeafe">SERVO</text>
-          </g>
-
-          <!-- MANUAL AIR-PURGE STREAM, PATTY & STEAM -->
-          <g id="svg-purge-group">
-            <rect x="348" y="175" width="44" height="5" rx="1" fill="#475569" stroke="#94a3b8" stroke-width="0.8"/>
-            <g id="svg-purge-patty" opacity="0">
-              <ellipse id="svg-patty-base" cx="370" cy="173" rx="12" ry="4" fill="#fb923c" stroke="#b45309" stroke-width="1"/>
-              <path d="M 360 172 Q 370 163 380 172" fill="none" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>
-            </g>
-            <path id="svg-purge-stream" d="M 380 109 Q 368 112 368 172" fill="none" stroke="#fb923c" stroke-width="4.5" stroke-linecap="round" opacity="0"/>
-            <path id="svg-sprue-squirt" d="M 308 109 Q 282 115 276 176" fill="none" stroke="#fb923c" stroke-width="4" stroke-linecap="round" opacity="0"/>
-            <g id="svg-purge-vapor" opacity="0" stroke="#e2e8f0" stroke-width="1.2" fill="none" stroke-linecap="round">
-              <path d="M 364 162 Q 360 154 365 146"/><path d="M 372 160 Q 376 150 371 142"/><path d="M 378 164 Q 382 156 377 148"/>
-            </g>
-            <g id="svg-purge-badge" opacity="0">
-              <rect x="336" y="12" width="182" height="20" rx="4" fill="#ea580c" stroke="#fed7aa" stroke-width="1"/>
-              <text id="svg-purge-badge-txt" x="427" y="25" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">🔥 AIR PURGING...</text>
-            </g>
-          </g>
-
-          <!-- Safety Gate Open Overlay -->
-          <g id="svg-gate-overlay" opacity="0">
-            <rect x="170" y="30" width="176" height="148" fill="rgba(239,68,68,0.14)" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,4"/>
-            <text x="258" y="24" text-anchor="middle" font-size="9" font-weight="800" fill="#f87171">🚪 SAFETY GATE OPEN</text>
-          </g>
-        </svg>
+        <!-- Thermal Melting Zone Legend -->
+        <div class="absolute bottom-1.5 right-2 px-2 py-0.5 rounded bg-slate-900/80 text-slate-100 text-[8.5px] font-semibold flex items-center gap-1.5 pointer-events-none">
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#e8e3d5] inline-block"></span>เม็ดแข็ง (Feed)</span>
+          <span class="text-slate-400">→</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>ปั่น/เริ่มหลอม</span>
+          <span class="text-slate-400">→</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>หลอมเหลว (Melt)</span>
+        </div>
       </div>
 
       <!-- Air-Purge Action Bar & Telemetry -->
@@ -926,28 +788,28 @@ const CLAMP_SPECS = {
 };
 
 const SCREW_SPECS = {
-  A: { id: 'A', dia: 28, maxPressBar: 195, maxShotG: 85, gPerMm: 0.28, scaleY: 0.78, label: 'A (Ø28 mm)' },
+  A: { id: 'A', dia: 28, maxPressBar: 195, maxShotG: 85, gPerMm: 0.28, scaleY: 0.82, label: 'A (Ø28 mm)' },
   B: { id: 'B', dia: 36, maxPressBar: 175, maxShotG: 145, gPerMm: 0.46, scaleY: 1.00, label: 'B (Ø36 mm)' },
-  C: { id: 'C', dia: 45, maxPressBar: 145, maxShotG: 230, gPerMm: 0.72, scaleY: 1.24, label: 'C (Ø45 mm)' }
+  C: { id: 'C', dia: 45, maxPressBar: 145, maxShotG: 230, gPerMm: 0.72, scaleY: 1.22, label: 'C (Ø45 mm)' }
 };
 
 const RESINS = {
   PP: {
-    id: 'PP', label: 'PP Cover', color: '#fef3c7',
+    id: 'PP', label: 'PP Cover', color: '#fef3c7', hex: 0x38bdf8,
     tempMin: 190, tempMax: 225, tempIdeal: [210, 210, 205, 200, 195, 185],
     injPressMin: 55, injPressMax: 120, injPressIdeal: [80, 90, 80, 65],
     injVelIdeal: [50, 70, 55, 30], holdPressMin: 35, holdPressMax: 85, holdPressIdeal: 55, holdTimeIdeal: 3.5,
     coolMin: 6, coolIdeal: 10.0, reqClamp: 95, shotIdeal: 85.0, vpIdeal: 20.0
   },
   ABS: {
-    id: 'ABS', label: 'ABS Housing', color: '#fb923c',
+    id: 'ABS', label: 'ABS Housing', color: '#fb923c', hex: 0x10b981,
     tempMin: 215, tempMax: 245, tempIdeal: [230, 230, 225, 220, 215, 205],
     injPressMin: 65, injPressMax: 135, injPressIdeal: [90, 100, 90, 75],
     injVelIdeal: [50, 65, 50, 30], holdPressMin: 45, holdPressMax: 95, holdPressIdeal: 65, holdTimeIdeal: 4.5,
     coolMin: 8, coolIdeal: 12.0, reqClamp: 115, shotIdeal: 90.0, vpIdeal: 22.0
   },
   PC: {
-    id: 'PC', label: 'PC Bracket', color: '#bae6fd',
+    id: 'PC', label: 'PC Bracket', color: '#bae6fd', hex: 0xa78bfa,
     tempMin: 270, tempMax: 305, tempIdeal: [295, 295, 290, 285, 280, 265],
     injPressMin: 85, injPressMax: 155, injPressIdeal: [110, 125, 110, 90],
     injVelIdeal: [40, 55, 45, 25], holdPressMin: 60, holdPressMax: 110, holdPressIdeal: 80, holdTimeIdeal: 5.5,
@@ -1025,8 +887,7 @@ const state = {
 
   partOnCore: false,
   partFalling: false,
-  fallX: 246,
-  fallY: 109,
+  fallProgress: 0.0,
   ejDone: 0,
   ejDir: 1,
   shotsActual: 9617,
@@ -1499,8 +1360,7 @@ function renderScreen() {
 function toggleKeyLabels() {
   state.showLabels = !state.showLabels;
   document.getElementById('keba-panel-root').classList.toggle('labels-off', !state.showLabels);
-  const b = document.getElementById('btn-labels-toggle');
-  b.textContent = `🏷️ ป้ายชื่อปุ่ม: ${state.showLabels ? 'ON' : 'OFF'}`;
+  document.getElementById('btn-labels-toggle').textContent = `🏷️ ป้ายชื่อปุ่ม: ${state.showLabels ? 'ON' : 'OFF'}`;
 }
 
 function toggleDryCycle() {
@@ -1528,20 +1388,9 @@ function setClampType(t) {
     if (b) b.className = k === t
       ? 'px-2 py-0.5 rounded-lg text-[10px] font-bold bg-sky-600 text-white transition'
       : 'px-2 py-0.5 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition';
-    const g = document.getElementById('svg-clamp-' + k);
-    if (g) g.classList.toggle('hidden', k !== t);
   });
-  const hn = document.getElementById('svg-2p-halfnuts');
-  if (hn) hn.classList.toggle('hidden', t !== 'two-platen');
-  const tieTop = document.getElementById('svg-tie-top'), tieBot = document.getElementById('svg-tie-bot');
-  if (t === 'two-platen') {
-    tieTop.setAttribute('x', '110'); tieTop.setAttribute('width', '238');
-    tieBot.setAttribute('x', '110'); tieBot.setAttribute('width', '238');
-  } else {
-    tieTop.setAttribute('x', '42'); tieTop.setAttribute('width', '296');
-    tieBot.setAttribute('x', '42'); tieBot.setAttribute('width', '296');
-  }
   updateHardwareSpecUI();
+  update3DHardwareConfig();
   refreshAll();
 }
 
@@ -1553,12 +1402,8 @@ function setScrewSize(s) {
       ? 'px-2 py-0.5 rounded-lg text-[10px] font-bold bg-amber-500 text-slate-950 transition'
       : 'px-2 py-0.5 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition';
   });
-  const sc = SCREW_SPECS[s].scaleY;
-  const grp = document.getElementById('svg-screw-scale-group');
-  if (grp) grp.setAttribute('transform', `translate(0, ${109 * (1 - sc)}) scale(1, ${sc})`);
-  const lbl = document.getElementById('svg-screw-lbl');
-  if (lbl) lbl.textContent = `Screw ${SCREW_SPECS[s].label}`;
   updateHardwareSpecUI();
+  update3DHardwareConfig();
   refreshAll();
 }
 
@@ -1623,6 +1468,7 @@ function loadOptimalSetup() {
   state.p.coolTime = r.coolIdeal; state.p.shotSize = r.shotIdeal; state.p.suckBack = 6.0; state.p.backPress = 10;
   state.screwPos = r.shotIdeal; state.nozzlePos = 0.0;
   state.interlockAlerts = []; renderInterlockCard();
+  document.getElementById('badge-3d-gate').classList.add('hidden');
   setAlarm(0, `Optimal OK Setup Loaded (${r.label})`, 'ok');
   refreshAll();
 }
@@ -1668,7 +1514,7 @@ function toggleEStop() {
 
 function toggleGate() {
   state.gateClosed = !state.gateClosed;
-  document.getElementById('svg-gate-overlay').setAttribute('opacity', state.gateClosed ? '0' : '1');
+  document.getElementById('badge-3d-gate').classList.toggle('hidden', state.gateClosed);
   const b = document.getElementById('btn-gate-top');
   b.textContent = state.gateClosed ? '🚪 ประตูนิรภัย: ปิด' : '🚪 ประตูนิรภัย: เปิด!';
   b.className = state.gateClosed
@@ -1785,6 +1631,7 @@ function readyToPurgeOneClick() {
   state.nozzlePos = 45.0; state.screwPos = 80.0;
   state.interlockAlerts = []; renderInterlockCard();
   document.getElementById('jog-inject').classList.add('purge-ready');
+  setCamPreset('screw');
   setAlarm(0, 'Ready to Purge! กดค้างปุ่ม Inject บนแผงควบคุมเพื่อฉีดไล่เม็ด', 'ok');
   showToast('พร้อม Purge แล้ว! กดค้างปุ่ม Inject (กรอบส้ม) บนแผงซ้ายได้เลย');
   refreshAll();
@@ -1848,6 +1695,7 @@ function evaluateDiagnostics() {
 
   const score = Math.max(0, 100 - issues.length * 18);
   const status = issues.length === 0 ? 'OK' : (issues.length === 1 ? 'MARGINAL' : 'NG');
+  sim3D.lastDiagFlags = flags;
 
   const badge = document.getElementById('diag-badge');
   badge.textContent = status;
@@ -1924,7 +1772,727 @@ function updateLEDs() {
 function refreshAll() { updateLEDs(); renderScreen(); evaluateDiagnostics(); }
 
 // =========================================================================
-// 7. 60FPS PHYSICS & SVG ANIMATION LOOP
+// 7. REALISTIC 3D WEBGL INJECTION MOLDING MACHINE (THREE.JS + LIGHT STUDIO)
+// =========================================================================
+const sim3D = {
+  ready: false,
+  cutaway: true,
+  lastDiagFlags: {},
+  scene: null, camera: null, renderer: null,
+  camYaw: 0.40, camPitch: 0.24, camDist: 14.5,
+  camYawGoal: 0.40, camPitchGoal: 0.24, camDistGoal: 14.5,
+  camTarget: null, camTargetGoal: null,
+  dragging: false, lastX: 0, lastY: 0,
+
+  movingGroup: null, ejectGroup: null, injCarriage: null, barrelScaleGroup: null,
+  screwGroup: null, meltMassMesh: null,
+  clampToggleGroup: null, clampHydGroup: null, clamp2PGroup: null,
+  toggleLinks: {}, hydRam: null, hydOil: null, halfNutMeshes: [],
+  barrelShellMat: null, moldCoreShellMat: null, moldCavShellMat: null,
+  heaterMats: [], meltMat: null,
+  partOnCoreMesh: null, partMat: null, fallingPartMesh: null,
+  pelletMeshes: [], hopperPellets: [], throatPellets: [], screwMeltParticles: [],
+  meltFilmMesh: null, meltFilmMat: null, meltFlowProg: 0,
+  flowParticles: [], purgeStreamMesh: null, purgePattyMesh: null, steamParticles: []
+};
+
+function createStudioEnvMap(renderer) {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(0xeef2f6);
+  const topLight = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }));
+  topLight.position.set(0, 12, 0); topLight.rotation.x = Math.PI / 2; envScene.add(topLight);
+  const sideA = new THREE.Mesh(new THREE.PlaneGeometry(24, 14), new THREE.MeshBasicMaterial({ color: 0xdbeafe, side: THREE.DoubleSide }));
+  sideA.position.set(-14, 5, 10); sideA.lookAt(0, 0, 0); envScene.add(sideA);
+  const sideB = new THREE.Mesh(new THREE.PlaneGeometry(24, 14), new THREE.MeshBasicMaterial({ color: 0xfef3c7, side: THREE.DoubleSide }));
+  sideB.position.set(14, 5, -10); sideB.lookAt(0, 0, 0); envScene.add(sideB);
+  const envTex = pmrem.fromScene(envScene, 0.04).texture;
+  pmrem.dispose();
+  return envTex;
+}
+
+function castRecv(mesh) {
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
+function placeLink3D(mesh, x1, y1, z1, x2, y2, z2) {
+  const dx = x2 - x1, dy = y2 - y1, dz = z2 - z1;
+  const len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 0.01;
+  mesh.position.set((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2);
+  mesh.scale.set(1, len, 1);
+  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(dx / len, dy / len, dz / len));
+}
+
+function init3DScene() {
+  const wrap = document.getElementById('machine-3d-wrap');
+  const canvas = document.getElementById('machine-3d-canvas');
+  if (!wrap || !canvas || typeof THREE === 'undefined') return;
+
+  const w = wrap.clientWidth || 640, h = wrap.clientHeight || 225;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xeef2f6);
+  scene.fog = new THREE.Fog(0xeef2f6, 22, 46);
+
+  const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 100);
+  sim3D.camTarget = new THREE.Vector3(0.3, 1.4, 0);
+  sim3D.camTargetGoal = new THREE.Vector3(0.3, 1.4, 0);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(w, h, false);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.06;
+  scene.environment = createStudioEnvMap(renderer);
+
+  sim3D.scene = scene;
+  sim3D.camera = camera;
+  sim3D.renderer = renderer;
+
+  // Bright Studio 3-Point Lighting with Soft Floor Shadows
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.15));
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
+  keyLight.position.set(8, 14, 11);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(1024, 1024);
+  keyLight.shadow.camera.near = 1;
+  keyLight.shadow.camera.far = 36;
+  keyLight.shadow.camera.left = -10;
+  keyLight.shadow.camera.right = 10;
+  keyLight.shadow.camera.top = 8;
+  keyLight.shadow.camera.bottom = -4;
+  scene.add(keyLight);
+
+  const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.65);
+  fillLight.position.set(-10, 6, -8);
+  scene.add(fillLight);
+
+  // Studio Floor & Engineering Grid
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(40, 40),
+    new THREE.MeshStandardMaterial({ color: 0xe6ecf3, roughness: 0.9, metalness: 0.02 })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  const grid = new THREE.GridHelper(32, 32, 0x94a3b8, 0xcbd5e1);
+  grid.position.y = 0.005;
+  scene.add(grid);
+
+  // Dark Industrial PBR Materials (Deep Haitian Navy / Gunmetal Charcoal / Forged Steel)
+  const matHaitianBlue = new THREE.MeshStandardMaterial({ color: 0x0f2544, metalness: 0.42, roughness: 0.36 });
+  const matPlaten = new THREE.MeshStandardMaterial({ color: 0x263140, metalness: 0.52, roughness: 0.38 });
+  const matDarkSteel = new THREE.MeshStandardMaterial({ color: 0x141c28, metalness: 0.78, roughness: 0.30 });
+  const matChrome = new THREE.MeshStandardMaterial({ color: 0xaab6c6, metalness: 0.90, roughness: 0.18 });
+  const matBrass = new THREE.MeshStandardMaterial({ color: 0xb45309, metalness: 0.74, roughness: 0.30 });
+  const matServo = new THREE.MeshStandardMaterial({ color: 0x0c1b33, metalness: 0.48, roughness: 0.34 });
+
+  // Machine Base Bed (Split for FG Conveyor Chute)
+  const baseLeft = castRecv(new THREE.Mesh(new THREE.BoxGeometry(4.9, 0.62, 2.5), matHaitianBlue));
+  baseLeft.position.set(-2.95, 0.31, 0); scene.add(baseLeft);
+  const baseRight = castRecv(new THREE.Mesh(new THREE.BoxGeometry(6.6, 0.62, 2.5), matHaitianBlue));
+  baseRight.position.set(4.15, 0.31, 0); scene.add(baseRight);
+
+  // FG Conveyor Belt in Drop Chute
+  const chuteBelt = new THREE.Mesh(
+    new THREE.BoxGeometry(1.5, 0.14, 2.2),
+    new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.65, metalness: 0.15 })
+  );
+  chuteBelt.position.set(0.15, 0.08, 0); chuteBelt.receiveShadow = true; scene.add(chuteBelt);
+
+  // 4 Polished Chrome Tie Bars
+  const tieOffsets = [[0.92, 0.85], [0.92, -0.85], [-0.92, 0.85], [-0.92, -0.85]];
+  tieOffsets.forEach(([dy, dz]) => {
+    const bar = castRecv(new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 6.4, 14), matChrome));
+    bar.rotation.z = Math.PI / 2;
+    bar.position.set(-1.6, 1.92 + dy, dz);
+    scene.add(bar);
+  });
+
+  // Stationary Platen & Cavity (A-Side)
+  const statPlaten = castRecv(new THREE.Mesh(new THREE.BoxGeometry(0.48, 2.68, 2.32), matPlaten));
+  statPlaten.position.set(1.40, 1.92, 0); scene.add(statPlaten);
+
+  sim3D.moldCavShellMat = new THREE.MeshStandardMaterial({
+    color: 0x1e293b, metalness: 0.72, roughness: 0.30, transparent: true, opacity: 0.54
+  });
+  const cavBlock = castRecv(new THREE.Mesh(new THREE.BoxGeometry(0.68, 1.66, 1.62), sim3D.moldCavShellMat));
+  cavBlock.position.set(0.82, 1.92, 0); scene.add(cavBlock);
+
+  // Moving Platen Group + Core (B-Side) + 3 Ejector Pins + Molded Part
+  const movingGroup = new THREE.Group();
+  movingGroup.position.set(-1.8, 0, 0);
+  scene.add(movingGroup);
+  sim3D.movingGroup = movingGroup;
+
+  const movPlaten = castRecv(new THREE.Mesh(new THREE.BoxGeometry(0.48, 2.68, 2.32), matPlaten));
+  movPlaten.position.set(-0.58, 1.92, 0); movingGroup.add(movPlaten);
+
+  sim3D.moldCoreShellMat = new THREE.MeshStandardMaterial({
+    color: 0x172030, metalness: 0.72, roughness: 0.30, transparent: true, opacity: 0.58
+  });
+  const coreBlock = castRecv(new THREE.Mesh(new THREE.BoxGeometry(0.80, 1.66, 1.62), sim3D.moldCoreShellMat));
+  coreBlock.position.set(0.08, 1.92, 0); movingGroup.add(coreBlock);
+
+  // Ejector Assembly (Brass Plate + 3 Pins)
+  const ejectGroup = new THREE.Group();
+  movingGroup.add(ejectGroup);
+  sim3D.ejectGroup = ejectGroup;
+  const ejPlate = castRecv(new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.95, 0.85), matBrass));
+  ejPlate.position.set(-0.92, 1.92, 0); ejectGroup.add(ejPlate);
+  [-0.30, 0, 0.30].forEach(py => {
+    const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 1.38, 10), matChrome);
+    pin.rotation.z = Math.PI / 2;
+    pin.position.set(-0.22, 1.92 + py, 0);
+    ejectGroup.add(pin);
+  });
+
+  // Molded 3D Part on Core
+  sim3D.partMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.32, metalness: 0.08 });
+  const partOnCore = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.05, 1.05), sim3D.partMat);
+  partOnCore.position.set(0.56, 1.92, 0);
+  partOnCore.visible = false;
+  movingGroup.add(partOnCore);
+  sim3D.partOnCoreMesh = partOnCore;
+
+  // Falling Ejected FG Part
+  const fallingPart = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.95, 0.95), sim3D.partMat);
+  fallingPart.visible = false;
+  scene.add(fallingPart);
+  sim3D.fallingPartMesh = fallingPart;
+
+  // Two-Platen Half-Nut Lock Collars (Attached to Moving Platen)
+  sim3D.halfNutMeshes = [];
+  tieOffsets.forEach(([dy, dz]) => {
+    const hn = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.14, 0.14, 0.34, 14),
+      new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.5, roughness: 0.3 })
+    );
+    hn.rotation.z = Math.PI / 2;
+    hn.position.set(-0.88, 1.92 + dy, dz);
+    hn.visible = false;
+    movingGroup.add(hn);
+    sim3D.halfNutMeshes.push(hn);
+  });
+
+  // CLAMP 1: 5-POINT TOGGLE GROUP
+  const toggleGroup = new THREE.Group();
+  scene.add(toggleGroup);
+  sim3D.clampToggleGroup = toggleGroup;
+  const rearPlaten = castRecv(new THREE.Mesh(new THREE.BoxGeometry(0.42, 2.68, 2.32), matPlaten));
+  rearPlaten.position.set(-4.62, 1.92, 0); toggleGroup.add(rearPlaten);
+  const clampCyl = castRecv(new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.85, 18), matHaitianBlue));
+  clampCyl.rotation.z = Math.PI / 2; clampCyl.position.set(-5.22, 1.92, 0); toggleGroup.add(clampCyl);
+  const crosshead = castRecv(new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.65, 1.25), matDarkSteel));
+  crosshead.position.set(-3.9, 1.92, 0); toggleGroup.add(crosshead);
+  const clampRod = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 1.0, 12), matChrome);
+  clampRod.rotation.z = Math.PI / 2; toggleGroup.add(clampRod);
+
+  const mkLink = (thick, mat) => castRecv(new THREE.Mesh(new THREE.BoxGeometry(thick, 1, thick), mat));
+  sim3D.toggleLinks = {
+    crosshead, clampRod,
+    u1: mkLink(0.11, matDarkSteel), u2: mkLink(0.11, matDarkSteel), u3: mkLink(0.075, matChrome),
+    l1: mkLink(0.11, matDarkSteel), l2: mkLink(0.11, matDarkSteel), l3: mkLink(0.075, matChrome)
+  };
+  ['u1', 'u2', 'u3', 'l1', 'l2', 'l3'].forEach(k => toggleGroup.add(sim3D.toggleLinks[k]));
+
+  // CLAMP 2: DIRECT HYDRAULIC GROUP
+  const hydGroup = new THREE.Group();
+  hydGroup.visible = false;
+  scene.add(hydGroup);
+  sim3D.clampHydGroup = hydGroup;
+  const hydHousing = castRecv(new THREE.Mesh(
+    new THREE.CylinderGeometry(0.82, 0.82, 2.2, 24),
+    new THREE.MeshStandardMaterial({ color: 0x0f2544, metalness: 0.45, roughness: 0.34, transparent: true, opacity: 0.68 })
+  ));
+  hydHousing.rotation.z = Math.PI / 2; hydHousing.position.set(-3.55, 1.92, 0); hydGroup.add(hydHousing);
+  const hydRearPlate = castRecv(new THREE.Mesh(new THREE.BoxGeometry(0.36, 2.55, 2.2), matPlaten));
+  hydRearPlate.position.set(-4.65, 1.92, 0); hydGroup.add(hydRearPlate);
+  const hydOil = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.70, 0.70, 1.0, 20),
+    new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.1, roughness: 0.2, transparent: true, opacity: 0.68 })
+  );
+  hydOil.rotation.z = Math.PI / 2; hydOil.position.set(-3.9, 1.92, 0); hydGroup.add(hydOil);
+  sim3D.hydOil = hydOil;
+  const hydRam = castRecv(new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 1.0, 18), matChrome));
+  hydRam.rotation.z = Math.PI / 2; hydGroup.add(hydRam);
+  sim3D.hydRam = hydRam;
+
+  // CLAMP 3: TWO-PLATEN SHORT STROKE CYLINDERS
+  const c2pGroup = new THREE.Group();
+  c2pGroup.visible = false;
+  scene.add(c2pGroup);
+  sim3D.clamp2PGroup = c2pGroup;
+  tieOffsets.forEach(([dy, dz]) => {
+    const sc = castRecv(new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.46, 16), matHaitianBlue));
+    sc.rotation.z = Math.PI / 2;
+    sc.position.set(1.86, 1.92 + dy, dz);
+    c2pGroup.add(sc);
+  });
+
+  // =========================================================================
+  // MOVABLE INJECTION CARRIAGE + BARREL + SCREW + DETAILED HOPPER & MELTING
+  // =========================================================================
+  const injCarriage = new THREE.Group();
+  scene.add(injCarriage);
+  sim3D.injCarriage = injCarriage;
+
+  // Nozzle Tip Cone
+  const nozzleCone = castRecv(new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.62, 20), matDarkSteel));
+  nozzleCone.rotation.z = Math.PI / 2;
+  nozzleCone.position.set(1.94, 1.92, 0);
+  injCarriage.add(nozzleCone);
+
+  // Scalable Barrel + Screw Group (Scales Y & Z for Screw A/B/C)
+  const barrelScaleGroup = new THREE.Group();
+  barrelScaleGroup.position.set(2.25, 1.92, 0);
+  injCarriage.add(barrelScaleGroup);
+  sim3D.barrelScaleGroup = barrelScaleGroup;
+
+  sim3D.barrelShellMat = new THREE.MeshStandardMaterial({
+    color: 0x334155, metalness: 0.84, roughness: 0.28, transparent: true, opacity: 0.38, side: THREE.DoubleSide
+  });
+  const barrelShell = castRecv(new THREE.Mesh(new THREE.CylinderGeometry(0.39, 0.39, 4.10, 24, 1, true), sim3D.barrelShellMat));
+  barrelShell.rotation.z = Math.PI / 2;
+  barrelShell.position.set(2.05, 0, 0);
+  barrelScaleGroup.add(barrelShell);
+
+  // 6 Ceramic / Mica Heater Bands (stop before Feed Throat at local x = 3.20)
+  sim3D.heaterMats = [];
+  for (let i = 0; i < 6; i++) {
+    const hMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, emissive: 0x000000, emissiveIntensity: 0.0, metalness: 0.78, roughness: 0.32 });
+    sim3D.heaterMats.push(hMat);
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.415, 0.415, 0.36, 22, 1, true), hMat);
+    band.rotation.z = Math.PI / 2;
+    band.position.set(0.36 + i * 0.46, 0, 0);
+    barrelScaleGroup.add(band);
+  }
+
+  // Molten Plastic Chamber in front of Screw
+  sim3D.meltMat = new THREE.MeshStandardMaterial({
+    color: 0xea580c, emissive: 0xc2410c, emissiveIntensity: 0.45, roughness: 0.22, metalness: 0.05, transparent: true, opacity: 0.88
+  });
+  const meltMassMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.30, 1.0, 18), sim3D.meltMat);
+  meltMassMesh.rotation.z = Math.PI / 2;
+  meltMassMesh.position.set(0.55, 0, 0);
+  barrelScaleGroup.add(meltMassMesh);
+  sim3D.meltMassMesh = meltMassMesh;
+
+  // Inner Melt Film along Compression & Metering Zones
+  sim3D.meltFilmMat = new THREE.MeshStandardMaterial({
+    color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 0.35, roughness: 0.25, transparent: true, opacity: 0.28
+  });
+  const meltFilmMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.285, 0.285, 2.2, 18), sim3D.meltFilmMat);
+  meltFilmMesh.rotation.z = Math.PI / 2;
+  meltFilmMesh.position.set(1.25, 0, 0);
+  barrelScaleGroup.add(meltFilmMesh);
+  sim3D.meltFilmMesh = meltFilmMesh;
+
+  // Reciprocating 3D Screw with 14 Helical Flights
+  const screwGroup = new THREE.Group();
+  barrelScaleGroup.add(screwGroup);
+  sim3D.screwGroup = screwGroup;
+  const screwTip = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.36, 16), matChrome);
+  screwTip.rotation.z = Math.PI / 2;
+  screwTip.position.set(0.18, 0, 0);
+  screwGroup.add(screwTip);
+
+  const screwShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 3.2, 16), matChrome);
+  screwShaft.rotation.z = Math.PI / 2;
+  screwShaft.position.set(1.96, 0, 0);
+  screwGroup.add(screwShaft);
+
+  const flightMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.90, roughness: 0.20 });
+  for (let i = 0; i < 14; i++) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.035, 8, 18), flightMat);
+    ring.rotation.y = Math.PI / 2;
+    ring.rotation.x = 0.28;
+    ring.position.set(0.42 + i * 0.21, 0, 0);
+    screwGroup.add(ring);
+  }
+
+  // 48 Multi-Stage Screw Channel Particles (Feed Solid -> Compression Soft -> Metering Melt)
+  sim3D.screwMeltParticles = [];
+  const smpGeo = new THREE.SphereGeometry(0.052, 8, 8);
+  for (let i = 0; i < 48; i++) {
+    const pMat = new THREE.MeshStandardMaterial({ color: 0xe8e3d5, roughness: 0.45, emissive: 0x000000, emissiveIntensity: 0 });
+    const mesh = new THREE.Mesh(smpGeo, pMat);
+    barrelScaleGroup.add(mesh);
+    sim3D.screwMeltParticles.push({
+      mesh, mat: pMat,
+      t: i / 48,
+      angleOff: (i * 1.35) % (Math.PI * 2),
+      radJitter: 0.20 + (i % 3) * 0.025
+    });
+  }
+
+  // Servo Drive Box
+  const servoBox = castRecv(new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.05, 1.05), matServo));
+  servoBox.position.set(6.85, 1.92, 0); injCarriage.add(servoBox);
+
+  // Detailed Dark Smoked-Stainless Hopper, Glass Feed Throat & Swirling Resin Pellets
+  const hopperX = 5.45; // Matches local x = 3.20 inside barrelScaleGroup
+  const hopperRim = castRecv(new THREE.Mesh(
+    new THREE.CylinderGeometry(0.72, 0.72, 0.08, 24),
+    new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.80, roughness: 0.28 })
+  ));
+  hopperRim.position.set(hopperX, 3.62, 0); injCarriage.add(hopperRim);
+
+  const hopperUpper = castRecv(new THREE.Mesh(
+    new THREE.CylinderGeometry(0.68, 0.68, 0.34, 24, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.75, roughness: 0.26, transparent: true, opacity: 0.48, side: THREE.DoubleSide })
+  ));
+  hopperUpper.position.set(hopperX, 3.42, 0); injCarriage.add(hopperUpper);
+
+  const hopperCone = castRecv(new THREE.Mesh(
+    new THREE.CylinderGeometry(0.68, 0.19, 0.86, 24, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.75, roughness: 0.26, transparent: true, opacity: 0.50, side: THREE.DoubleSide })
+  ));
+  hopperCone.position.set(hopperX, 2.82, 0); injCarriage.add(hopperCone);
+
+  // Glass Sight Feed Throat Collar
+  const throatGlass = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.20, 0.20, 0.34, 18, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0xbae6fd, metalness: 0.1, roughness: 0.1, transparent: true, opacity: 0.35, side: THREE.DoubleSide })
+  );
+  throatGlass.position.set(hopperX, 2.28, 0); injCarriage.add(throatGlass);
+
+  // 36 Visible Resin Pellets inside Hopper (Funnel & Swirl down when Plasticizing)
+  const pelletGeo = new THREE.DodecahedronGeometry(0.055, 0);
+  const pelletMat = new THREE.MeshStandardMaterial({ color: 0xe8e3d5, roughness: 0.42, metalness: 0.05 });
+  sim3D.hopperPellets = [];
+  for (let i = 0; i < 36; i++) {
+    const m = new THREE.Mesh(pelletGeo, pelletMat);
+    const layer = (i % 9) / 9;
+    const ang = (i * 2.399) % (Math.PI * 2);
+    const maxR = 0.14 + layer * 0.44;
+    const r = maxR * (0.35 + ((i * 7) % 10) / 15);
+    m.position.set(hopperX + Math.cos(ang) * r, 2.48 + layer * 0.92, Math.sin(ang) * r);
+    injCarriage.add(m);
+    sim3D.hopperPellets.push({ mesh: m, layer, ang, rFactor: r / maxR });
+  }
+
+  // 10 Falling Pellets dropping through Sight-Glass Feed Throat
+  sim3D.throatPellets = [];
+  for (let i = 0; i < 10; i++) {
+    const m = new THREE.Mesh(pelletGeo, pelletMat);
+    m.visible = false;
+    injCarriage.add(m);
+    sim3D.throatPellets.push({ mesh: m, phase: i / 10, ox: ((i % 3) - 1) * 0.05, oz: (Math.floor(i / 3) % 3 - 1) * 0.05 });
+  }
+
+  // 12 Molten Injection Flow Particles (Nozzle -> Mold Cavity)
+  sim3D.flowParticles = [];
+  const flowGeo = new THREE.SphereGeometry(0.07, 8, 8);
+  for (let i = 0; i < 12; i++) {
+    const fm = new THREE.Mesh(flowGeo, sim3D.meltMat);
+    fm.visible = false;
+    scene.add(fm);
+    sim3D.flowParticles.push({ mesh: fm, phase: i / 12 });
+  }
+
+  // 3D Air-Purge Tray, Molten Stream, Growing Purge Patty & Rising Steam
+  const purgeTray = castRecv(new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.08, 1.0), matDarkSteel));
+  purgeTray.position.set(2.15, 0.66, 0); scene.add(purgeTray);
+
+  const purgeStream = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.085, 1.28, 12), sim3D.meltMat);
+  purgeStream.position.set(2.15, 1.28, 0);
+  purgeStream.visible = false;
+  scene.add(purgeStream);
+  sim3D.purgeStreamMesh = purgeStream;
+
+  const purgePatty = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 12), sim3D.meltMat);
+  purgePatty.scale.set(1.2, 0.42, 1.2);
+  purgePatty.position.set(2.15, 0.78, 0);
+  purgePatty.visible = false;
+  scene.add(purgePatty);
+  sim3D.purgePattyMesh = purgePatty;
+
+  sim3D.steamParticles = [];
+  const steamGeo = new THREE.SphereGeometry(0.06, 8, 8);
+  const steamMat = new THREE.MeshBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.45 });
+  for (let i = 0; i < 8; i++) {
+    const sm = new THREE.Mesh(steamGeo, steamMat);
+    sm.visible = false;
+    scene.add(sm);
+    sim3D.steamParticles.push({ mesh: sm, phase: i / 8, ox: (Math.sin(i * 2.1)) * 0.18, oz: (Math.cos(i * 1.7)) * 0.18 });
+  }
+
+  // Orbit Camera Pointer Controls (Mouse Drag + Wheel Zoom)
+  wrap.addEventListener('pointerdown', (e) => {
+    if (e.target.tagName === 'BUTTON') return;
+    sim3D.dragging = true;
+    sim3D.lastX = e.clientX;
+    sim3D.lastY = e.clientY;
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!sim3D.dragging) return;
+    const dx = e.clientX - sim3D.lastX, dy = e.clientY - sim3D.lastY;
+    sim3D.lastX = e.clientX; sim3D.lastY = e.clientY;
+    sim3D.camYawGoal -= dx * 0.008;
+    sim3D.camPitchGoal = Math.max(0.04, Math.min(1.25, sim3D.camPitchGoal + dy * 0.007));
+  });
+  window.addEventListener('pointerup', () => { sim3D.dragging = false; });
+  wrap.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    sim3D.camDistGoal = Math.max(4.5, Math.min(22, sim3D.camDistGoal + e.deltaY * 0.008));
+  }, { passive: false });
+
+  // Responsive Resize Handler
+  const handleResize = () => {
+    const nw = wrap.clientWidth, nh = wrap.clientHeight;
+    if (nw > 0 && nh > 0) {
+      camera.aspect = nw / nh;
+      camera.updateProjectionMatrix();
+      renderer.setSize(nw, nh, false);
+    }
+  };
+  window.addEventListener('resize', handleResize);
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(handleResize).observe(wrap);
+
+  sim3D.ready = true;
+  update3DHardwareConfig();
+}
+
+function setCamPreset(preset) {
+  ['overview', 'mold', 'screw', 'hopper', 'side'].forEach(k => {
+    const b = document.getElementById('cam-' + k);
+    if (b) b.className = k === preset
+      ? 'px-2 py-0.5 rounded-lg bg-sky-600 text-white text-[9.5px] font-bold shadow'
+      : 'px-2 py-0.5 rounded-lg bg-slate-900/80 text-slate-100 hover:bg-slate-800 text-[9.5px] font-bold shadow';
+  });
+  if (!sim3D.camTargetGoal) return;
+  if (preset === 'overview') { sim3D.camYawGoal = 0.40; sim3D.camPitchGoal = 0.24; sim3D.camDistGoal = 14.5; sim3D.camTargetGoal.set(0.3, 1.4, 0); }
+  else if (preset === 'mold') { sim3D.camYawGoal = 0.28; sim3D.camPitchGoal = 0.16; sim3D.camDistGoal = 7.2; sim3D.camTargetGoal.set(-0.2, 1.85, 0); }
+  else if (preset === 'screw') { sim3D.camYawGoal = 0.20; sim3D.camPitchGoal = 0.15; sim3D.camDistGoal = 7.6; sim3D.camTargetGoal.set(3.8, 1.95, 0); }
+  else if (preset === 'hopper') { sim3D.camYawGoal = 0.34; sim3D.camPitchGoal = 0.22; sim3D.camDistGoal = 5.6; sim3D.camTargetGoal.set(4.9, 2.45, 0); }
+  else if (preset === 'side') { sim3D.camYawGoal = 0.0; sim3D.camPitchGoal = 0.06; sim3D.camDistGoal = 14.0; sim3D.camTargetGoal.set(0.6, 1.65, 0); }
+}
+
+function toggleCutaway3D() {
+  sim3D.cutaway = !sim3D.cutaway;
+  const b = document.getElementById('btn-xray');
+  if (b) b.textContent = `🔍 ผ่าครึ่ง X-Ray: ${sim3D.cutaway ? 'ON' : 'OFF'}`;
+  if (sim3D.ready) {
+    sim3D.barrelShellMat.opacity = sim3D.cutaway ? 0.38 : 0.98;
+    sim3D.moldCoreShellMat.opacity = sim3D.cutaway ? 0.58 : 0.98;
+    sim3D.moldCavShellMat.opacity = sim3D.cutaway ? 0.54 : 0.98;
+  }
+}
+
+function update3DHardwareConfig() {
+  if (!sim3D.ready) return;
+  const t = state.clampType;
+  sim3D.clampToggleGroup.visible = (t === 'toggle');
+  sim3D.clampHydGroup.visible = (t === 'hydraulic');
+  sim3D.clamp2PGroup.visible = (t === 'two-platen');
+  sim3D.halfNutMeshes.forEach(n => { n.visible = (t === 'two-platen'); });
+
+  const sc = SCREW_SPECS[state.screwSize].scaleY;
+  sim3D.barrelScaleGroup.scale.set(1, sc, sc);
+}
+
+function update3DScene(dt, now) {
+  if (!sim3D.ready) return;
+
+  // Smooth Camera Orbit Interpolation
+  const damp = Math.min(1, dt * 8);
+  sim3D.camYaw += (sim3D.camYawGoal - sim3D.camYaw) * damp;
+  sim3D.camPitch += (sim3D.camPitchGoal - sim3D.camPitch) * damp;
+  sim3D.camDist += (sim3D.camDistGoal - sim3D.camDist) * damp;
+  sim3D.camTarget.lerp(sim3D.camTargetGoal, damp);
+
+  sim3D.camera.position.set(
+    sim3D.camTarget.x + sim3D.camDist * Math.cos(sim3D.camPitch) * Math.sin(sim3D.camYaw),
+    sim3D.camTarget.y + sim3D.camDist * Math.sin(sim3D.camPitch),
+    sim3D.camTarget.z + sim3D.camDist * Math.cos(sim3D.camPitch) * Math.cos(sim3D.camYaw)
+  );
+  sim3D.camera.lookAt(sim3D.camTarget);
+
+  // Moving Platen Position (moldPos: 0 = closed at x=0.0, 360 = open at x=-2.05)
+  const openR = Math.max(0, Math.min(1, state.moldPos / 360));
+  const movX = -openR * 2.05;
+  sim3D.movingGroup.position.x = movX;
+
+  // Update 5-Point Toggle Links
+  const rearX = -4.42, platenBackX = movX - 0.80;
+  const midX = (rearX + platenBackX) / 2;
+  const bend = openR * 0.56;
+  const uY = 2.60 - bend, lY = 1.24 + bend;
+  const chX = rearX + 0.35 + (1 - openR) * 1.15;
+  const tg = sim3D.toggleLinks;
+  tg.crosshead.position.x = chX;
+  placeLink3D(tg.clampRod, rearX - 0.5, 1.92, 0, chX, 1.92, 0);
+  placeLink3D(tg.u1, rearX, 2.60, 0, midX, uY, 0);
+  placeLink3D(tg.u2, midX, uY, 0, platenBackX, 2.60, 0);
+  placeLink3D(tg.u3, chX, 2.15, 0, midX, uY, 0);
+  placeLink3D(tg.l1, rearX, 1.24, 0, midX, lY, 0);
+  placeLink3D(tg.l2, midX, lY, 0, platenBackX, 1.24, 0);
+  placeLink3D(tg.l3, chX, 1.69, 0, midX, lY, 0);
+
+  // Update Direct Hydraulic Ram & Oil
+  const oilLen = Math.max(0.25, 0.35 + (1 - openR) * 1.55);
+  sim3D.hydOil.scale.set(1, oilLen, 1);
+  sim3D.hydOil.position.x = -4.45 + oilLen / 2;
+  placeLink3D(sim3D.hydRam, -4.45 + oilLen, 1.92, 0, platenBackX, 1.92, 0);
+
+  // Update Two-Platen Half-Nut Lock Color
+  const locked = openR < 0.05;
+  sim3D.halfNutMeshes.forEach(n => { n.material.color.setHex(locked ? 0x10b981 : 0xf59e0b); });
+
+  // Ejector Pins & Molded Part
+  const ejDx = (state.ejectPos / 60) * 0.42;
+  sim3D.ejectGroup.position.x = ejDx;
+  sim3D.partOnCoreMesh.visible = state.partOnCore;
+  sim3D.partOnCoreMesh.position.x = 0.56 + ejDx;
+  const isHotPart = state.phase === 'inject' || state.phase === 'hold';
+  const resinHex = RESINS[state.resinId].hex;
+  sim3D.partMat.color.setHex(isHotPart ? 0xf97316 : resinHex);
+
+  sim3D.fallingPartMesh.visible = state.partFalling;
+  if (state.partFalling) {
+    sim3D.fallingPartMesh.position.set(0.15 + state.fallProgress * 0.2, 1.92 - state.fallProgress * 1.65, 0);
+    sim3D.fallingPartMesh.rotation.z = -state.fallProgress * 1.8;
+  }
+
+  // Injection Carriage, Screw Stroke, Rotation & Melt Chamber
+  const nozDx = (state.nozzlePos / 45) * 1.15;
+  sim3D.injCarriage.position.x = nozDx;
+  const screwDx = Math.max(0, Math.min(1.55, (state.screwPos / 205) * 1.50));
+  sim3D.screwGroup.position.x = screwDx;
+
+  const isPlast = (state.jog === 'plast' && state.pumpOn) || (state.running && state.phase === 'cool_plast' && state.screwRpmAct > 0);
+  if (isPlast) {
+    sim3D.screwGroup.rotation.x += dt * 11.0;
+    sim3D.meltFlowProg = (sim3D.meltFlowProg + dt * 0.48) % 1;
+  }
+
+  const meltLen = Math.max(0.06, screwDx + 0.14);
+  sim3D.meltMassMesh.scale.set(1, meltLen, 1);
+  sim3D.meltMassMesh.position.x = meltLen / 2;
+
+  // Thermal Glow of 6 Heater Bands
+  const avgT = state.tempAct.reduce((a, b) => a + b, 0) / 6;
+  const heatFactor = Math.max(0, Math.min(1, (avgT - 70) / 170));
+  sim3D.heaterMats.forEach((m, idx) => {
+    const zt = state.tempAct[idx] || avgT;
+    const hf = Math.max(0, Math.min(1, (zt - 60) / 180));
+    if (state.heaterOn && hf > 0.05) {
+      m.emissive.setHex(zt > 200 ? 0xdc2626 : 0xd97706);
+      m.emissiveIntensity = 0.25 + hf * 0.75;
+    } else {
+      m.emissive.setHex(0x000000);
+      m.emissiveIntensity = 0;
+    }
+  });
+  sim3D.meltFilmMat.opacity = 0.08 + heatFactor * 0.32;
+
+  // Hopper Swirling Pellets & Falling Feed Throat Pellets
+  const hopperX = 5.45;
+  sim3D.hopperPellets.forEach((hp) => {
+    if (isPlast) {
+      hp.layer -= dt * 0.32;
+      if (hp.layer < 0) hp.layer += 1;
+      hp.ang += dt * 1.8;
+    }
+    const maxR = 0.14 + hp.layer * 0.44;
+    const r = maxR * hp.rFactor;
+    hp.mesh.position.set(hopperX + Math.cos(hp.ang) * r, 2.48 + hp.layer * 0.92, Math.sin(hp.ang) * r);
+  });
+
+  sim3D.throatPellets.forEach((tp) => {
+    tp.mesh.visible = isPlast;
+    if (isPlast) {
+      tp.phase = (tp.phase + dt * 1.9) % 1;
+      tp.mesh.position.set(hopperX + tp.ox, 2.46 - tp.phase * 0.50, tp.oz);
+    }
+  });
+
+  // 48 Screw-Channel Conveying & Thermal Melting Particles
+  const cSolid = new THREE.Color(0xe8e3d5);
+  const cSoft = new THREE.Color(0xf59e0b);
+  const cMelt = new THREE.Color(0xea580c);
+  sim3D.screwMeltParticles.forEach((sp) => {
+    const p = (sp.t + sim3D.meltFlowProg) % 1; // 0 = Feed Throat (x=3.2), 1 = Metering Tip (x=0.35)
+    const lx = 3.20 - p * 2.85;
+    const ang = sp.angleOff + p * Math.PI * 12 + sim3D.screwGroup.rotation.x;
+    sp.mesh.position.set(lx, Math.sin(ang) * sp.radJitter, Math.cos(ang) * sp.radJitter);
+
+    // Thermal phase color transition tied to actual barrel temperature
+    const meltRatio = Math.min(1, p * (0.25 + heatFactor * 1.15));
+    if (meltRatio < 0.5) sp.mat.color.copy(cSolid).lerp(cSoft, meltRatio * 2);
+    else sp.mat.color.copy(cSoft).lerp(cMelt, (meltRatio - 0.5) * 2);
+    sp.mat.emissive.setHex(meltRatio > 0.6 && heatFactor > 0.3 ? 0xc2410c : 0x000000);
+    sp.mat.emissiveIntensity = meltRatio > 0.6 ? heatFactor * 0.5 : 0;
+    const sScale = 1.0 + meltRatio * 0.25;
+    sp.mesh.scale.set(sScale, 1.0 - meltRatio * 0.15, sScale);
+  });
+
+  // Injection Flow Particles into Mold
+  const isInjecting = (state.running && state.phase === 'inject') || (state.jog === 'inject' && state.pumpOn && state.nozzlePos <= 10 && state.screwPos > 0.2);
+  sim3D.flowParticles.forEach((fp) => {
+    fp.mesh.visible = isInjecting;
+    if (isInjecting) {
+      fp.phase = (fp.phase + dt * 3.4) % 1;
+      fp.mesh.position.set(1.95 - fp.phase * 1.45, 1.92 + Math.sin(fp.phase * 10) * 0.12, Math.cos(fp.phase * 9) * 0.12);
+    }
+  });
+
+  // 3D Air-Purge Stream, Patty & Rising Steam
+  const isPurge = state.jog === 'inject' && state.pumpOn && state.screwPos > 0.2;
+  const isAirPurge = isPurge && state.nozzlePos > 10;
+  const tipWorldX = 1.65 + nozDx;
+  sim3D.purgeStreamMesh.visible = isAirPurge;
+  if (isAirPurge) {
+    sim3D.purgeStreamMesh.position.set(tipWorldX + Math.sin(now / 45) * 0.04, 1.28, 0);
+  }
+  sim3D.purgePattyMesh.visible = state.purgeLevel > 0.02;
+  if (state.purgeLevel > 0.02) {
+    const ps = 0.55 + state.purgeLevel * 1.15;
+    sim3D.purgePattyMesh.scale.set(ps * 1.2, ps * 0.45, ps * 1.2);
+    sim3D.purgePattyMesh.position.x = tipWorldX;
+  }
+  const showSteam = isAirPurge || state.purgeLevel > 0.05;
+  sim3D.steamParticles.forEach((st) => {
+    st.mesh.visible = showSteam;
+    if (showSteam) {
+      st.phase = (st.phase + dt * 0.75) % 1;
+      st.mesh.position.set(tipWorldX + st.ox, 0.9 + st.phase * 1.2, st.oz);
+      const sc = 0.6 + st.phase * 1.2;
+      st.mesh.scale.set(sc, sc, sc);
+    }
+  });
+
+  // Update 3D Overlay Badge & Telemetry HUD
+  const purgeBadge = document.getElementById('badge-3d-purge');
+  if (purgeBadge) {
+    purgeBadge.classList.toggle('hidden', !isPurge);
+    if (isPurge) purgeBadge.textContent = isAirPurge ? `🔥 AIR PURGE: ${state.screwPos.toFixed(1)}mm | ${state.injPressAct} bar` : `🔥 MANUAL INJECT: ${state.screwPos.toFixed(1)}mm`;
+  }
+
+  document.getElementById('hud-gap').textContent = Math.round(state.nozzlePos) + ' mm';
+  document.getElementById('hud-purged').textContent = state.purgedGrams.toFixed(1) + ' g';
+  document.getElementById('hud-screw').textContent = state.screwPos.toFixed(1);
+  document.getElementById('hud-mold').textContent = state.moldPos.toFixed(1);
+  document.getElementById('hud-clamp').textContent = state.clampForceAct.toFixed(1) + ' t';
+
+  const phMap = {
+    idle: isPurge ? 'MANUAL PURGING' : (state.jog ? `JOG: ${state.jog.toUpperCase()}` : 'IDLE'),
+    close: '1. MOLD CLOSE', inject: '2. INJECTION', hold: '3. HOLDING',
+    cool_plast: '4. COOL & PLAST', open: '5. MOLD OPEN', eject: '6. EJECTION'
+  };
+  document.getElementById('sim-phase-lbl').textContent = state.eStop ? 'E-STOP!' : phMap[state.phase];
+  document.getElementById('sim-dot').className = `w-2.5 h-2.5 rounded-full ${state.eStop ? 'bg-red-500' : (state.running || isPurge ? 'bg-amber-400 animate-pulse' : 'bg-sky-400')}`;
+
+  sim3D.renderer.render(sim3D.scene, sim3D.camera);
+}
+
+// =========================================================================
+// 8. 60FPS PHYSICS & MAIN ANIMATION LOOP
 // =========================================================================
 let lastTs = performance.now(), uiAcc = 0;
 
@@ -1933,6 +2501,7 @@ function tick(now) {
   lastTs = now;
 
   if (state.powerOn && !state.eStop) {
+    // 6-Zone Thermal Physics
     for (let i = 0; i < 6; i++) {
       const tgt = state.heaterOn ? state.p.tempSet[i] : 30;
       const diff = tgt - state.tempAct[i];
@@ -1952,11 +2521,17 @@ function tick(now) {
       const f = state.mode === 'setup' ? 0.35 : 1.0;
       const cf = CLAMP_SPECS[state.clampType].speedFactor;
       const ss = SCREW_SPECS[state.screwSize];
-      const injP = Math.min(ss.maxPressBar, Math.max(...state.p.injPress) || 85), injV = Math.max(...state.p.injVel) || 55;
+      const injP = Math.min(ss.maxPressBar, Math.max(...state.p.injPress) || 85);
+      const injV = Math.max(...state.p.injVel) || 55;
       state.pumpPress = 45; state.pumpVel = Math.round(35 * f);
-      if (state.jog === 'moldClose') { state.moldPos = Math.max(0, state.moldPos - 160 * f * cf * dt); state.clampForceAct = state.moldPos < 2 ? Math.min(CLAMP_SPECS[state.clampType].maxTon, state.p.mhClampForce) : 0; }
-      else if (state.jog === 'moldOpen') { state.moldPos = Math.min(450, state.moldPos + 160 * f * cf * dt); state.clampForceAct = 0; }
-      else if (state.jog === 'ejectFwd') state.ejectPos = Math.min(70, state.ejectPos + 65 * dt);
+
+      if (state.jog === 'moldClose') {
+        state.moldPos = Math.max(0, state.moldPos - 160 * f * cf * dt);
+        state.clampForceAct = state.moldPos < 2 ? Math.min(CLAMP_SPECS[state.clampType].maxTon, state.p.mhClampForce) : 0;
+      } else if (state.jog === 'moldOpen') {
+        state.moldPos = Math.min(450, state.moldPos + 160 * f * cf * dt);
+        state.clampForceAct = 0;
+      } else if (state.jog === 'ejectFwd') state.ejectPos = Math.min(70, state.ejectPos + 65 * dt);
       else if (state.jog === 'ejectBwd') state.ejectPos = Math.max(0, state.ejectPos - 65 * dt);
       else if (state.jog === 'nozzleFwd') state.nozzlePos = Math.max(0, state.nozzlePos - 75 * dt);
       else if (state.jog === 'nozzleBwd') state.nozzlePos = Math.min(45, state.nozzlePos + 75 * dt);
@@ -1966,9 +2541,14 @@ function tick(now) {
           const delta = Math.min(state.screwPos, Math.max(18, injV * 0.9) * dt);
           state.screwPos = Math.max(0, state.screwPos - delta);
           state.pumpPress = injP; state.injPressAct = injP; state.pumpVel = injV;
-          if (state.nozzlePos > 10) { state.purgedGrams += delta * ss.gPerMm; state.purgeLevel = Math.min(1, state.purgeLevel + delta * ss.gPerMm * 0.032); }
-          else if (state.moldPos < 5) state.partOnCore = true;
-          else state.purgedGrams += delta * ss.gPerMm * 0.85;
+          if (state.nozzlePos > 10) {
+            state.purgedGrams += delta * ss.gPerMm;
+            state.purgeLevel = Math.min(1, state.purgeLevel + delta * ss.gPerMm * 0.032);
+          } else if (state.moldPos < 5) {
+            state.partOnCore = true;
+          } else {
+            state.purgedGrams += delta * ss.gPerMm * 0.85;
+          }
         } else {
           state.injPressAct = 0; state.pumpPress = 0; state.pumpVel = 0;
           if (state.holdAssist) state.jog = null;
@@ -1987,7 +2567,12 @@ function tick(now) {
       if (state.phase === 'close') {
         state.moldPos = Math.max(0, state.moldPos - 220 * CLAMP_SPECS[state.clampType].speedFactor * dt);
         state.pumpPress = 65; state.pumpVel = 60;
-        if (state.moldPos <= 0.2) { state.moldPos = 0; state.clampForceAct = Math.min(CLAMP_SPECS[state.clampType].maxTon, p.mhClampForce); state.actCloseT = Number(Math.max(1.2, state.phaseT).toFixed(1)); state.phase = 'inject'; state.phaseT = 0; }
+        if (state.moldPos <= 0.2) {
+          state.moldPos = 0;
+          state.clampForceAct = Math.min(CLAMP_SPECS[state.clampType].maxTon, p.mhClampForce);
+          state.actCloseT = Number(Math.max(1.2, state.phaseT).toFixed(1));
+          state.phase = 'inject'; state.phaseT = 0;
+        }
       } else if (state.phase === 'inject') {
         const vp = Math.max(5, p.vpPos || 20);
         state.screwPos = Math.max(vp, state.screwPos - 130 * dt);
@@ -2008,19 +2593,24 @@ function tick(now) {
           state.screwPhase = (state.screwPhase + dt * 16) % 20;
           state.screwRpmAct = p.screwRpm || 85; state.actPlastT = Number(Math.max(2.2, state.phaseT + 1.8).toFixed(1));
         } else state.screwRpmAct = 0;
-        if (state.phaseT >= Math.max(1.8, (p.coolTime || 8) * 0.25) && state.screwPos >= tgt - 0.5) { state.phase = 'open'; state.phaseT = 0; }
+        if (state.phaseT >= Math.max(1.8, (p.coolTime || 8) * 0.25) && state.screwPos >= tgt - 0.5) {
+          state.phase = 'open'; state.phaseT = 0;
+        }
       } else if (state.phase === 'open') {
         state.clampForceAct = 0;
         const maxO = Math.max(200, p.moldBwdPos[0] || 355);
         state.moldPos = Math.min(maxO, state.moldPos + 240 * dt);
-        if (state.moldPos >= maxO - 0.5) { state.actOpenT = Number(Math.max(1.5, state.phaseT).toFixed(1)); state.phase = 'eject'; state.phaseT = 0; state.ejDone = 0; state.ejDir = 1; }
+        if (state.moldPos >= maxO - 0.5) {
+          state.actOpenT = Number(Math.max(1.5, state.phaseT).toFixed(1));
+          state.phase = 'eject'; state.phaseT = 0; state.ejDone = 0; state.ejDir = 1;
+        }
       } else if (state.phase === 'eject') {
         const tgtE = Math.max(25, p.ejFwdPos || 45);
         if (state.ejDir === 1) {
           state.ejectPos = Math.min(tgtE, state.ejectPos + 130 * dt);
           if (state.ejectPos >= tgtE - 0.5) {
             state.ejDir = -1;
-            if (state.partOnCore) { state.partOnCore = false; state.partFalling = true; state.fallX = 246; state.fallY = 109; }
+            if (state.partOnCore) { state.partOnCore = false; state.partFalling = true; state.fallProgress = 0; }
           }
         } else {
           state.ejectPos = Math.max(0, state.ejectPos - 130 * dt);
@@ -2037,8 +2627,12 @@ function tick(now) {
               const lastShot = state.pdpRows.length ? state.pdpRows[state.pdpRows.length - 1].shot : 4809;
               state.pdpRows.push({ shot: lastShot + 1, minPos: state.lastCushion, plastT: state.actPlastT, openT: state.actOpenT, closeT: state.actCloseT });
               if (state.screen === 'pdp' || state.screen === 'spc' || state.screen === 'home') renderScreen();
-              if (state.mode === 'semi') { state.running = false; state.phase = 'idle'; setAlarm(0, 'Semi-Auto Cycle Finished', 'ok'); updateLEDs(); }
-              else { state.phase = 'close'; state.phaseT = 0; state.cycleT = 0; }
+              if (state.mode === 'semi') {
+                state.running = false; state.phase = 'idle';
+                setAlarm(0, 'Semi-Auto Cycle Finished', 'ok'); updateLEDs();
+              } else {
+                state.phase = 'close'; state.phaseT = 0; state.cycleT = 0;
+              }
             }
           }
         }
@@ -2048,12 +2642,12 @@ function tick(now) {
     }
 
     if (state.partFalling) {
-      state.fallY += 190 * dt; state.fallX += 10 * dt;
-      if (state.fallY > 205) state.partFalling = false;
+      state.fallProgress += dt * 1.45;
+      if (state.fallProgress >= 1) state.partFalling = false;
     }
   }
 
-  renderMachineSVG();
+  try { update3DScene(dt, now); } catch (e) { console.error('3D Render Error:', e); }
 
   uiAcc += dt;
   if (uiAcc > 0.2) {
@@ -2067,120 +2661,16 @@ function tick(now) {
   requestAnimationFrame(tick);
 }
 
-function renderMachineSVG() {
-  const openR = Math.max(0, Math.min(1, state.moldPos / 360));
-  const pTx = (1 - openR) * 68;
-  document.getElementById('svg-moving-platen').setAttribute('transform', `translate(${pTx},0)`);
-
-  // Toggle linkage
-  const rearX = 50, movX = 170 + pTx, midX = (rearX + movX) / 2, bend = openR * 22;
-  const uY = 72 + bend, lY = 146 - bend, chX = rearX + 16 + (1 - openR) * 42;
-  document.getElementById('svg-clamp-rod').setAttribute('x2', chX);
-  document.getElementById('svg-crosshead').setAttribute('x', chX - 5);
-  document.getElementById('tg-u1').setAttribute('x2', midX); document.getElementById('tg-u1').setAttribute('y2', uY);
-  document.getElementById('tg-u2').setAttribute('x1', midX); document.getElementById('tg-u2').setAttribute('y1', uY); document.getElementById('tg-u2').setAttribute('x2', movX);
-  document.getElementById('tg-u3').setAttribute('x1', chX); document.getElementById('tg-u3').setAttribute('x2', midX); document.getElementById('tg-u3').setAttribute('y2', uY);
-  document.getElementById('tg-pu').setAttribute('cx', midX); document.getElementById('tg-pu').setAttribute('cy', uY);
-  document.getElementById('tg-l1').setAttribute('x2', midX); document.getElementById('tg-l1').setAttribute('y2', lY);
-  document.getElementById('tg-l2').setAttribute('x1', midX); document.getElementById('tg-l2').setAttribute('y1', lY); document.getElementById('tg-l2').setAttribute('x2', movX);
-  document.getElementById('tg-l3').setAttribute('x1', chX); document.getElementById('tg-l3').setAttribute('x2', midX); document.getElementById('tg-l3').setAttribute('y2', lY);
-  document.getElementById('tg-pl').setAttribute('cx', midX); document.getElementById('tg-pl').setAttribute('cy', lY);
-
-  // Hydraulic
-  const hydPistonX = 34 + (1 - openR) * 44;
-  document.getElementById('svg-hyd-oil').setAttribute('width', Math.max(8, hydPistonX - 18));
-  document.getElementById('svg-hyd-piston').setAttribute('x', hydPistonX);
-  document.getElementById('svg-hyd-ram').setAttribute('x', hydPistonX + 16);
-  document.getElementById('svg-hyd-ram').setAttribute('width', Math.max(20, movX - (hydPistonX + 16)));
-
-  // Two-Platen
-  document.getElementById('svg-2p-rod').setAttribute('x2', movX);
-  const locked = openR < 0.05;
-  document.getElementById('svg-hn-top').setAttribute('fill', locked ? '#10b981' : '#f59e0b');
-  document.getElementById('svg-hn-bot').setAttribute('fill', locked ? '#10b981' : '#f59e0b');
-
-  // Ejector & Part on Core
-  const ejTx = (state.ejectPos / 60) * 16;
-  document.getElementById('svg-ejector-asm').setAttribute('transform', `translate(${ejTx},0)`);
-  const partEl = document.getElementById('svg-part-core');
-  partEl.setAttribute('opacity', state.partOnCore ? '1' : '0');
-  partEl.setAttribute('transform', `translate(${ejTx},0)`);
-  document.getElementById('svg-part-path').setAttribute('fill', (state.phase === 'inject' || state.phase === 'hold') ? '#f97316' : '#10b981');
-
-  const fallEl = document.getElementById('svg-falling-part');
-  fallEl.setAttribute('opacity', state.partFalling ? '1' : '0');
-  if (state.partFalling) fallEl.setAttribute('transform', `translate(${state.fallX},${state.fallY}) rotate(${(state.fallY - 109) * 0.9})`);
-
-  // Injection Carriage, Screw & Melt
-  const sTx = Math.max(0, Math.min(54, (state.screwPos / 210) * 52));
-  const nozTx = (state.nozzlePos / 45) * 38;
-  document.getElementById('svg-inj-carriage').setAttribute('transform', `translate(${nozTx},0)`);
-  document.getElementById('svg-screw').setAttribute('transform', `translate(${sTx},0)`);
-  document.getElementById('svg-melt-front').setAttribute('width', Math.max(2, sTx + 4));
-
-  const resinCol = RESINS[state.resinId].color;
-  document.getElementById('svg-melt-front').setAttribute('fill', resinCol);
-
-  const isPlast = (state.jog === 'plast' && state.pumpOn) || (state.running && state.phase === 'cool_plast' && state.screwRpmAct > 0);
-  document.getElementById('svg-screw-flights').setAttribute('transform', `translate(${isPlast ? -(state.screwPhase % 20) * 0.5 : 0},0)`);
-  document.getElementById('svg-pellets').setAttribute('opacity', isPlast ? '1' : '0');
-  if (isPlast) {
-    const tp = (performance.now() / 110) % 22;
-    ['pel-1','pel-2','pel-3'].forEach((id, i) => document.getElementById(id).setAttribute('cy', 68 + ((tp + i * 7) % 22)));
-  }
-
-  // Air-Purge Stream, Patty & Steam
-  const isPurge = state.jog === 'inject' && state.pumpOn && state.screwPos > 0.2;
-  const isAirPurge = isPurge && state.nozzlePos > 10;
-  const isSprueSquirt = isPurge && state.nozzlePos <= 10 && state.moldPos >= 5;
-  const tipX = 344 + nozTx, wob = Math.sin(performance.now() / 45) * 3.5;
-
-  const stEl = document.getElementById('svg-purge-stream');
-  stEl.setAttribute('opacity', isAirPurge ? '1' : '0');
-  if (isAirPurge) { stEl.setAttribute('d', `M ${tipX} 109 Q ${tipX - 14 + wob} 118 370 172`); stEl.setAttribute('stroke', resinCol); }
-
-  const sqEl = document.getElementById('svg-sprue-squirt');
-  sqEl.setAttribute('opacity', isSprueSquirt ? '1' : '0');
-  if (isSprueSquirt) { sqEl.setAttribute('d', `M 308 109 Q ${284 + wob} 118 274 176`); sqEl.setAttribute('stroke', resinCol); }
-
-  document.getElementById('svg-purge-patty').setAttribute('opacity', state.purgeLevel > 0.02 ? '1' : '0');
-  if (state.purgeLevel > 0.02) {
-    document.getElementById('svg-patty-base').setAttribute('rx', 8 + state.purgeLevel * 13);
-    document.getElementById('svg-patty-base').setAttribute('ry', 3 + state.purgeLevel * 5);
-    document.getElementById('svg-patty-base').setAttribute('fill', resinCol);
-  }
-  const vapEl = document.getElementById('svg-purge-vapor');
-  vapEl.setAttribute('opacity', (isAirPurge || state.purgeLevel > 0.05) ? '0.65' : '0');
-  if (isAirPurge || state.purgeLevel > 0.05) vapEl.setAttribute('transform', `translate(0,${-((performance.now()/85)%10)})`);
-
-  const bEl = document.getElementById('svg-purge-badge');
-  bEl.setAttribute('opacity', isPurge ? '1' : '0');
-  if (isPurge) document.getElementById('svg-purge-badge-txt').textContent = isAirPurge ? `🔥 AIR PURGE: ${state.screwPos.toFixed(1)}mm | ${state.injPressAct} bar` : `🔥 MANUAL INJECT: ${state.screwPos.toFixed(1)}mm`;
-
-  const avgT = state.tempAct.reduce((a,b)=>a+b,0)/6;
-  document.getElementById('svg-barrel-melt').setAttribute('fill', avgT > 240 ? '#ef4444' : (avgT > 160 ? '#f97316' : '#334155'));
-  document.getElementById('svg-heaters').setAttribute('fill', !state.heaterOn ? '#475569' : (avgT > 190 ? '#ef4444' : '#f59e0b'));
-
-  document.getElementById('hud-gap').textContent = Math.round(state.nozzlePos) + ' mm';
-  document.getElementById('hud-purged').textContent = state.purgedGrams.toFixed(1) + ' g';
-  document.getElementById('hud-screw').textContent = state.screwPos.toFixed(1);
-  document.getElementById('hud-mold').textContent = state.moldPos.toFixed(1);
-  document.getElementById('hud-clamp').textContent = state.clampForceAct.toFixed(1) + ' t';
-
-  const phMap = { idle: isPurge ? 'MANUAL PURGING' : (state.jog ? `JOG: ${state.jog.toUpperCase()}` : 'IDLE'), close: '1. MOLD CLOSE', inject: '2. INJECTION', hold: '3. HOLDING', cool_plast: '4. COOL & PLAST', open: '5. MOLD OPEN', eject: '6. EJECTION' };
-  document.getElementById('sim-phase-lbl').textContent = state.eStop ? 'E-STOP!' : phMap[state.phase];
-  document.getElementById('sim-dot').className = `w-2.5 h-2.5 rounded-full ${state.eStop ? 'bg-red-500' : (state.running || isPurge ? 'bg-amber-400 animate-pulse' : 'bg-sky-400')}`;
-}
-
 let toastT = null;
 function showToast(msg) {
   const el = document.getElementById('toast');
+  if (!el) return;
   el.textContent = msg; el.style.opacity = '1';
   clearTimeout(toastT); toastT = setTimeout(() => { el.style.opacity = '0'; }, 2500);
 }
 
 // =========================================================================
-// 8. EXPOSE HANDLERS & SAFE INITIALIZE (GITHUB PAGES READY)
+// 9. EXPOSE HANDLERS & SAFE INITIALIZE (GITHUB PAGES READY)
 // =========================================================================
 Object.assign(window, {
   selectResin, applyResinTemps, loadBlankSetup, loadRealPhotoPreset, loadOptimalSetup,
@@ -2188,11 +2678,13 @@ Object.assign(window, {
   setClampType, setScrewSize, togglePower, toggleEStop, setMode, togglePump, toggleHeater,
   startCycle, stopCycle, startAutoMoldHeight, toggleHoldAssist, startJog, stopJog,
   readyToPurgeOneClick, clearPurgePatty, openScreen, startEdit, numKey, navField,
-  commitEdit, cancelEdit, fixInterlock, renderScreen, renderInterlockCard, refreshAll, showToast
+  commitEdit, cancelEdit, fixInterlock, renderScreen, renderInterlockCard, refreshAll, showToast,
+  setCamPreset, toggleCutaway3D
 });
 
 function initSimulator() {
   try {
+    init3DScene();
     setClampType('toggle');
     setScrewSize('B');
     selectResin('ABS');
