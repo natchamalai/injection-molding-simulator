@@ -2023,10 +2023,34 @@ function showToast(msg) {
 // =========================================================================
 // 8. INITIALIZE
 // =========================================================================
-window.addEventListener('DOMContentLoaded', () => {
-  setClampType('toggle');
-  setScrewSize('B');
-  selectResin('ABS');
-  loadRealPhotoPreset();
-  requestAnimationFrame(tick);
+// 8. EXPOSE HANDLERS & SAFE INITIALIZE (GITHUB PAGES READY)
+// =========================================================================
+Object.assign(window, {
+  selectResin, applyResinTemps, loadBlankSetup, loadRealPhotoPreset, loadOptimalSetup,
+  triggerFastHeat, toggleGate, setClampType, setScrewSize, togglePower, toggleEStop,
+  setMode, togglePump, toggleHeater, startCycle, stopCycle, startAutoMoldHeight,
+  toggleHoldAssist, startJog, stopJog, readyToPurgeOneClick, clearPurgePatty,
+  openScreen, startEdit, numKey, navField, commitEdit, cancelEdit,
+  fixInterlock, renderScreen, renderInterlockCard, refreshAll
 });
+
+function initSimulator() {
+  try {
+    setClampType('toggle');
+    setScrewSize('B');
+    selectResin('ABS');
+    loadRealPhotoPreset();
+    requestAnimationFrame(tick);
+  } catch (err) {
+    console.error('Simulator Init Error:', err);
+  }
+}
+
+if (document.readyState === 'loading') {
+  window.addEventListener('DOMContentLoaded', initSimulator);
+} else {
+  initSimulator();
+}
+</script>
+</body>
+</html>
