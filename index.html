@@ -909,7 +909,9 @@ const state = {
     moldBwdVel: [15, 33, 35, 30, 30],
     smClosePress: 100, smCloseVel: 70, smProtPos: 9.0, smProtPress: 35, smProtVel: 20, smHiPos: 5.0, smHiPress: 175, smHiVel: 30,
     smOpenPos: 500.0, smOpenPress: 175, smOpenVel: 99, smRelPos: 10.0, smRelPress: 120, smRelVel: 25,
-    moldCloseDelay: 0.0, moldProtectTime: 5.0, fastClose: 0, moldOpenDelay: 0.0,
+    moldCloseDelay: 0.0, moldCloseValveDelay: 0.00, moldProtectTime: 5.0, fastClose: 0,
+    moldFastCloseStartDelay: 0.00, moldFastCloseResetDelay: 0.00,
+    moldOpenDelay: 0.0, moldOpenValveDelay: 0.50, useSlowOpen: 0,
     rampCloseStart: 100.0, rampCloseMid: 100.0, rampCloseStop: 100.0,
     rampOpenStart: 100.0, rampOpenMid: 100.0, rampOpenStop: 100.0, rampOpenSmooth: 10.0,
     setupOpenPress: 10, setupOpenVel: 5, setupClosePress: 10, setupCloseVel: 5,
@@ -978,11 +980,37 @@ function openScreen(target, highlightPath = null) {
 // =========================================================================
 // 3. INLINE PARAMETER EDITING
 // =========================================================================
-function getP(path) { const parts = path.split('.'); let o = state.p; for (const k of parts) o = o[k]; return o; }
-function setP(path, val) { const parts = path.split('.'); let o = state.p; for (let i = 0; i < parts.length - 1; i++) o = o[parts[i]]; o[parts[parts.length - 1]] = val; }
+function getP(path) {
+  try {
+    const parts = path.split('.');
+    let o = state.p;
+    for (const k of parts) {
+      if (o === undefined || o === null) return 0;
+      o = o[k];
+    }
+    return o !== undefined ? o : 0;
+  } catch (e) {
+    return 0;
+  }
+}
+function setP(path, val) {
+  try {
+    const parts = path.split('.');
+    let o = state.p;
+    for (let i = 0; i < parts.length - 1; i++) {
+      if (o[parts[i]] === undefined) o[parts[i]] = {};
+      o = o[parts[i]];
+    }
+    o[parts[parts.length - 1]] = val;
+  } catch (e) {
+    console.warn('setP error:', path, e);
+  }
+}
 function ed(path, min, max, dec = 1) {
   const isEd = state.editPath === path, isHi = state.highlightPath === path;
-  const txt = isEd ? (state.editBuf === '' ? '_' : state.editBuf) : Number(getP(path)).toFixed(dec);
+  const rawVal = Number(getP(path));
+  const safeVal = isNaN(rawVal) ? 0 : rawVal;
+  const txt = isEd ? (state.editBuf === '' ? '_' : state.editBuf) : safeVal.toFixed(dec);
   return `<span class="keba-val ${isEd ? 'editing' : ''} ${isHi ? 'highlight-fix' : ''}" data-path="${path}" data-min="${min}" data-max="${max}" data-dec="${dec}" onclick="startEdit('${path}',${min},${max},${dec})">${txt}</span>`;
 }
 function startEdit(path, min, max, dec) {
@@ -1156,21 +1184,68 @@ function renderScreen() {
       </div>`;
   } else if (state.screen === 'mold_func') {
     body.innerHTML = `
-      <div class="grid grid-cols-2 gap-1.5">
-        <div class="keba-box"><div class="keba-box-hdr"><span>Mold Close / Open Delays</span></div><div class="p-1.5 space-y-1">
-          <div class="flex justify-between"><span>Mold close delay</span><span>${ed('moldCloseDelay',0,60,1)} s</span></div>
-          <div class="flex justify-between"><span>Mold protect time</span><span>${ed('moldProtectTime',0.5,30,1)} s</span></div>
-          <div class="flex justify-between"><span>Fast close</span><button onclick="state.p.fastClose=state.p.fastClose?0:1;renderScreen();" class="px-2 py-0.5 bg-slate-600 text-white rounded text-[9px] font-bold">${p.fastClose?'Yes (1)':'No (0)'}</button></div>
-          <div class="flex justify-between"><span>Mold open delay</span><span>${ed('moldOpenDelay',0,60,1)} s</span></div>
-        </div></div>
-        <div class="keba-box"><div class="keba-box-hdr"><span>Ramp (%)</span></div>
-          <table class="keba-tbl">
-            <tr><th>Stage</th><th>Close %</th><th>Open %</th></tr>
-            <tr><td class="lbl">Start</td><td>${ed('rampCloseStart',10,100,1)}</td><td>${ed('rampOpenStart',10,100,1)}</td></tr>
-            <tr><td class="lbl">Mid</td><td>${ed('rampCloseMid',10,100,1)}</td><td>${ed('rampOpenMid',10,100,1)}</td></tr>
-            <tr><td class="lbl">Stop</td><td>${ed('rampCloseStop',10,100,1)}</td><td>${ed('rampOpenStop',10,100,1)}</td></tr>
-            <tr><td class="lbl">Smooth</td><td>--</td><td>${ed('rampOpenSmooth',0,100,1)}</td></tr>
-          </table>
+      <div class="grid grid-cols-12 gap-1.5">
+        <div class="col-span-7 space-y-1">
+          <div class="keba-box">
+            <div class="keba-box-hdr"><span>Mold Close setting</span><span>Act / Set</span></div>
+            <div class="p-1.5 space-y-1 text-[9.5px]">
+              <div class="flex justify-between items-center">
+                <span>Mold close delay</span>
+                <span class="font-mono-num"><span class="text-slate-600 mr-1.5">0.0</span>${ed('moldCloseDelay',0,60,1)} s</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span>Mold close valve delay</span>
+                <span class="font-mono-num">${ed('moldCloseValveDelay',0,5,2)} s</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span>Mold protect time</span>
+                <span class="font-mono-num"><span class="text-slate-600 mr-1.5">0.6</span>${ed('moldProtectTime',0.5,30,1)} s</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span>Fast close</span>
+                <button onclick="state.p.fastClose=state.p.fastClose?0:1;renderScreen();" class="px-1.5 py-0.2 bg-white border border-slate-500 text-slate-900 rounded-[2px] font-mono-num font-bold text-[9px]">${p.fastClose ? 'Yes  1' : 'No  0'}</button>
+              </div>
+              <div class="flex justify-between items-center">
+                <span>Mold fast close Start delay</span>
+                <span class="font-mono-num">${ed('moldFastCloseStartDelay',0,5,2)} s</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span>Mold fast close reset delay</span>
+                <span class="font-mono-num">${ed('moldFastCloseResetDelay',0,5,2)} s</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="keba-box">
+            <div class="keba-box-hdr"><span>Mold Open setting</span><span>Act / Set</span></div>
+            <div class="p-1.5 space-y-1 text-[9.5px]">
+              <div class="flex justify-between items-center">
+                <span>Mold open delay</span>
+                <span class="font-mono-num"><span class="text-slate-600 mr-1.5">0.0</span>${ed('moldOpenDelay',0,60,1)} s</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span>Mold open valve delay</span>
+                <span class="font-mono-num">${ed('moldOpenValveDelay',0,5,2)} s</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span>Use Slow Open</span>
+                <button onclick="state.p.useSlowOpen=state.p.useSlowOpen?0:1;renderScreen();" class="px-1.5 py-0.2 bg-white border border-slate-500 text-slate-900 rounded-[2px] font-mono-num font-bold text-[9px]">${p.useSlowOpen ? 'Yes  1' : 'No  0'}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-5 keba-box">
+          <div class="keba-box-hdr"><span>Ramp</span></div>
+          <div class="p-1.5">
+            <table class="keba-tbl">
+              <tr><th></th><th>Close</th><th>Open</th></tr>
+              <tr><td class="lbl">Start</td><td>${ed('rampCloseStart',10,100,1)} %</td><td>${ed('rampOpenStart',10,100,1)} %</td></tr>
+              <tr><td class="lbl">Mid</td><td>${ed('rampCloseMid',10,100,1)} %</td><td>${ed('rampOpenMid',10,100,1)} %</td></tr>
+              <tr><td class="lbl">Stop</td><td>${ed('rampCloseStop',10,100,1)} %</td><td>${ed('rampOpenStop',10,100,1)} %</td></tr>
+              <tr><td class="lbl">Smooth</td><td>--</td><td>${ed('rampOpenSmooth',0,100,1)} %</td></tr>
+            </table>
+          </div>
         </div>
       </div>`;
   } else if (state.screen === 'mold_para') {
@@ -1557,14 +1632,18 @@ function startAutoMoldHeight() {
 
 function toggleHoldAssist() {
   state.holdAssist = !state.holdAssist;
-  if (!state.holdAssist) state.jog = null;
+  if (!state.holdAssist) { state.jog = null; updateJogVisuals(); }
   showToast(`Hold Assist (กดค้างอัตโนมัติ): ${state.holdAssist ? 'ON' : 'OFF'}`);
   updateLEDs();
 }
 
 function startJog(act, evt) {
   if (evt && evt.preventDefault) evt.preventDefault();
-  if (state.holdAssist && state.jog === act) { state.jog = null; return; }
+  if (state.holdAssist && state.jog === act) {
+    state.jog = null;
+    updateJogVisuals();
+    return;
+  }
 
   const alerts = [];
   const r = RESINS[state.resinId];
@@ -1589,10 +1668,23 @@ function startJog(act, evt) {
 
   if (state.mode !== 'manual' && state.mode !== 'setup') state.mode = 'manual';
   state.jog = act;
+  updateJogVisuals();
   refreshAll();
 }
 
-function stopJog() { if (!state.holdAssist) state.jog = null; }
+function stopJog() {
+  if (!state.holdAssist && state.jog) {
+    state.jog = null;
+    updateJogVisuals();
+  }
+}
+
+function updateJogVisuals() {
+  ['moldOpen', 'moldClose', 'ejectFwd', 'ejectBwd', 'inject', 'suckBack', 'plast', 'nozzleFwd', 'nozzleBwd'].forEach(k => {
+    const el = document.getElementById('jog-' + k);
+    if (el) el.classList.toggle('jog-active', state.jog === k);
+  });
+}
 
 function renderInterlockCard() {
   const card = document.getElementById('interlock-card');
@@ -1630,7 +1722,8 @@ function readyToPurgeOneClick() {
   if (Math.max(...state.p.injPress) <= 0) { state.p.injPress = [...r.injPressIdeal]; state.p.injVel = [...r.injVelIdeal]; }
   state.nozzlePos = 45.0; state.screwPos = 80.0;
   state.interlockAlerts = []; renderInterlockCard();
-  document.getElementById('jog-inject').classList.add('purge-ready');
+  const injBtn = document.getElementById('jog-inject');
+  if (injBtn) injBtn.classList.add('purge-ready');
   setCamPreset('screw');
   setAlarm(0, 'Ready to Purge! กดค้างปุ่ม Inject บนแผงควบคุมเพื่อฉีดไล่เม็ด', 'ok');
   showToast('พร้อม Purge แล้ว! กดค้างปุ่ม Inject (กรอบส้ม) บนแผงซ้ายได้เลย');
@@ -1640,6 +1733,7 @@ function readyToPurgeOneClick() {
 function clearPurgePatty() { state.purgedGrams = 0; state.purgeLevel = 0; showToast('เก็บก้อน Purge เรียบร้อย'); }
 
 function startCycle() {
+  if (state.running) return;
   const alerts = [];
   const r = RESINS[state.resinId];
   const avgT = state.tempAct.reduce((a,b)=>a+b,0)/6;
@@ -1659,7 +1753,7 @@ function startCycle() {
 }
 
 function stopCycle() {
-  state.running = false; state.phase = 'idle'; state.jog = null;
+  state.running = false; state.phase = 'idle'; state.jog = null; updateJogVisuals();
   setAlarm(2, 'Cycle Stopped by Operator', 'warn');
   refreshAll();
 }
@@ -1754,19 +1848,34 @@ function updateLEDs() {
     const el = document.getElementById('led-' + m);
     if (el) el.className = 'mem-led ' + (state.mode === m ? (m==='auto'||m==='semi'?'green':'red') : '');
   });
-  document.getElementById('led-pump').className = 'mem-led ' + (state.pumpOn ? 'green' : '');
-  document.getElementById('led-heat').className = 'mem-led ' + (state.heaterOn ? 'red' : '');
-  document.getElementById('led-hold').className = 'mem-led ' + (state.holdAssist ? 'amber' : '');
-  document.getElementById('led-dry').className = 'mem-led ' + (state.dryCycle ? 'amber' : '');
+  const elPump = document.getElementById('led-pump');
+  if (elPump) elPump.className = 'mem-led ' + (state.pumpOn ? 'green' : '');
+  const elHeat = document.getElementById('led-heat');
+  if (elHeat) elHeat.className = 'mem-led ' + (state.heaterOn ? 'red' : '');
+  const elHold = document.getElementById('led-hold');
+  if (elHold) elHold.className = 'mem-led ' + (state.holdAssist ? 'amber' : '');
+  const elDry = document.getElementById('led-dry');
+  if (elDry) elDry.className = 'mem-led ' + (state.dryCycle ? 'amber' : '');
 
-  document.getElementById('st-mode').textContent = state.mode === 'auto' ? '🔁 Full-Auto' : state.mode === 'semi' ? '↻ Semi-Auto' : state.mode === 'setup' ? '🔧 Setup' : '✋ Manual';
-  document.getElementById('st-pump').textContent = state.pumpOn ? '⚙ Pump ON' : '⚙ Pump OFF';
-  document.getElementById('st-pump').className = `px-1.5 py-0.2 rounded-[2px] font-bold ${state.pumpOn?'bg-emerald-700 text-white':'bg-slate-300 text-slate-700'}`;
-  document.getElementById('st-heat').textContent = state.heaterOn ? '♨ Heat ON' : '♨ Heat OFF';
-  document.getElementById('st-heat').className = `px-1.5 py-0.2 rounded-[2px] font-bold ${state.heaterOn?'bg-red-600 text-white':'bg-slate-300 text-slate-700'}`;
-  document.getElementById('st-gate').textContent = state.gateClosed ? '🚪 Gate OK' : '🚪 OPEN!';
-  document.getElementById('st-gate').className = `px-1.5 py-0.2 rounded-[2px] font-bold ${state.gateClosed?'bg-emerald-700 text-white':'bg-red-600 text-white'}`;
-  document.getElementById('st-dry').classList.toggle('hidden', !state.dryCycle);
+  const stMode = document.getElementById('st-mode');
+  if (stMode) stMode.textContent = state.mode === 'auto' ? '🔁 Full-Auto' : state.mode === 'semi' ? '↻ Semi-Auto' : state.mode === 'setup' ? '🔧 Setup' : '✋ Manual';
+  const stPump = document.getElementById('st-pump');
+  if (stPump) {
+    stPump.textContent = state.pumpOn ? '⚙ Pump ON' : '⚙ Pump OFF';
+    stPump.className = `px-1.5 py-0.2 rounded-[2px] font-bold ${state.pumpOn?'bg-emerald-700 text-white':'bg-slate-300 text-slate-700'}`;
+  }
+  const stHeat = document.getElementById('st-heat');
+  if (stHeat) {
+    stHeat.textContent = state.heaterOn ? '♨ Heat ON' : '♨ Heat OFF';
+    stHeat.className = `px-1.5 py-0.2 rounded-[2px] font-bold ${state.heaterOn?'bg-red-600 text-white':'bg-slate-300 text-slate-700'}`;
+  }
+  const stGate = document.getElementById('st-gate');
+  if (stGate) {
+    stGate.textContent = state.gateClosed ? '🚪 Gate OK' : '🚪 OPEN!';
+    stGate.className = `px-1.5 py-0.2 rounded-[2px] font-bold ${state.gateClosed?'bg-emerald-700 text-white':'bg-red-600 text-white'}`;
+  }
+  const stDry = document.getElementById('st-dry');
+  if (stDry) stDry.classList.toggle('hidden', !state.dryCycle);
 }
 
 function refreshAll() { updateLEDs(); renderScreen(); evaluateDiagnostics(); }
@@ -1784,12 +1893,19 @@ const sim3D = {
   camTarget: null, camTargetGoal: null,
   dragging: false, lastX: 0, lastY: 0,
 
+  smoothMoldPos: 353.0,
+  smoothScrewPos: 200.2,
+  smoothEjectPos: 0.0,
+  smoothNozzlePos: 0.0,
+  smoothScrewVel: 0.0,
+
   movingGroup: null, ejectGroup: null, injCarriage: null, barrelScaleGroup: null,
-  screwGroup: null, meltMassMesh: null,
+  screwGroup: null, meltMassMesh: null, carriageShiftRod: null,
   clampToggleGroup: null, clampHydGroup: null, clamp2PGroup: null,
   toggleLinks: {}, hydRam: null, hydOil: null, halfNutMeshes: [],
   barrelShellMat: null, moldCoreShellMat: null, moldCavShellMat: null,
   heaterMats: [], meltMat: null,
+  gateChannelMat: null, gateFlowMesh: null, gateFlowParticles: [],
   partOnCoreMesh: null, partMat: null, fallingPartMesh: null,
   pelletMeshes: [], hopperPellets: [], throatPellets: [], screwMeltParticles: [],
   meltFilmMesh: null, meltFilmMat: null, meltFlowProg: 0,
@@ -1852,7 +1968,6 @@ function init3DScene() {
   sim3D.camera = camera;
   sim3D.renderer = renderer;
 
-  // Bright Studio 3-Point Lighting with Soft Floor Shadows
   scene.add(new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.15));
   const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
   keyLight.position.set(8, 14, 11);
@@ -1870,7 +1985,6 @@ function init3DScene() {
   fillLight.position.set(-10, 6, -8);
   scene.add(fillLight);
 
-  // Studio Floor & Engineering Grid
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(40, 40),
     new THREE.MeshStandardMaterial({ color: 0xe6ecf3, roughness: 0.9, metalness: 0.02 })
@@ -1883,7 +1997,6 @@ function init3DScene() {
   grid.position.y = 0.005;
   scene.add(grid);
 
-  // Dark Industrial PBR Materials (Deep Haitian Navy / Gunmetal Charcoal / Forged Steel)
   const matHaitianBlue = new THREE.MeshStandardMaterial({ color: 0x0f2544, metalness: 0.42, roughness: 0.36 });
   const matPlaten = new THREE.MeshStandardMaterial({ color: 0x263140, metalness: 0.52, roughness: 0.38 });
   const matDarkSteel = new THREE.MeshStandardMaterial({ color: 0x141c28, metalness: 0.78, roughness: 0.30 });
@@ -1891,11 +2004,29 @@ function init3DScene() {
   const matBrass = new THREE.MeshStandardMaterial({ color: 0xb45309, metalness: 0.74, roughness: 0.30 });
   const matServo = new THREE.MeshStandardMaterial({ color: 0x0c1b33, metalness: 0.48, roughness: 0.34 });
 
-  // Machine Base Bed (Split for FG Conveyor Chute)
+  // Machine Base Bed
   const baseLeft = castRecv(new THREE.Mesh(new THREE.BoxGeometry(4.9, 0.62, 2.5), matHaitianBlue));
   baseLeft.position.set(-2.95, 0.31, 0); scene.add(baseLeft);
-  const baseRight = castRecv(new THREE.Mesh(new THREE.BoxGeometry(6.6, 0.62, 2.5), matHaitianBlue));
-  baseRight.position.set(4.15, 0.31, 0); scene.add(baseRight);
+  const baseRight = castRecv(new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.62, 2.5), matHaitianBlue));
+  baseRight.position.set(4.25, 0.31, 0); scene.add(baseRight);
+
+  // Linear Guide Rails for Injection Carriage
+  [-0.82, 0.82].forEach(rz => {
+    const railBase = castRecv(new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.12, 0.18), matDarkSteel));
+    railBase.position.set(4.75, 0.68, rz); scene.add(railBase);
+    const railTop = castRecv(new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 5.55, 12), matChrome));
+    railTop.rotation.z = Math.PI / 2;
+    railTop.position.set(4.75, 0.77, rz); scene.add(railTop);
+  });
+
+  // Carriage Shift Hydraulic Cylinder
+  const shiftCyl = castRecv(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 1.35, 14), matHaitianBlue));
+  shiftCyl.rotation.z = Math.PI / 2;
+  shiftCyl.position.set(2.35, 1.05, -0.52); scene.add(shiftCyl);
+  const shiftMount = castRecv(new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.56, 0.32), matPlaten));
+  shiftMount.position.set(1.75, 0.90, -0.52); scene.add(shiftMount);
+  sim3D.carriageShiftRod = castRecv(new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.0, 12), matChrome));
+  scene.add(sim3D.carriageShiftRod);
 
   // FG Conveyor Belt in Drop Chute
   const chuteBelt = new THREE.Mesh(
@@ -1913,9 +2044,13 @@ function init3DScene() {
     scene.add(bar);
   });
 
-  // Stationary Platen & Cavity (A-Side)
+  // Stationary Platen & Cavity (A-Side) + Sprue Bushing & Gate Funnel
   const statPlaten = castRecv(new THREE.Mesh(new THREE.BoxGeometry(0.48, 2.68, 2.32), matPlaten));
   statPlaten.position.set(1.40, 1.92, 0); scene.add(statPlaten);
+
+  const sprueBushing = castRecv(new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.54, 18), matChrome));
+  sprueBushing.rotation.z = Math.PI / 2;
+  sprueBushing.position.set(1.42, 1.92, 0); scene.add(sprueBushing);
 
   sim3D.moldCavShellMat = new THREE.MeshStandardMaterial({
     color: 0x1e293b, metalness: 0.72, roughness: 0.30, transparent: true, opacity: 0.54
@@ -1923,7 +2058,19 @@ function init3DScene() {
   const cavBlock = castRecv(new THREE.Mesh(new THREE.BoxGeometry(0.68, 1.66, 1.62), sim3D.moldCavShellMat));
   cavBlock.position.set(0.82, 1.92, 0); scene.add(cavBlock);
 
-  // Moving Platen Group + Core (B-Side) + 3 Ejector Pins + Molded Part
+  // Tapered Gate & Sprue Channel inside Cavity Block
+  sim3D.gateChannelMat = new THREE.MeshStandardMaterial({
+    color: 0xd97706, emissive: 0xb45309, emissiveIntensity: 0.35, metalness: 0.35, roughness: 0.25, transparent: true, opacity: 0.72
+  });
+  const sprueRunner = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.11, 0.92, 16), sim3D.gateChannelMat);
+  sprueRunner.rotation.z = Math.PI / 2;
+  sprueRunner.position.set(1.16, 1.92, 0); scene.add(sprueRunner);
+
+  const gateNozzle = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.22, 16), sim3D.gateChannelMat);
+  gateNozzle.rotation.z = Math.PI / 2;
+  gateNozzle.position.set(0.62, 1.92, 0); scene.add(gateNozzle);
+
+  // Moving Platen Group + Core (B-Side) + Ejectors
   const movingGroup = new THREE.Group();
   movingGroup.position.set(-1.8, 0, 0);
   scene.add(movingGroup);
@@ -1938,7 +2085,6 @@ function init3DScene() {
   const coreBlock = castRecv(new THREE.Mesh(new THREE.BoxGeometry(0.80, 1.66, 1.62), sim3D.moldCoreShellMat));
   coreBlock.position.set(0.08, 1.92, 0); movingGroup.add(coreBlock);
 
-  // Ejector Assembly (Brass Plate + 3 Pins)
   const ejectGroup = new THREE.Group();
   movingGroup.add(ejectGroup);
   sim3D.ejectGroup = ejectGroup;
@@ -1951,7 +2097,6 @@ function init3DScene() {
     ejectGroup.add(pin);
   });
 
-  // Molded 3D Part on Core
   sim3D.partMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.32, metalness: 0.08 });
   const partOnCore = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.05, 1.05), sim3D.partMat);
   partOnCore.position.set(0.56, 1.92, 0);
@@ -1959,13 +2104,11 @@ function init3DScene() {
   movingGroup.add(partOnCore);
   sim3D.partOnCoreMesh = partOnCore;
 
-  // Falling Ejected FG Part
   const fallingPart = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.95, 0.95), sim3D.partMat);
   fallingPart.visible = false;
   scene.add(fallingPart);
   sim3D.fallingPartMesh = fallingPart;
 
-  // Two-Platen Half-Nut Lock Collars (Attached to Moving Platen)
   sim3D.halfNutMeshes = [];
   tieOffsets.forEach(([dy, dz]) => {
     const hn = new THREE.Mesh(
@@ -2035,11 +2178,37 @@ function init3DScene() {
   });
 
   // =========================================================================
-  // MOVABLE INJECTION CARRIAGE + BARREL + SCREW + DETAILED HOPPER & MELTING
+  // MOVABLE INJECTION CARRIAGE + SLED + BARREL + SCREW + HOPPER
   // =========================================================================
   const injCarriage = new THREE.Group();
   scene.add(injCarriage);
   sim3D.injCarriage = injCarriage;
+
+  // Carriage Sled & Pillow Blocks
+  const carriageSled = castRecv(new THREE.Mesh(new THREE.BoxGeometry(5.1, 0.20, 1.92), matPlaten));
+  carriageSled.position.set(4.85, 0.90, 0); injCarriage.add(carriageSled);
+  [[2.55, 0.82], [2.55, -0.82], [6.95, 0.82], [6.95, -0.82]].forEach(([bx, bz]) => {
+    const block = castRecv(new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.16, 0.24), matDarkSteel));
+    block.position.set(bx, 0.78, bz); injCarriage.add(block);
+  });
+
+  const frontSaddle = castRecv(new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.62, 0.95), matPlaten));
+  frontSaddle.position.set(2.55, 1.31, 0); injCarriage.add(frontSaddle);
+
+  const feedPedestal = castRecv(new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.64, 0.98), matHaitianBlue));
+  feedPedestal.position.set(5.45, 1.32, 0); injCarriage.add(feedPedestal);
+
+  const servoPedestal = castRecv(new THREE.Mesh(new THREE.BoxGeometry(1.10, 0.48, 1.02), matPlaten));
+  servoPedestal.position.set(6.85, 1.24, 0); injCarriage.add(servoPedestal);
+
+  [-0.56, 0.56].forEach(cz => {
+    const injCyl = castRecv(new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 1.75, 16), matHaitianBlue));
+    injCyl.rotation.z = Math.PI / 2;
+    injCyl.position.set(3.45, 1.92, cz); injCarriage.add(injCyl);
+    const injRod = castRecv(new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 2.35, 12), matChrome));
+    injRod.rotation.z = Math.PI / 2;
+    injRod.position.set(5.25, 1.92, cz); injCarriage.add(injRod);
+  });
 
   // Nozzle Tip Cone
   const nozzleCone = castRecv(new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.62, 20), matDarkSteel));
@@ -2047,7 +2216,6 @@ function init3DScene() {
   nozzleCone.position.set(1.94, 1.92, 0);
   injCarriage.add(nozzleCone);
 
-  // Scalable Barrel + Screw Group (Scales Y & Z for Screw A/B/C)
   const barrelScaleGroup = new THREE.Group();
   barrelScaleGroup.position.set(2.25, 1.92, 0);
   injCarriage.add(barrelScaleGroup);
@@ -2061,7 +2229,6 @@ function init3DScene() {
   barrelShell.position.set(2.05, 0, 0);
   barrelScaleGroup.add(barrelShell);
 
-  // 6 Ceramic / Mica Heater Bands (stop before Feed Throat at local x = 3.20)
   sim3D.heaterMats = [];
   for (let i = 0; i < 6; i++) {
     const hMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, emissive: 0x000000, emissiveIntensity: 0.0, metalness: 0.78, roughness: 0.32 });
@@ -2072,7 +2239,6 @@ function init3DScene() {
     barrelScaleGroup.add(band);
   }
 
-  // Molten Plastic Chamber in front of Screw
   sim3D.meltMat = new THREE.MeshStandardMaterial({
     color: 0xea580c, emissive: 0xc2410c, emissiveIntensity: 0.45, roughness: 0.22, metalness: 0.05, transparent: true, opacity: 0.88
   });
@@ -2082,7 +2248,6 @@ function init3DScene() {
   barrelScaleGroup.add(meltMassMesh);
   sim3D.meltMassMesh = meltMassMesh;
 
-  // Inner Melt Film along Compression & Metering Zones
   sim3D.meltFilmMat = new THREE.MeshStandardMaterial({
     color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 0.35, roughness: 0.25, transparent: true, opacity: 0.28
   });
@@ -2092,7 +2257,6 @@ function init3DScene() {
   barrelScaleGroup.add(meltFilmMesh);
   sim3D.meltFilmMesh = meltFilmMesh;
 
-  // Reciprocating 3D Screw with 14 Helical Flights
   const screwGroup = new THREE.Group();
   barrelScaleGroup.add(screwGroup);
   sim3D.screwGroup = screwGroup;
@@ -2115,7 +2279,6 @@ function init3DScene() {
     screwGroup.add(ring);
   }
 
-  // 48 Multi-Stage Screw Channel Particles (Feed Solid -> Compression Soft -> Metering Melt)
   sim3D.screwMeltParticles = [];
   const smpGeo = new THREE.SphereGeometry(0.052, 8, 8);
   for (let i = 0; i < 48; i++) {
@@ -2130,12 +2293,10 @@ function init3DScene() {
     });
   }
 
-  // Servo Drive Box
   const servoBox = castRecv(new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.05, 1.05), matServo));
   servoBox.position.set(6.85, 1.92, 0); injCarriage.add(servoBox);
 
-  // Detailed Dark Smoked-Stainless Hopper, Glass Feed Throat & Swirling Resin Pellets
-  const hopperX = 5.45; // Matches local x = 3.20 inside barrelScaleGroup
+  const hopperX = 5.45;
   const hopperRim = castRecv(new THREE.Mesh(
     new THREE.CylinderGeometry(0.72, 0.72, 0.08, 24),
     new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.80, roughness: 0.28 })
@@ -2154,14 +2315,12 @@ function init3DScene() {
   ));
   hopperCone.position.set(hopperX, 2.82, 0); injCarriage.add(hopperCone);
 
-  // Glass Sight Feed Throat Collar
   const throatGlass = new THREE.Mesh(
     new THREE.CylinderGeometry(0.20, 0.20, 0.34, 18, 1, true),
     new THREE.MeshStandardMaterial({ color: 0xbae6fd, metalness: 0.1, roughness: 0.1, transparent: true, opacity: 0.35, side: THREE.DoubleSide })
   );
   throatGlass.position.set(hopperX, 2.28, 0); injCarriage.add(throatGlass);
 
-  // 36 Visible Resin Pellets inside Hopper (Funnel & Swirl down when Plasticizing)
   const pelletGeo = new THREE.DodecahedronGeometry(0.055, 0);
   const pelletMat = new THREE.MeshStandardMaterial({ color: 0xe8e3d5, roughness: 0.42, metalness: 0.05 });
   sim3D.hopperPellets = [];
@@ -2176,7 +2335,6 @@ function init3DScene() {
     sim3D.hopperPellets.push({ mesh: m, layer, ang, rFactor: r / maxR });
   }
 
-  // 10 Falling Pellets dropping through Sight-Glass Feed Throat
   sim3D.throatPellets = [];
   for (let i = 0; i < 10; i++) {
     const m = new THREE.Mesh(pelletGeo, pelletMat);
@@ -2185,9 +2343,25 @@ function init3DScene() {
     sim3D.throatPellets.push({ mesh: m, phase: i / 10, ox: ((i % 3) - 1) * 0.05, oz: (Math.floor(i / 3) % 3 - 1) * 0.05 });
   }
 
-  // 12 Molten Injection Flow Particles (Nozzle -> Mold Cavity)
+  // Gate Flow Stream & Molten Injection Particles
+  const gateFlowMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.088, 1.35, 14), sim3D.meltMat);
+  gateFlowMesh.rotation.z = Math.PI / 2;
+  gateFlowMesh.position.set(1.10, 1.92, 0);
+  gateFlowMesh.visible = false;
+  scene.add(gateFlowMesh);
+  sim3D.gateFlowMesh = gateFlowMesh;
+
+  sim3D.gateFlowParticles = [];
+  const gfpGeo = new THREE.SphereGeometry(0.058, 8, 8);
+  for (let i = 0; i < 14; i++) {
+    const gm = new THREE.Mesh(gfpGeo, sim3D.meltMat);
+    gm.visible = false;
+    scene.add(gm);
+    sim3D.gateFlowParticles.push({ mesh: gm, phase: i / 14 });
+  }
+
   sim3D.flowParticles = [];
-  const flowGeo = new THREE.SphereGeometry(0.07, 8, 8);
+  const flowGeo = new THREE.SphereGeometry(0.065, 8, 8);
   for (let i = 0; i < 12; i++) {
     const fm = new THREE.Mesh(flowGeo, sim3D.meltMat);
     fm.visible = false;
@@ -2222,7 +2396,7 @@ function init3DScene() {
     sim3D.steamParticles.push({ mesh: sm, phase: i / 8, ox: (Math.sin(i * 2.1)) * 0.18, oz: (Math.cos(i * 1.7)) * 0.18 });
   }
 
-  // Orbit Camera Pointer Controls (Mouse Drag + Wheel Zoom)
+  // Orbit Camera Controls
   wrap.addEventListener('pointerdown', (e) => {
     if (e.target.tagName === 'BUTTON') return;
     sim3D.dragging = true;
@@ -2242,7 +2416,6 @@ function init3DScene() {
     sim3D.camDistGoal = Math.max(4.5, Math.min(22, sim3D.camDistGoal + e.deltaY * 0.008));
   }, { passive: false });
 
-  // Responsive Resize Handler
   const handleResize = () => {
     const nw = wrap.clientWidth, nh = wrap.clientHeight;
     if (nw > 0 && nh > 0) {
@@ -2300,7 +2473,7 @@ function update3DScene(dt, now) {
   if (!sim3D.ready) return;
 
   // Smooth Camera Orbit Interpolation
-  const damp = Math.min(1, dt * 8);
+  const damp = 1 - Math.exp(-10 * dt);
   sim3D.camYaw += (sim3D.camYawGoal - sim3D.camYaw) * damp;
   sim3D.camPitch += (sim3D.camPitchGoal - sim3D.camPitch) * damp;
   sim3D.camDist += (sim3D.camDistGoal - sim3D.camDist) * damp;
@@ -2313,8 +2486,15 @@ function update3DScene(dt, now) {
   );
   sim3D.camera.lookAt(sim3D.camTarget);
 
-  // Moving Platen Position (moldPos: 0 = closed at x=0.0, 360 = open at x=-2.05)
-  const openR = Math.max(0, Math.min(1, state.moldPos / 360));
+  // Smooth Mechanical Axis Interpolation
+  const mechDamp = 1 - Math.exp(-22 * dt);
+  sim3D.smoothMoldPos += (state.moldPos - sim3D.smoothMoldPos) * mechDamp;
+  sim3D.smoothScrewPos += (state.screwPos - sim3D.smoothScrewPos) * mechDamp;
+  sim3D.smoothEjectPos += (state.ejectPos - sim3D.smoothEjectPos) * mechDamp;
+  sim3D.smoothNozzlePos += (state.nozzlePos - sim3D.smoothNozzlePos) * mechDamp;
+
+  // Moving Platen Position
+  const openR = Math.max(0, Math.min(1, sim3D.smoothMoldPos / 360));
   const movX = -openR * 2.05;
   sim3D.movingGroup.position.x = movX;
 
@@ -2345,7 +2525,7 @@ function update3DScene(dt, now) {
   sim3D.halfNutMeshes.forEach(n => { n.material.color.setHex(locked ? 0x10b981 : 0xf59e0b); });
 
   // Ejector Pins & Molded Part
-  const ejDx = (state.ejectPos / 60) * 0.42;
+  const ejDx = (sim3D.smoothEjectPos / 60) * 0.42;
   sim3D.ejectGroup.position.x = ejDx;
   sim3D.partOnCoreMesh.visible = state.partOnCore;
   sim3D.partOnCoreMesh.position.x = 0.56 + ejDx;
@@ -2360,20 +2540,26 @@ function update3DScene(dt, now) {
   }
 
   // Injection Carriage, Screw Stroke, Rotation & Melt Chamber
-  const nozDx = (state.nozzlePos / 45) * 1.15;
+  const nozDx = (sim3D.smoothNozzlePos / 45) * 1.15;
   sim3D.injCarriage.position.x = nozDx;
-  const screwDx = Math.max(0, Math.min(1.55, (state.screwPos / 205) * 1.50));
-  sim3D.screwGroup.position.x = screwDx;
-
-  const isPlast = (state.jog === 'plast' && state.pumpOn) || (state.running && state.phase === 'cool_plast' && state.screwRpmAct > 0);
-  if (isPlast) {
-    sim3D.screwGroup.rotation.x += dt * 11.0;
-    sim3D.meltFlowProg = (sim3D.meltFlowProg + dt * 0.48) % 1;
+  if (sim3D.carriageShiftRod) {
+    placeLink3D(sim3D.carriageShiftRod, 2.75, 1.05, -0.52, 3.12 + nozDx, 1.05, -0.52);
   }
 
-  const meltLen = Math.max(0.06, screwDx + 0.14);
+  const screwStrokeX = Math.max(0, Math.min(2.15, (sim3D.smoothScrewPos / 210) * 2.15));
+  sim3D.screwGroup.position.x = screwStrokeX;
+
+  const meltLen = Math.max(0.08, screwStrokeX + 0.14);
   sim3D.meltMassMesh.scale.set(1, meltLen, 1);
-  sim3D.meltMassMesh.position.x = meltLen / 2;
+  sim3D.meltMassMesh.position.x = 0.08 + meltLen / 2;
+
+  const isPlast = (state.jog === 'plast' && state.pumpOn) || (state.running && state.phase === 'cool_plast' && state.screwRpmAct > 0);
+  const targetScrewVel = isPlast ? 11.0 : 0.0;
+  sim3D.smoothScrewVel += (targetScrewVel - sim3D.smoothScrewVel) * (1 - Math.exp(-8 * dt));
+  if (sim3D.smoothScrewVel > 0.05) {
+    sim3D.screwGroup.rotation.x += dt * sim3D.smoothScrewVel;
+    sim3D.meltFlowProg = (sim3D.meltFlowProg + dt * 0.45 * (sim3D.smoothScrewVel / 11.0)) % 1;
+  }
 
   // Thermal Glow of 6 Heater Bands
   const avgT = state.tempAct.reduce((a, b) => a + b, 0) / 6;
@@ -2417,12 +2603,11 @@ function update3DScene(dt, now) {
   const cSoft = new THREE.Color(0xf59e0b);
   const cMelt = new THREE.Color(0xea580c);
   sim3D.screwMeltParticles.forEach((sp) => {
-    const p = (sp.t + sim3D.meltFlowProg) % 1; // 0 = Feed Throat (x=3.2), 1 = Metering Tip (x=0.35)
+    const p = (sp.t + sim3D.meltFlowProg) % 1;
     const lx = 3.20 - p * 2.85;
     const ang = sp.angleOff + p * Math.PI * 12 + sim3D.screwGroup.rotation.x;
     sp.mesh.position.set(lx, Math.sin(ang) * sp.radJitter, Math.cos(ang) * sp.radJitter);
 
-    // Thermal phase color transition tied to actual barrel temperature
     const meltRatio = Math.min(1, p * (0.25 + heatFactor * 1.15));
     if (meltRatio < 0.5) sp.mat.color.copy(cSolid).lerp(cSoft, meltRatio * 2);
     else sp.mat.color.copy(cSoft).lerp(cMelt, (meltRatio - 0.5) * 2);
@@ -2432,13 +2617,29 @@ function update3DScene(dt, now) {
     sp.mesh.scale.set(sScale, 1.0 - meltRatio * 0.15, sScale);
   });
 
-  // Injection Flow Particles into Mold
+  // Gate & Sprue Molten Plastic Injection Flow
   const isInjecting = (state.running && state.phase === 'inject') || (state.jog === 'inject' && state.pumpOn && state.nozzlePos <= 10 && state.screwPos > 0.2);
+  const isHolding = state.running && state.phase === 'hold';
+  sim3D.gateFlowMesh.visible = isInjecting || isHolding;
+  sim3D.gateChannelMat.emissiveIntensity = isInjecting ? 0.85 : (isHolding ? 0.55 : 0.25);
+
+  sim3D.gateFlowParticles.forEach((gp) => {
+    gp.mesh.visible = isInjecting;
+    if (isInjecting) {
+      gp.phase = (gp.phase + dt * 4.2) % 1;
+      const gx = 1.72 - gp.phase * 1.24;
+      const funnelR = Math.max(0.015, (gx - 0.48) * 0.045);
+      gp.mesh.position.set(gx, 1.92 + Math.sin(gp.phase * 14) * funnelR, Math.cos(gp.phase * 14) * funnelR);
+    }
+  });
+
   sim3D.flowParticles.forEach((fp) => {
     fp.mesh.visible = isInjecting;
     if (isInjecting) {
-      fp.phase = (fp.phase + dt * 3.4) % 1;
-      fp.mesh.position.set(1.95 - fp.phase * 1.45, 1.92 + Math.sin(fp.phase * 10) * 0.12, Math.cos(fp.phase * 9) * 0.12);
+      fp.phase = (fp.phase + dt * 3.2) % 1;
+      const spread = fp.phase * 0.44;
+      const ang = fp.phase * 11.0;
+      fp.mesh.position.set(0.48 - fp.phase * 0.14, 1.92 + Math.sin(ang) * spread, Math.cos(ang) * spread);
     }
   });
 
@@ -2497,11 +2698,10 @@ function update3DScene(dt, now) {
 let lastTs = performance.now(), uiAcc = 0;
 
 function tick(now) {
-  const dt = Math.min(0.05, (now - lastTs) / 1000);
+  const dt = Math.min(0.033, Math.max(0.001, (now - lastTs) / 1000));
   lastTs = now;
 
   if (state.powerOn && !state.eStop) {
-    // 6-Zone Thermal Physics
     for (let i = 0; i < 6; i++) {
       const tgt = state.heaterOn ? state.p.tempSet[i] : 30;
       const diff = tgt - state.tempAct[i];
@@ -2551,7 +2751,7 @@ function tick(now) {
           }
         } else {
           state.injPressAct = 0; state.pumpPress = 0; state.pumpVel = 0;
-          if (state.holdAssist) state.jog = null;
+          if (state.holdAssist) { state.jog = null; updateJogVisuals(); }
         }
       } else if (state.jog === 'plast') {
         const tgt = Math.max(80, state.p.shotSize || 120);
@@ -2559,7 +2759,7 @@ function tick(now) {
           state.screwPos = Math.min(tgt, state.screwPos + 55 * dt);
           state.screwPhase = (state.screwPhase + dt * 16) % 20;
           state.screwRpmAct = state.p.screwRpm || 85; state.backPressAct = state.p.backPress || 10;
-        } else if (state.holdAssist) state.jog = null;
+        } else if (state.holdAssist) { state.jog = null; updateJogVisuals(); }
       }
     } else if (state.running && state.pumpOn && state.gateClosed) {
       state.cycleT += dt; state.phaseT += dt;
@@ -2650,12 +2850,16 @@ function tick(now) {
   try { update3DScene(dt, now); } catch (e) { console.error('3D Render Error:', e); }
 
   uiAcc += dt;
-  if (uiAcc > 0.2) {
+  if (uiAcc > 0.25) {
     uiAcc = 0;
-    document.getElementById('hdr-eject').textContent = state.ejectPos.toFixed(1);
-    document.getElementById('hdr-mold').textContent = state.moldPos.toFixed(1);
-    document.getElementById('hdr-screw').textContent = state.screwPos.toFixed(1);
-    document.getElementById('lcd-clock').textContent = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    const elEj = document.getElementById('hdr-eject');
+    const elMd = document.getElementById('hdr-mold');
+    const elSc = document.getElementById('hdr-screw');
+    const elCk = document.getElementById('lcd-clock');
+    if (elEj) elEj.textContent = state.ejectPos.toFixed(1);
+    if (elMd) elMd.textContent = state.moldPos.toFixed(1);
+    if (elSc) elSc.textContent = state.screwPos.toFixed(1);
+    if (elCk) elCk.textContent = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
     if (!state.editPath && (state.screen === 'home' || state.screen === 'heating')) renderScreen();
   }
   requestAnimationFrame(tick);
@@ -2676,7 +2880,7 @@ Object.assign(window, {
   selectResin, applyResinTemps, loadBlankSetup, loadRealPhotoPreset, loadOptimalSetup,
   triggerFastHeat, toggleGate, toggleKeyLabels, toggleDryCycle, triggerLube, adjustMoldHeightStep,
   setClampType, setScrewSize, togglePower, toggleEStop, setMode, togglePump, toggleHeater,
-  startCycle, stopCycle, startAutoMoldHeight, toggleHoldAssist, startJog, stopJog,
+  startCycle, stopCycle, startAutoMoldHeight, toggleHoldAssist, startJog, stopJog, updateJogVisuals,
   readyToPurgeOneClick, clearPurgePatty, openScreen, startEdit, numKey, navField,
   commitEdit, cancelEdit, fixInterlock, renderScreen, renderInterlockCard, refreshAll, showToast,
   setCamPreset, toggleCutaway3D
